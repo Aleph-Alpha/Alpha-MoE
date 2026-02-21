@@ -1222,7 +1222,7 @@ void dispatch_stages(
         case 4: launch_fused_moe_kernel_up_down_acc<BM, BN, WN, 4>(x, x_scale, w, w_scale, w2, w2_scale, out, sorted_token_ids, expert_ids, num_tokens_post_padded, topk_weights, top_k, M, K, N, num_experts, sorted_num, block_m, scaling_factor, stream); break;
         case 5: launch_fused_moe_kernel_up_down_acc<BM, BN, WN, 5>(x, x_scale, w, w_scale, w2, w2_scale, out, sorted_token_ids, expert_ids, num_tokens_post_padded, topk_weights, top_k, M, K, N, num_experts, sorted_num, block_m, scaling_factor, stream); break;
         default:
-            fprintf(stderr, "Unsupported stages value: %d. Supported values are: 1, 2, 3, 4\n", stages);
+            fprintf(stderr, "Unsupported stages value: %d. Supported values are: 1, 2, 3, 4, 5\n", stages);
     }
 }
 
