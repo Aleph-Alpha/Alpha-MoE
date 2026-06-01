@@ -132,9 +132,11 @@ if __name__ == "__main__":
 
         all_topks = []
         for balancedness in balancedness_values:
-            topk_ids = generate_topk_ids(E-1, num_tokens, top_k-1)
             if args.shared_expert:
+                topk_ids = generate_topk_ids(E-1, num_tokens, top_k-1)
                 topk_ids = torch.hstack((topk_ids, torch.ones(num_tokens).view(num_tokens,1).to(torch.int32)*(E-1)))
+            else:
+                topk_ids = generate_topk_ids(E, num_tokens, top_k)
             all_topks.append(topk_ids)
 
         for topk_ids in all_topks:
