@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "source_manifest_sha256": "e1fc4a75b38413d2613d778233dcd2d8581e2264adf6b2d32daa868f32343ac6",
+  "source_common_py_sha256": "3e4daf3f3b097fb82403882a032f091e39a40e63b7c19368eca73e0d7cab7376",
+  "seed": 20260720,
+  "dataset": "random",
+  "warmup_repeats": 1,
+  "measured_repeats": 3,
+  "regimes": [
+    {
+      "name": "interactive",
+      "input_length": 64,
+      "output_length": 32,
+      "num_prompts": 4,
+      "max_concurrency": 1,
+      "request_rate": "inf",
+      "random_range_ratio": 1.0,
+      "primary_metric": "mean_ttft_ms",
+      "direction": "lower"
+    },
+    {
+      "name": "batched_decode",
+      "input_length": 128,
+      "output_length": 128,
+      "num_prompts": 8,
+      "max_concurrency": 4,
+      "request_rate": "inf",
+      "random_range_ratio": 1.0,
+      "primary_metric": "output_throughput",
+      "direction": "higher"
+    },
+    {
+      "name": "long_prefill",
+      "input_length": 2048,
+      "output_length": 32,
+      "num_prompts": 3,
+      "max_concurrency": 1,
+      "request_rate": "inf",
+      "random_range_ratio": 1.0,
+      "primary_metric": "mean_ttft_ms",
+      "direction": "lower"
+    },
+    {
+      "name": "high_concurrency",
+      "input_length": 64,
+      "output_length": 64,
+      "num_prompts": 8,
+      "max_concurrency": 8,
+      "request_rate": "inf",
+      "random_range_ratio": 1.0,
+      "primary_metric": "output_throughput",
+      "direction": "higher"
+    },
+    {
+      "name": "mixed_prefill",
+      "input_length": 512,
+      "output_length": 128,
+      "num_prompts": 6,
+      "max_concurrency": 3,
+      "request_rate": 4.0,
+      "random_range_ratio": 0.5,
+      "primary_metric": "mean_e2e_latency_ms",
+      "direction": "lower"
+    }
+  ],
+  "fixed_server_invariants": {
+    "tp_size": 4,
+    "dtype": "bfloat16",
+    "trust_remote_code": true,
+    "context_length": 16384,
+    "mem_fraction_static": 0.85,
+    "disable_shared_experts_fusion": true,
+    "cuda_graph_enabled": true,
+    "cuda_graph_bs": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "cuda_graph_max_bs": 8,
+    "forbidden_args": [
+      "--disable-cuda-graph",
+      "--disable-piecewise-cuda-graph",
+      "--enable-speculative-decoding"
+    ]
+  }
+}
+

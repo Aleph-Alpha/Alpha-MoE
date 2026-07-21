@@ -1,0 +1,6 @@
+{
+  "status": "failed",
+  "error": "Fleet inventory timed out after 75s.",
+  "requested_at_utc": "2026-07-21T05:59:24Z",
+  "scope": "all"
+}

@@ -1,0 +1,24 @@
+{
+  "backend": "alpha_moe_all_m",
+  "ended_at_utc": "2026-07-21T15:09:44.576954Z",
+  "gsm8k_limit": null,
+  "phases": {
+    "backend_resolution": "success",
+    "container_identity": "success",
+    "correctness_before_serving": "success",
+    "gsm8k": "success",
+    "server_startup": "success",
+    "serving": "success",
+    "token_alignment": "success"
+  },
+  "schema_version": 1,
+  "scope": "full",
+  "serving_summary": {
+    "expected_repeats": 15,
+    "failed_repeats": [],
+    "validated_repeats": 15
+  },
+  "started_at_utc": "2026-07-21T14:12:09.823142Z",
+  "status": "success",
+  "token_alignment_limit": null
+}

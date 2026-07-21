@@ -1,0 +1,1 @@
+docker run --rm --gpus device=GPU-a46c4c44-1b58-f528-27a4-ab44078f0d76 sha256:1f5411bbeae47a22235b1509f198e338f4de666e45faa637c65b7f8d9b5c036a bash -lc 'cd /opt/pinned/alpha_moe && python3 test/test_moe_correctness.py'

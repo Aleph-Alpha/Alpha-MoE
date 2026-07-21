@@ -1,0 +1,123 @@
+Welcome to Microsoft Azure Linux 3.0 (x86_64)
+Warning: all data in the system drive will be lost. 
+If your program cannot find GPU, run 'nvidia-smi' to check if the GPUs are in normal state. If it says 'NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver', run 'sudo nvidia-smi' instead. 
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 996B done
+#1 DONE 0.0s
+
+#2 resolve image config for docker.io/docker/dockerfile:1.7
+#2 DONE 1.1s
+
+#3 docker-image://docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
+#3 resolve docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e done
+#3 sha256:96918c57e42509b97f10c074d80672ecdbd3bb7dcd38c1bd95960cf291207416 0B / 11.98MB 0.1s
+#3 sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e 8.40kB / 8.40kB done
+#3 sha256:b5f3b260a9678e1d83d2fce86eeddf79420b79147eaba2a25986f47133d73720 482B / 482B done
+#3 sha256:68ebc061390d9a7d6e194f9d58309c754a53cb8b4e3b0d89593920f42f4a9da4 1.26kB / 1.26kB done
+#3 sha256:96918c57e42509b97f10c074d80672ecdbd3bb7dcd38c1bd95960cf291207416 1.05MB / 11.98MB 0.3s
+#3 sha256:96918c57e42509b97f10c074d80672ecdbd3bb7dcd38c1bd95960cf291207416 7.34MB / 11.98MB 0.4s
+#3 extracting sha256:96918c57e42509b97f10c074d80672ecdbd3bb7dcd38c1bd95960cf291207416
+#3 sha256:96918c57e42509b97f10c074d80672ecdbd3bb7dcd38c1bd95960cf291207416 11.98MB / 11.98MB 0.4s done
+#3 extracting sha256:96918c57e42509b97f10c074d80672ecdbd3bb7dcd38c1bd95960cf291207416 0.1s done
+#3 DONE 0.5s
+
+#4 [internal] load metadata for docker.io/research/sglang-baseline:a1e33474bfad
+#4 DONE 0.0s
+
+#5 [context sglang] load .dockerignore
+#5 transferring sglang: 4.56kB done
+#5 DONE 0.0s
+
+#6 [context alpha_moe] load .dockerignore
+#6 transferring alpha_moe: 101B done
+#6 DONE 0.0s
+
+#7 [internal] load .dockerignore
+#7 transferring context: 2B done
+#7 DONE 0.0s
+
+#8 [context alpha_moe] load from client
+#8 transferring alpha_moe: 122.10kB done
+#8 DONE 0.0s
+
+#9 [context sglang] load from client
+#9 ...
+
+#10 [stage-0 1/5] FROM docker.io/research/sglang-baseline:a1e33474bfad
+#10 DONE 0.1s
+
+#9 [context sglang] load from client
+#9 transferring sglang: 76.88MB 0.7s done
+#9 DONE 0.8s
+
+#11 [stage-0 2/5] COPY --from=sglang / /opt/pinned/sglang
+#11 DONE 0.5s
+
+#12 [stage-0 3/5] COPY --from=alpha_moe / /opt/pinned/alpha_moe
+#12 DONE 0.0s
+
+#13 [stage-0 4/5] RUN cd /opt/pinned/alpha_moe     && python3 -m pip install --no-build-isolation .     && python3 -m pip install --no-deps -e /opt/pinned/sglang/python     && python3 -c "import alpha_moe, alpha_moe_python, sglang, torch; assert hasattr(torch.ops.alpha_moe, 'fused_moe_w8a8_up_down')"
+#13 0.511 Processing ./.
+#13 0.512   Preparing metadata (pyproject.toml): started
+#13 4.217   Preparing metadata (pyproject.toml): finished with status 'done'
+#13 4.219 Building wheels for collected packages: alpha_moe_python
+#13 4.220   Building wheel for alpha_moe_python (pyproject.toml): started
+#13 101.6   Building wheel for alpha_moe_python (pyproject.toml): still running...
+#13 103.0   Building wheel for alpha_moe_python (pyproject.toml): finished with status 'done'
+#13 103.0   Created wheel for alpha_moe_python: filename=alpha_moe_python-0.0.1-cp312-cp312-linux_x86_64.whl size=4261757 sha256=787ef7a244db5d1284b8c05980a37bbd4c5f448f816e0997cad5b013bf3b87a3
+#13 103.0   Stored in directory: /tmp/pip-ephem-wheel-cache-5pjyidc2/wheels/83/fa/09/087f387f8dd34b4b3ea30c3bfc38dda02565ea3bf76f4d020f
+#13 103.0 Successfully built alpha_moe_python
+#13 103.2 Installing collected packages: alpha_moe_python
+#13 103.3 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#13 103.3 Successfully installed alpha_moe_python-0.0.1
+#13 103.6 Obtaining file:///opt/pinned/sglang/python
+#13 103.6   Installing build dependencies: started
+#13 104.5   Installing build dependencies: finished with status 'done'
+#13 104.5   Checking if build backend supports build_editable: started
+#13 104.7   Checking if build backend supports build_editable: finished with status 'done'
+#13 104.7   Getting requirements to build editable: started
+#13 105.2   Getting requirements to build editable: finished with status 'done'
+#13 105.2   Preparing editable metadata (pyproject.toml): started
+#13 105.4   Preparing editable metadata (pyproject.toml): finished with status 'done'
+#13 105.4 Building wheels for collected packages: sglang
+#13 105.5   Building editable for sglang (pyproject.toml): started
+#13 121.1   Building editable for sglang (pyproject.toml): finished with status 'done'
+#13 121.1   Created wheel for sglang: filename=sglang-0.0.0.dev0-0.editable-cp312-cp312-linux_x86_64.whl size=6556 sha256=7ee17ca484d4035f4febd3b909aa21f4fb67c58736fb405f67700fd844b4cd3e
+#13 121.1   Stored in directory: /tmp/pip-ephem-wheel-cache-yqafb3si/wheels/40/20/2d/09b2557b578a6c35d9c2ca1984933932b6b617bc7f0d123091
+#13 121.1 Successfully built sglang
+#13 121.1 Installing collected packages: sglang
+#13 121.1   Attempting uninstall: sglang
+#13 121.1     Found existing installation: sglang 0.0.0.dev0
+#13 121.1     Uninstalling sglang-0.0.0.dev0:
+#13 121.1       Successfully uninstalled sglang-0.0.0.dev0
+#13 121.1 Successfully installed sglang-0.0.0.dev0
+#13 121.1 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#13 121.2 Traceback (most recent call last):
+#13 121.2   File "<string>", line 1, in <module>
+#13 121.2 ImportError: libc10.so: cannot open shared object file: No such file or directory
+#13 ERROR: process "/bin/sh -c cd /opt/pinned/alpha_moe     && python3 -m pip install --no-build-isolation .     && python3 -m pip install --no-deps -e /opt/pinned/sglang/python     && python3 -c \"import alpha_moe, alpha_moe_python, sglang, torch; assert hasattr(torch.ops.alpha_moe, 'fused_moe_w8a8_up_down')\"" did not complete successfully: exit code: 1
+------
+ > [stage-0 4/5] RUN cd /opt/pinned/alpha_moe     && python3 -m pip install --no-build-isolation .     && python3 -m pip install --no-deps -e /opt/pinned/sglang/python     && python3 -c "import alpha_moe, alpha_moe_python, sglang, torch; assert hasattr(torch.ops.alpha_moe, 'fused_moe_w8a8_up_down')":
+121.1 Installing collected packages: sglang
+121.1   Attempting uninstall: sglang
+121.1     Found existing installation: sglang 0.0.0.dev0
+121.1     Uninstalling sglang-0.0.0.dev0:
+121.1       Successfully uninstalled sglang-0.0.0.dev0
+121.1 Successfully installed sglang-0.0.0.dev0
+121.1 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+121.2 Traceback (most recent call last):
+121.2   File "<string>", line 1, in <module>
+121.2 ImportError: libc10.so: cannot open shared object file: No such file or directory
+------
+Dockerfile:15
+--------------------
+  14 |     
+  15 | >>> RUN cd /opt/pinned/alpha_moe \
+  16 | >>>     && python3 -m pip install --no-build-isolation . \
+  17 | >>>     && python3 -m pip install --no-deps -e /opt/pinned/sglang/python \
+  18 | >>>     && python3 -c "import alpha_moe, alpha_moe_python, sglang, torch; assert hasattr(torch.ops.alpha_moe, 'fused_moe_w8a8_up_down')"
+  19 |     
+--------------------
+ERROR: failed to solve: process "/bin/sh -c cd /opt/pinned/alpha_moe     && python3 -m pip install --no-build-isolation .     && python3 -m pip install --no-deps -e /opt/pinned/sglang/python     && python3 -c \"import alpha_moe, alpha_moe_python, sglang, torch; assert hasattr(torch.ops.alpha_moe, 'fused_moe_w8a8_up_down')\"" did not complete successfully: exit code: 1

@@ -1,0 +1,8 @@
+ .../srt/layers/moe/fused_moe_triton/layer.py       |  3 +-
+ python/sglang/srt/layers/moe/moe_runner/base.py    |  1 +
+ python/sglang/srt/layers/moe/moe_runner/runner.py  | 10 +++
+ python/sglang/srt/layers/moe/utils.py              |  4 ++
+ python/sglang/srt/layers/quantization/fp8.py       | 52 +++++++++++++++-
+ python/sglang/srt/server_args.py                   | 72 +++++++++++++++++++++-
+ 6 files changed, 137 insertions(+), 5 deletions(-)
+EXIT_CODE=0

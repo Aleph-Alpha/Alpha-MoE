@@ -1,0 +1,2 @@
+FAIL: E=37, N=512, K=7168, tokens=128, block_m=8, bn=32, wn=8, stages=1 (mean_diff=5.00e-04, max_diff=2.54e-02)
+Summary: 4367/4368 tests passed

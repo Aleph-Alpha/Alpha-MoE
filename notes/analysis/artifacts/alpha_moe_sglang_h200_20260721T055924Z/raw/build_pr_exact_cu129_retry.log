@@ -1,0 +1,66 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.pr_repro
+#1 transferring dockerfile: 1.50kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker.io/docker/dockerfile:1.7
+#2 DONE 0.5s
+
+#3 docker-image://docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
+#3 CACHED
+
+#4 [context alpha_moe] load .dockerignore
+#4 transferring alpha_moe:
+#4 transferring alpha_moe: 101B done
+#4 DONE 0.0s
+
+#5 [internal] load metadata for docker.io/lmsysorg/sglang@sha256:97fe3876fd7f0d27c72c79f612b024e08e9ac4ffdc52b5e4f81b7b53e1f3e819
+#5 DONE 0.0s
+
+#6 [context sglang] load .dockerignore
+#6 transferring sglang: 2B done
+#6 DONE 0.0s
+
+#7 [internal] load .dockerignore
+#7 transferring context: 101B done
+#7 DONE 0.0s
+
+#8 [stage-0 1/7] FROM docker.io/lmsysorg/sglang@sha256:97fe3876fd7f0d27c72c79f612b024e08e9ac4ffdc52b5e4f81b7b53e1f3e819
+#8 DONE 0.0s
+
+#9 [context alpha_moe] load from client
+#9 transferring alpha_moe: 924B done
+#9 DONE 0.0s
+
+#10 [context sglang] load from client
+#10 transferring sglang: 241.66kB 0.1s done
+#10 DONE 0.1s
+
+#11 [stage-0 3/7] RUN python3 -m pip install -e "/opt/pinned/sglang/python[all]"         --extra-index-url https://download.pytorch.org/whl/cu129     && python3 -m pip install --force-reinstall --no-deps "sgl-kernel==0.3.18.post1"
+#11 CACHED
+
+#12 [stage-0 4/7] COPY --from=alpha_moe / /opt/pinned/alpha_moe
+#12 CACHED
+
+#13 [stage-0 2/7] COPY --from=sglang / /opt/pinned/sglang
+#13 CACHED
+
+#14 [stage-0 5/7] RUN cd /opt/pinned/alpha_moe     && python3 -m pip install --no-build-isolation .
+#14 CACHED
+
+#15 [stage-0 6/7] RUN python3 -c "import torch; assert torch.__version__.startswith('2.9.1'), torch.__version__; assert torch.version.cuda == '12.9', torch.version.cuda; import alpha_moe, alpha_moe_python, sglang; assert hasattr(torch.ops.alpha_moe, 'fused_moe_w8a8_up_down')"
+#15 1.567 /opt/pinned/sglang/python/sglang/srt/environ.py:368: UserWarning: Environment variable SGL_KERNEL_SPEC is deprecated, please use SGLANG_KERNEL_SPEC
+#15 1.567   warnings.warn(
+#15 DONE 1.9s
+
+#16 [stage-0 7/7] WORKDIR /opt/pinned/sglang
+#16 DONE 0.0s
+
+#17 exporting to image
+#17 exporting layers
+#17 exporting layers 13.5s done
+#17 writing image sha256:1f5411bbeae47a22235b1509f198e338f4de666e45faa637c65b7f8d9b5c036a done
+#17 naming to docker.io/library/alpha-moe-sglang:pr-8834543-cu129 done
+#17 DONE 13.5s
+BUILD_EXIT_CODE=0

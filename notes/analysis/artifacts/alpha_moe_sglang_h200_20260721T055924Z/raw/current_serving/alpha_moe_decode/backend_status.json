@@ -1,0 +1,17 @@
+{
+  "backend": "alpha_moe_decode",
+  "ended_at_utc": "2026-07-21T12:11:27.224296Z",
+  "gsm8k_limit": null,
+  "phases": {
+    "backend_resolution": "success",
+    "container_identity": "success",
+    "server_startup": "success",
+    "token_alignment": "success",
+    "token_alignment_compare": "failed"
+  },
+  "schema_version": 1,
+  "scope": "full",
+  "started_at_utc": "2026-07-21T12:07:11.856487Z",
+  "status": "failed",
+  "token_alignment_limit": null
+}

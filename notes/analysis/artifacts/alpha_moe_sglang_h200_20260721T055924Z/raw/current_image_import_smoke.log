@@ -1,0 +1,25 @@
+Welcome to Microsoft Azure Linux 3.0 (x86_64)
+Warning: all data in the system drive will be lost. 
+If your program cannot find GPU, run 'nvidia-smi' to check if the GPUs are in normal state. If it says 'NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver', run 'sudo nvidia-smi' instead. 
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 13.0.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+WARNING: The NVIDIA Driver was not detected.  GPU functionality will not be available.
+   Use the NVIDIA Container Toolkit to start this container with GPU support; see
+   https://docs.nvidia.com/datacenter/cloud-native/ .
+
+/opt/pinned/sglang/python/sglang/srt/layers/attention/fla/utils.py:223: UserWarning: Triton is not supported on current platform, roll back to CPU.
+  warnings.warn(
+DEFAULT_LAZY_IMPORT_OK

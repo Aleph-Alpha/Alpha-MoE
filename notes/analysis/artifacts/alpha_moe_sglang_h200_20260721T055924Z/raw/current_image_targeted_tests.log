@@ -1,0 +1,94 @@
+WARNING: On May 21st 2025, any ssh commands connecting to ARC machines on versions <2.0.4 will no longer work. Please upgrade to az ssh version >=2.0.4
+Generated SSH certificate C:\Users\t-chendili\AppData\Local\Temp\h200_entra_ssh_4fdec1410e9e4ee1a15446bd59062b6a\keys\id_rsa.pub-aadcert.pub is valid until 2026-07-21 01:32:06 AM in local time.
+WARNING: C:\Users\t-chendili\AppData\Local\Temp\h200_entra_ssh_4fdec1410e9e4ee1a15446bd59062b6a\keys contains sensitive information (id_rsa, id_rsa.pub, id_rsa.pub-aadcert.pub). Please delete it once you no longer need this config file.
+Welcome to Microsoft Azure Linux 3.0 (x86_64)
+Warning: all data in the system drive will be lost. 
+If your program cannot find GPU, run 'nvidia-smi' to check if the GPUs are in normal state. If it says 'NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver', run 'sudo nvidia-smi' instead. 
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 13.0.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+WARNING: The NVIDIA Driver was not detected.  GPU functionality will not be available.
+   Use the NVIDIA Container Toolkit to start this container with GPU support; see
+   https://docs.nvidia.com/datacenter/cloud-native/ .
+
+..F.....                                                                 [100%]
+=================================== FAILURES ===================================
+_ TestAlphaMoeBackend.test_default_and_triton_do_not_import_external_alpha_moe _
+
+self = <test_alpha_moe_backend.TestAlphaMoeBackend testMethod=test_default_and_triton_do_not_import_external_alpha_moe>
+
+        def test_default_and_triton_do_not_import_external_alpha_moe(self):
+            repo_root = Path(__file__).resolve().parents[4]
+            model_dir = self._make_local_model_dir(".alpha_moe_triton_model")
+            env = os.environ.copy()
+            env["PYTHONPATH"] = str(repo_root / "python")
+            script = f"""
+    import json
+    import sys
+    import argparse
+    from sglang.srt.server_args import ServerArgs
+    
+    def _post_init_for_triton_smoke(self):
+        self._handle_moe_kernel_config()
+        self._revalidate_alpha_moe_topology()
+    
+    ServerArgs.__post_init__ = _post_init_for_triton_smoke
+    parser = argparse.ArgumentParser()
+    ServerArgs.add_cli_args(parser)
+    args = parser.parse_args([
+        "--model", r"{model_dir}",
+        "--moe-runner-backend", "triton",
+    ])
+    server_args = ServerArgs.from_cli_args(args)
+    bad = [
+        name
+        for name in sys.modules
+        if name == "alpha_moe"
+        or name.startswith("alpha_moe_python")
+        or name == "sglang.srt.layers.moe.moe_runner.alpha_moe"
+    ]
+>   print(json.dumps({"backend": server_args.moe_runner_backend, "bad": bad}))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    raise SystemExit(1 if bad or server_args.moe_runner_backend != "triton" else 0)
+    """
+E   ValueError: Invalid format specifier ' server_args.moe_runner_backend, "bad": bad' for object of type 'str'
+
+test/registered/unit/layers/test_alpha_moe_backend.py:82: ValueError
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.12/dist-packages/_pytest/config/__init__.py:1464
+  /usr/local/lib/python3.12/dist-packages/_pytest/config/__init__.py:1464: PytestConfigWarning: Unknown config option: asyncio_mode
+  
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+
+python/sglang/srt/layers/attention/fla/utils.py:223
+  /opt/pinned/sglang/python/sglang/srt/layers/attention/fla/utils.py:223: UserWarning: Triton is not supported on current platform, roll back to CPU.
+    warnings.warn(
+
+../../../usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:365: 14 warnings
+  /usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:365: DeprecationWarning: `torch.jit.script_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+python/sglang/srt/layers/quantization/awq/awq.py:52
+  /opt/pinned/sglang/python/sglang/srt/layers/quantization/awq/awq.py:52: UserWarning: Only CUDA, HIP and XPU support AWQ currently.
+    warnings.warn(f"Only CUDA, HIP and XPU support AWQ currently.")
+
+python/sglang/srt/layers/quantization/gguf.py:64
+  /opt/pinned/sglang/python/sglang/srt/layers/quantization/gguf.py:64: UserWarning: Only CUDA, MUSA and NPU support GGUF quantization currently.
+    warnings.warn(f"Only CUDA, MUSA and NPU support GGUF quantization currently.")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED test/registered/unit/layers/test_alpha_moe_backend.py::TestAlphaMoeBackend::test_default_and_triton_do_not_import_external_alpha_moe
+1 failed, 7 passed, 18 warnings in 15.90s

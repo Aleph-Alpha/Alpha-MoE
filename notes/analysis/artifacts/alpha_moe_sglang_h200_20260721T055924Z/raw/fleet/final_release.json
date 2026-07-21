@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "status": "success",
+  "observed_at_utc": "2026-07-21T18:49:13.3411541Z",
+  "machine": "mexico2",
+  "owner": "alpha-moe-sglang-h200-20260721T055924Z",
+  "pre_release_snapshot": "raw/fleet/final_pre_release_20260721T184756Z.json",
+  "post_release_snapshot": "raw/fleet/final_post_release_20260721T184913Z.json",
+  "active_owner_lease_count_after_release": 0,
+  "leases": [
+    {
+      "lease_id": "60de03be-8213-4ad3-bd1e-7b1527f255c1",
+      "gpu_index": 0,
+      "gpu_uuid": "GPU-fea36592-5efe-1473-93d5-fb4234732d1c",
+      "status": "released"
+    },
+    {
+      "lease_id": "a257e3ef-46fc-4da0-8a4e-31343b11e194",
+      "gpu_index": 1,
+      "gpu_uuid": "GPU-4d59ba77-214f-8497-b3d5-633c2daec974",
+      "status": "released"
+    },
+    {
+      "lease_id": "c19d68d5-5bb6-4e91-aa30-9b21d17d4263",
+      "gpu_index": 2,
+      "gpu_uuid": "GPU-4ef95a9f-42e7-d269-9750-3a01ba92edb4",
+      "status": "released"
+    },
+    {
+      "lease_id": "9152110c-263b-4571-89ff-33c02284061d",
+      "gpu_index": 3,
+      "gpu_uuid": "GPU-09be9e7c-fadf-d2d4-69de-f4815fcc22e3",
+      "status": "released"
+    }
+  ]
+}

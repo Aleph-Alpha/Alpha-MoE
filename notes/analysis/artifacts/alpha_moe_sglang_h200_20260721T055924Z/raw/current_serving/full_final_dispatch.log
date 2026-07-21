@@ -1,0 +1,135 @@
+{
+  "allow_smoke_serving": false,
+  "backend_statuses": [
+    {
+      "backend": "triton",
+      "ended_at_utc": "2026-07-21T13:15:43.524632Z",
+      "gsm8k_limit": null,
+      "phases": {
+        "backend_resolution": "success",
+        "container_identity": "success",
+        "correctness_before_serving": "success",
+        "gsm8k": "success",
+        "server_startup": "success",
+        "serving": "success",
+        "token_alignment": "success"
+      },
+      "schema_version": 1,
+      "scope": "full",
+      "serving_summary": {
+        "expected_repeats": 15,
+        "failed_repeats": [],
+        "validated_repeats": 15
+      },
+      "started_at_utc": "2026-07-21T13:11:41.500091Z",
+      "status": "success",
+      "token_alignment_limit": null
+    },
+    {
+      "backend": "alpha_moe_original",
+      "ended_at_utc": "2026-07-21T14:12:09.822659Z",
+      "gsm8k_limit": null,
+      "phases": {
+        "backend_resolution": "success",
+        "container_identity": "success",
+        "correctness_before_serving": "success",
+        "gsm8k": "success",
+        "server_startup": "success",
+        "serving": "success",
+        "token_alignment": "success"
+      },
+      "schema_version": 1,
+      "scope": "full",
+      "serving_summary": {
+        "expected_repeats": 15,
+        "failed_repeats": [],
+        "validated_repeats": 15
+      },
+      "started_at_utc": "2026-07-21T13:15:43.525038Z",
+      "status": "success",
+      "token_alignment_limit": null
+    },
+    {
+      "backend": "alpha_moe_all_m",
+      "ended_at_utc": "2026-07-21T15:09:44.576954Z",
+      "gsm8k_limit": null,
+      "phases": {
+        "backend_resolution": "success",
+        "container_identity": "success",
+        "correctness_before_serving": "success",
+        "gsm8k": "success",
+        "server_startup": "success",
+        "serving": "success",
+        "token_alignment": "success"
+      },
+      "schema_version": 1,
+      "scope": "full",
+      "serving_summary": {
+        "expected_repeats": 15,
+        "failed_repeats": [],
+        "validated_repeats": 15
+      },
+      "started_at_utc": "2026-07-21T14:12:09.823142Z",
+      "status": "success",
+      "token_alignment_limit": null
+    },
+    {
+      "backend": "alpha_moe_decode",
+      "ended_at_utc": "2026-07-21T16:06:01.146384Z",
+      "gsm8k_limit": null,
+      "phases": {
+        "backend_resolution": "success",
+        "container_identity": "success",
+        "correctness_before_serving": "success",
+        "gsm8k": "success",
+        "server_startup": "success",
+        "serving": "success",
+        "token_alignment": "success"
+      },
+      "schema_version": 1,
+      "scope": "full",
+      "serving_summary": {
+        "expected_repeats": 15,
+        "failed_repeats": [],
+        "validated_repeats": 15
+      },
+      "started_at_utc": "2026-07-21T15:09:44.577390Z",
+      "status": "success",
+      "token_alignment_limit": null
+    },
+    {
+      "backend": "alpha_moe_prefill",
+      "ended_at_utc": "2026-07-21T17:05:26.210429Z",
+      "gsm8k_limit": null,
+      "phases": {
+        "backend_resolution": "success",
+        "container_identity": "success",
+        "correctness_before_serving": "success",
+        "gsm8k": "success",
+        "server_startup": "success",
+        "serving": "success",
+        "token_alignment": "success"
+      },
+      "schema_version": 1,
+      "scope": "full",
+      "serving_summary": {
+        "expected_repeats": 15,
+        "failed_repeats": [],
+        "validated_repeats": 15
+      },
+      "started_at_utc": "2026-07-21T16:06:01.146822Z",
+      "status": "success",
+      "token_alignment_limit": null
+    }
+  ],
+  "created_at_utc": "2026-07-21T17:05:26.210806Z",
+  "expected_serving_repeats_per_backend": 15,
+  "full_campaign": true,
+  "full_complete": true,
+  "gsm8k_limit": null,
+  "preflight_status": "success",
+  "schema_version": 1,
+  "scope": "full",
+  "status": "success",
+  "token_alignment_limit": null
+}

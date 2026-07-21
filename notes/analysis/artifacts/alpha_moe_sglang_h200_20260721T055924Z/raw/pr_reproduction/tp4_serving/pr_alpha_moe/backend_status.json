@@ -1,0 +1,14 @@
+{
+  "backend": "pr_alpha_moe",
+  "cleanup": {
+    "container_id": "35de5a1d3099fa6b2515363d0ac940bc898effddc945cde29eb76fb4c0f059ef",
+    "status": "success"
+  },
+  "container_id": "35de5a1d3099fa6b2515363d0ac940bc898effddc945cde29eb76fb4c0f059ef",
+  "ended_at_utc": "2026-07-21T18:00:41.663209Z",
+  "error": "TimeoutError(\"server did not become ready: URLError(ConnectionRefusedError(111, 'Connection refused'))\")",
+  "phases": {},
+  "schema_version": 1,
+  "started_at_utc": "2026-07-21T17:30:21.664305Z",
+  "status": "failed"
+}

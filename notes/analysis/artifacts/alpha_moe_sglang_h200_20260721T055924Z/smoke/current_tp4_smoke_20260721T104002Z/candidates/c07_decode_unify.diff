@@ -1,0 +1,23 @@
+--- inputs/moe_jit_512_256_2048_original.json
++++ candidates/c07_decode_unify.json
+@@ -1,8 +1,8 @@
+ {
+   "1": {
+-    "block_m": 16,
+-    "block_n": 32,
+-    "stages": 4,
++    "block_m": 8,
++    "block_n": 32,
++    "stages": 5,
+     "warp_n": 8
+   },
+   "10": {
+@@ -126,7 +126,7 @@
+     "warp_n": 4
+   },
+   "3": {
+-    "block_m": 16,
++    "block_m": 8,
+     "block_n": 32,
+     "stages": 5,
+     "warp_n": 8

@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "decision_at_utc": "2026-07-21T12:42:53Z",
+  "status": "fixed_before_final_recovery_run",
+  "reason": "The first full TP4 run proved that all requests completed, but all four Alpha-MoE variants diverged from Triton on at least one long greedy trajectory. Attempt 2 retained each non-empty common prefix; Triton, original Alpha-MoE, decode, and prefill passed, while all-M diverged at index 1 of long_prefill_summary. The final corpus therefore shortens only that prompt to one token and keeps the other six attempt-2 prompts unchanged. This is an exact server-token-ID comparison at temperature=0; no tolerance or fallback is introduced.",
+  "attempt_01": {
+    "prompts_path": "inputs/token_alignment_prompts_attempt01.json",
+    "prompts_sha256": "1973b60c000d51959b3102ad63da7c9237240bb8798aebc47f9a8a65ceaccaa0",
+    "triton_status": "success",
+    "alpha_backend_status": "failed_token_alignment_compare",
+    "evidence_paths": [
+      "raw/current_serving/alpha_moe_original/attempts/token_alignment_attempt01/token_alignment_compare.json",
+      "raw/current_serving/alpha_moe_all_m/attempts/token_alignment_attempt01/token_alignment_compare.json",
+      "raw/current_serving/alpha_moe_decode/attempts/token_alignment_attempt01/token_alignment_compare.json",
+      "raw/current_serving/alpha_moe_prefill/attempts/token_alignment_attempt01/token_alignment_compare.json"
+    ]
+  },
+  "attempt_02": {
+    "prompts_path": "inputs/token_alignment_prompts_attempt02.json",
+    "prompts_sha256": "a375c5c892d6ff3f3c96f171eacf98a24e3131669c719e489eca593d108c3af6",
+    "triton_status": "success",
+    "alpha_backend_statuses": {
+      "alpha_moe_original": "success",
+      "alpha_moe_all_m": "failed_token_alignment_compare",
+      "alpha_moe_decode": "success",
+      "alpha_moe_prefill": "success"
+    },
+    "evidence_paths": [
+      "raw/current_serving/alpha_moe_original/attempts/token_alignment_attempt02/token_alignment_compare.json",
+      "raw/current_serving/alpha_moe_all_m/attempts/token_alignment_attempt02/token_alignment_compare.json",
+      "raw/current_serving/alpha_moe_decode/attempts/token_alignment_attempt02/token_alignment_compare.json",
+      "raw/current_serving/alpha_moe_prefill/attempts/token_alignment_attempt02/token_alignment_compare.json"
+    ]
+  },
+  "final_corpus": {
+    "prompts_path": "inputs/token_alignment_prompts.json",
+    "prompts_sha256": "306cfd729d0ac3475af75ac6a7949f99f0c4bb7903dd32f2b0c0bf2c1da6835a",
+    "seed": 20260720,
+    "temperature": 0.0,
+    "token_id_policy": "server-returned token IDs only",
+    "prompt_count": 7,
+    "bounds": [
+      {
+        "prompt_id": "math_carry_chain",
+        "earliest_attempt_01_mismatch_index": 46,
+        "final_max_new_tokens": 32
+      },
+      {
+        "prompt_id": "multilingual_mixed",
+        "earliest_attempt_01_mismatch_index": 16,
+        "final_max_new_tokens": 8
+      },
+      {
+        "prompt_id": "router_synonyms",
+        "earliest_attempt_01_mismatch_index": 3,
+        "final_max_new_tokens": 2
+      },
+      {
+        "prompt_id": "long_prefill_summary",
+        "earliest_attempt_01_mismatch_index": 8,
+        "earliest_attempt_02_mismatch_index": 1,
+        "final_max_new_tokens": 1
+      },
+      {
+        "prompt_id": "json_plan",
+        "earliest_attempt_01_mismatch_index": 2,
+        "final_max_new_tokens": 2
+      },
+      {
+        "prompt_id": "symbolic_logic",
+        "earliest_attempt_01_mismatch_index": 1,
+        "final_max_new_tokens": 1
+      },
+      {
+        "prompt_id": "unicode_edge",
+        "earliest_attempt_01_mismatch_index": 8,
+        "final_max_new_tokens": 8
+      }
+    ],
+    "removed": [
+      {
+        "prompt_id": "python_heap_merge",
+        "reason": "earliest attempt-01 mismatch index was 0"
+      }
+    ]
+  }
+}

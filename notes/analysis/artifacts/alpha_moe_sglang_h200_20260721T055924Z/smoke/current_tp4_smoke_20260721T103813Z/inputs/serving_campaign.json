@@ -1,0 +1,314 @@
+{
+  "schema_version": 1,
+  "campaign_id": "alpha_moe_sglang_h200_20260721T055924Z",
+  "created_at_utc": "2026-07-21T05:59:24Z",
+  "local_artifact_root": "C:\\Users\\t-chendili\\git\\copilot-worktrees\\Alpha-MoE\\lurkrazy-probable-lamp\\notes\\analysis\\artifacts\\alpha_moe_sglang_h200_20260721T055924Z",
+  "remote_artifact_root": "/home/t-chendili/git/Alpha-MoE-alpha-moe-sglang-h200-20260721T055924Z/notes/analysis/artifacts/alpha_moe_sglang_h200_20260721T055924Z",
+  "host": {
+    "name": "mexico2",
+    "fqdn": "aifx-clou000002",
+    "gpu_preflight": {
+      "required_name_substring": "H200",
+      "max_utilization_percent": 10,
+      "max_memory_used_mib": 2048,
+      "require_no_compute_processes": true
+    },
+    "gpu_indices": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "gpu_uuids": [
+      "GPU-fea36592-5efe-1473-93d5-fb4234732d1c",
+      "GPU-4d59ba77-214f-8497-b3d5-633c2daec974",
+      "GPU-4ef95a9f-42e7-d269-9750-3a01ba92edb4",
+      "GPU-09be9e7c-fadf-d2d4-69de-f4815fcc22e3"
+    ],
+    "lease_ids": [
+      "60de03be-8213-4ad3-bd1e-7b1527f255c1",
+      "a257e3ef-46fc-4da0-8a4e-31343b11e194",
+      "c19d68d5-5bb6-4e91-aa30-9b21d17d4263",
+      "9152110c-263b-4571-89ff-33c02284061d"
+    ]
+  },
+  "image": {
+    "name": "alpha-moe-sglang:current-247b633",
+    "id": "sha256:d7d640d02c9dec9f47d8a353c17c6f8db55c74d5c567150f8f0ba06eda585c70",
+    "run_reference": "sha256:d7d640d02c9dec9f47d8a353c17c6f8db55c74d5c567150f8f0ba06eda585c70",
+    "expected_labels": {
+      "org.opencontainers.image.revision": "247b633718da744f6eb9769439a13124d113a72e",
+      "ai.alpha-moe.commit": "0fbed62bdda3702fd5d4b8c497e68746f0304c3a"
+    }
+  },
+  "source_identities": {
+    "sglang_current_commit": "247b633718da744f6eb9769439a13124d113a72e",
+    "alpha_moe_dependency_commit": "0fbed62bdda3702fd5d4b8c497e68746f0304c3a",
+    "source_identities_path": "inputs/source_identities.json"
+  },
+  "model": {
+    "id": "Qwen/Qwen3-Next-80B-A3B-Thinking-FP8",
+    "served_model_name": "Qwen/Qwen3-Next-80B-A3B-Thinking-FP8",
+    "revision": "1a28d48a94e799860201879be67616b9e21c4bd2",
+    "snapshot_path": "/data/hf/t-chendili/hub/models--Qwen--Qwen3-Next-80B-A3B-Thinking-FP8/snapshots/1a28d48a94e799860201879be67616b9e21c4bd2"
+  },
+  "mounts": {
+    "model_cache": {
+      "host_path": "/data/hf",
+      "container_path": "/data/hf",
+      "mode": "ro"
+    },
+    "artifact_root": {
+      "host_path": "/home/t-chendili/git/Alpha-MoE-alpha-moe-sglang-h200-20260721T055924Z/notes/analysis/artifacts/alpha_moe_sglang_h200_20260721T055924Z",
+      "container_path": "/home/t-chendili/git/Alpha-MoE-alpha-moe-sglang-h200-20260721T055924Z/notes/analysis/artifacts/alpha_moe_sglang_h200_20260721T055924Z",
+      "mode": "rw"
+    }
+  },
+  "server": {
+    "module": "sglang.launch_server",
+    "host": "0.0.0.0",
+    "port": 30100,
+    "common_args": {
+      "--model-path": "/data/hf/t-chendili/hub/models--Qwen--Qwen3-Next-80B-A3B-Thinking-FP8/snapshots/1a28d48a94e799860201879be67616b9e21c4bd2",
+      "--revision": "1a28d48a94e799860201879be67616b9e21c4bd2",
+      "--served-model-name": "Qwen/Qwen3-Next-80B-A3B-Thinking-FP8",
+      "--tp-size": 4,
+      "--dtype": "bfloat16",
+      "--max-running-requests": 32,
+      "--context-length": 16384,
+      "--mem-fraction-static": 0.85,
+      "--quantization": "fp8",
+      "--host": "0.0.0.0",
+      "--port": 30100,
+      "--cuda-graph-bs": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "--cuda-graph-max-bs": 8
+    },
+    "common_flags": [
+      "--disable-shared-experts-fusion"
+    ],
+    "forbidden_args": [
+      "--disable-cuda-graph",
+      "--disable-piecewise-cuda-graph",
+      "--enable-speculative-decoding"
+    ],
+    "expected_server_info": {
+      "tp_size": 4,
+      "dtype": "bfloat16",
+      "max_running_requests": 32,
+      "context_length": 16384,
+      "mem_fraction_static": 0.85,
+      "quantization": "fp8",
+      "disable_shared_experts_fusion": true,
+      "cuda_graph_bs": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "cuda_graph_max_bs": 8,
+      "disable_cuda_graph": false,
+      "disable_piecewise_cuda_graph": true
+    },
+    "cuda_graph_policy": {
+      "full_decode_graph": "enabled",
+      "piecewise_prefill_graph": "auto_disabled_by_model",
+      "reason": "Qwen3NextForCausalLM is listed in piecewise_cuda_graph_disabled_model_archs at SGLang 247b633718da744f6eb9769439a13124d113a72e",
+      "source_path": "python/sglang/srt/configs/model_config.py"
+    },
+    "startup_timeout_s": 1800,
+    "startup_log_required_markers": [
+      "Capture cuda graph bs",
+      "Disable piecewise CUDA graph because --disable-piecewise-cuda-graph is set"
+    ],
+    "startup_log_reject_patterns": [
+      "Capture cuda graph failed",
+      "CUDA graph capture failed",
+      "CUDA graph capture error",
+      "MoE runner backend fallback",
+      "MoE runner backend override",
+      "Overriding moe_runner_backend"
+    ],
+    "startup_log_warning_patterns": [
+      "fallback",
+      "fall back",
+      "overriding"
+    ]
+  },
+  "inputs": {
+    "serving_workloads": {
+      "path": "inputs/serving_workloads.json",
+      "sha256": "f2abe67d6a1fb2b2f0bccf9b312a2a039043a72bac38825b1d842c6b5bb15378"
+    },
+    "token_alignment_prompts": {
+      "path": "inputs/token_alignment_prompts.json",
+      "sha256": "1973b60c000d51959b3102ad63da7c9237240bb8798aebc47f9a8a65ceaccaa0"
+    },
+    "gsm8k": {
+      "url": "https://raw.githubusercontent.com/openai/grade-school-math/master/grade_school_math/data/test.jsonl",
+      "local_path": "inputs/gsm8k_test.jsonl",
+      "expected_dataset_rows": 1319,
+      "expected_total": 1314,
+      "sha256": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+      "download_policy": "explicit fetch subcommand only; evaluation never downloads implicitly"
+    }
+  },
+  "token_alignment": {
+    "seed": 20260720,
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "baseline_backend": "triton",
+    "token_id_method_policy": "server output_ids or server output-token logprob IDs only for campaign gates; local tokenizer fallback requires explicit diagnostic CLI opt-in"
+  },
+  "gsm8k": {
+    "num_shots": 5,
+    "mode": "chat",
+    "chat_template_kwargs": {
+      "enable_thinking": true
+    },
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 2048,
+    "concurrency": 64,
+    "accuracy_tolerance_vs_triton": 0.01,
+    "invalid_must_equal": 0
+  },
+  "serving": {
+    "module": "sglang.bench_serving",
+    "backend": "sglang",
+    "dataset_name": "random",
+    "tokenize_prompt": true,
+    "workloads_path": "inputs/serving_workloads.json",
+    "workload_sha256": "f2abe67d6a1fb2b2f0bccf9b312a2a039043a72bac38825b1d842c6b5bb15378",
+    "regimes": [
+      {
+        "name": "interactive",
+        "input_length": 64,
+        "output_length": 32,
+        "num_prompts": 4,
+        "max_concurrency": 1,
+        "request_rate": "inf",
+        "random_range_ratio": 1.0
+      },
+      {
+        "name": "batched_decode",
+        "input_length": 128,
+        "output_length": 128,
+        "num_prompts": 8,
+        "max_concurrency": 4,
+        "request_rate": "inf",
+        "random_range_ratio": 1.0
+      },
+      {
+        "name": "long_prefill",
+        "input_length": 2048,
+        "output_length": 32,
+        "num_prompts": 3,
+        "max_concurrency": 1,
+        "request_rate": "inf",
+        "random_range_ratio": 1.0
+      },
+      {
+        "name": "high_concurrency",
+        "input_length": 64,
+        "output_length": 64,
+        "num_prompts": 8,
+        "max_concurrency": 8,
+        "request_rate": "inf",
+        "random_range_ratio": 1.0
+      },
+      {
+        "name": "mixed_prefill",
+        "input_length": 512,
+        "output_length": 128,
+        "num_prompts": 6,
+        "max_concurrency": 3,
+        "request_rate": 4.0,
+        "random_range_ratio": 0.5
+      }
+    ],
+    "seed": 20260720,
+    "warmup_repeats": 1,
+    "measured_repeats": 3,
+    "status_policy": "warmups are separate; exactly three measured repeat slots are repeat_01..repeat_03 and are never overwritten"
+  },
+  "docker": {
+    "command": [
+      "sudo",
+      "docker"
+    ],
+    "network": "host",
+    "ipc": "host",
+    "shm_size": "32g",
+    "ulimits": [
+      "memlock=-1",
+      "stack=67108864"
+    ],
+    "env": {
+      "CUDA_VISIBLE_DEVICES": "0,1,2,3",
+      "HF_HOME": "/data/hf/t-chendili",
+      "HF_HUB_CACHE": "/data/hf/t-chendili/hub",
+      "HF_HUB_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1"
+    },
+    "gpu_visibility": "Expose host GPU UUIDs in listed order and set CUDA_VISIBLE_DEVICES=0,1,2,3 inside the container.",
+    "label_key": "alpha_moe_campaign",
+    "label_value": "alpha_moe_sglang_h200_20260721T055924Z"
+  },
+  "runtime_identity": {
+    "expected": {
+      "alpha_moe_dependency_commit": "0fbed62bdda3702fd5d4b8c497e68746f0304c3a",
+      "torch_version": "2.11.0+cu130",
+      "torch_cuda": "13.0"
+    }
+  },
+  "backends": [
+    {
+      "id": "triton",
+      "moe_runner_backend": "triton",
+      "expected_resolved_backend": "triton",
+      "alpha_moe_config": null,
+      "alpha_moe_config_sha256": null,
+      "description": "Current-image Triton MoE baseline"
+    },
+    {
+      "id": "alpha_moe_original",
+      "moe_runner_backend": "alpha_moe",
+      "expected_resolved_backend": "alpha_moe",
+      "alpha_moe_config": "inputs/moe_jit_512_256_2048_original.json",
+      "alpha_moe_config_sha256": "a435c53e64b3a7ba79b7de6a224a26ed56cc4d10db337acbcc0c84a27ed3e9cc",
+      "description": "Original Alpha-MoE JIT tuning config"
+    },
+    {
+      "id": "alpha_moe_all_m",
+      "moe_runner_backend": "alpha_moe",
+      "expected_resolved_backend": "alpha_moe",
+      "candidate_id": "c01_prefill_stage3",
+      "alpha_moe_config": "candidates/c01_prefill_stage3.json",
+      "alpha_moe_config_sha256": "fcf8c546edb1083db8d3dd35bae0cce53ac04653b35accb6801049a72f66a654",
+      "selection_note": "Deterministic duplicate-backfill selection for all_m slot; not a speedup claim."
+    },
+    {
+      "id": "alpha_moe_decode",
+      "moe_runner_backend": "alpha_moe",
+      "expected_resolved_backend": "alpha_moe",
+      "candidate_id": "c02_prefill_stage5",
+      "alpha_moe_config": "candidates/c02_prefill_stage5.json",
+      "alpha_moe_config_sha256": "afccba81629432d3bc218d9942910d7455f0389635aed15c0ff0450b032c8570",
+      "selection_note": "Deterministic duplicate-backfill selection for decode slot; not a speedup claim."
+    },
+    {
+      "id": "alpha_moe_prefill",
+      "moe_runner_backend": "alpha_moe",
+      "expected_resolved_backend": "alpha_moe",
+      "candidate_id": "c03_prefill_bn64_wn4",
+      "alpha_moe_config": "candidates/c03_prefill_bn64_wn4.json",
+      "alpha_moe_config_sha256": "ba6da23f5c34c1d20d153148f588f84aad86337cde26726e5f1de6aba792b1f9",
+      "selection_note": "Deterministic duplicate-backfill selection for prefill slot; not a speedup claim."
+    }
+  ]
+}

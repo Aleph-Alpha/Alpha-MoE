@@ -1,0 +1,16 @@
+{
+  "backend": "triton",
+  "ended_at_utc": "2026-07-21T12:26:20.767087Z",
+  "gsm8k_limit": null,
+  "phases": {
+    "backend_resolution": "success",
+    "container_identity": "success",
+    "server_startup": "success",
+    "token_alignment": "success"
+  },
+  "schema_version": 1,
+  "scope": "full",
+  "started_at_utc": "2026-07-21T12:22:20.208901Z",
+  "status": "success",
+  "token_alignment_limit": null
+}

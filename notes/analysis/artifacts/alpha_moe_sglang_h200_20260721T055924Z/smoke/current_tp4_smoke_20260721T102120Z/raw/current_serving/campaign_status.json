@@ -1,0 +1,31 @@
+{
+  "allow_smoke_serving": true,
+  "backend_statuses": [
+    {
+      "backend": "triton",
+      "ended_at_utc": "2026-07-21T10:28:19.045037Z",
+      "gsm8k_limit": 20,
+      "phases": {
+        "backend_resolution": "success",
+        "container_identity": "success",
+        "server_startup": "success",
+        "token_alignment": "failed"
+      },
+      "schema_version": 1,
+      "scope": "smoke",
+      "started_at_utc": "2026-07-21T10:23:49.547312Z",
+      "status": "failed",
+      "token_alignment_limit": 1
+    }
+  ],
+  "created_at_utc": "2026-07-21T10:28:19.045319Z",
+  "expected_serving_repeats_per_backend": 1,
+  "full_campaign": false,
+  "full_complete": false,
+  "gsm8k_limit": 20,
+  "preflight_status": "success",
+  "schema_version": 1,
+  "scope": "smoke",
+  "status": "incomplete",
+  "token_alignment_limit": 1
+}

@@ -1,0 +1,21 @@
+{
+  "backend": "base_triton",
+  "cleanup": {
+    "container_id": "81f98ef8fa5754049b8ee78a8cbd668843cbb09b75b7ef2f6e3317689dbba12f",
+    "status": "success"
+  },
+  "container_id": "81f98ef8fa5754049b8ee78a8cbd668843cbb09b75b7ef2f6e3317689dbba12f",
+  "ended_at_utc": "2026-07-21T17:30:21.663929Z",
+  "phases": {
+    "identity": "success",
+    "serving": "success"
+  },
+  "schema_version": 1,
+  "serving_summary": {
+    "expected_repeats": 15,
+    "failed_repeats": [],
+    "validated_repeats": 15
+  },
+  "started_at_utc": "2026-07-21T17:13:51.284021Z",
+  "status": "success"
+}

@@ -1,0 +1,28 @@
+{
+  "campaign_id": "alpha_moe_sglang_h200_20260721T055924Z",
+  "checks": {
+    "current_serving_cells": 25,
+    "current_serving_repeats": 75,
+    "gsm8k_backends": 5,
+    "identities": "checked",
+    "leases_released": 4,
+    "manifest_and_inventory": "success",
+    "pr_serving_cells": 10,
+    "pr_serving_repeats": 30,
+    "regeneration_idempotence": {
+      "changed_outputs": [],
+      "command": [
+        "C:\\Users\\t-chendili\\AppData\\Local\\Programs\\Python\\Python312-arm64\\python.exe",
+        "scripts/regenerate.py",
+        "--manifest",
+        "manifest.json"
+      ],
+      "exit_code": 0
+    },
+    "token_alignment_backends": 5
+  },
+  "errors": [],
+  "manifest_sha256": "770c94cd19b94b5b9250ebe4d008bd41858b1132cc3604e37168e031477dc58c",
+  "schema_version": 1,
+  "status": "success"
+}

@@ -1,0 +1,1094 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.9.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+[2026-07-21 17:14:40] WARNING server_args.py:1222: Disabling overlap schedule since MambaRadixCache is not compatible with overlap schedule currently, try to use --disable-radix-cache if overlap schedule is necessary
+[2026-07-21 17:14:40] WARNING server_args.py:1310: Attention backend not explicitly specified. Use flashinfer backend by default.
+[2026-07-21 17:14:41] server_args=ServerArgs(model_path='/data/hf/t-chendili/hub/models--Qwen--Qwen3-Next-80B-A3B-Thinking-FP8/snapshots/1a28d48a94e799860201879be67616b9e21c4bd2', tokenizer_path='/data/hf/t-chendili/hub/models--Qwen--Qwen3-Next-80B-A3B-Thinking-FP8/snapshots/1a28d48a94e799860201879be67616b9e21c4bd2', tokenizer_mode='auto', tokenizer_worker_num=1, skip_tokenizer_init=False, load_format='auto', model_loader_extra_config='{}', trust_remote_code=False, context_length=16384, is_embedding=False, enable_multimodal=None, revision='1a28d48a94e799860201879be67616b9e21c4bd2', model_impl='auto', host='0.0.0.0', port=30200, fastapi_root_path='', grpc_mode=False, skip_server_warmup=False, warmups=None, nccl_port=None, checkpoint_engine_wait_weights_before_ready=False, dtype='bfloat16', quantization='fp8', quantization_param_path=None, kv_cache_dtype='auto', enable_fp32_lm_head=False, modelopt_quant=None, modelopt_checkpoint_restore_path=None, modelopt_checkpoint_save_path=None, modelopt_export_path=None, quantize_and_serve=False, mem_fraction_static=0.85, max_running_requests=32, max_queued_requests=None, max_total_tokens=None, chunked_prefill_size=8192, max_prefill_tokens=16384, schedule_policy='fcfs', enable_priority_scheduling=False, abort_on_priority_when_disabled=False, schedule_low_priority_values_first=False, priority_scheduling_preemption_threshold=10, schedule_conservativeness=1.0, page_size=1, hybrid_kvcache_ratio=None, swa_full_tokens_ratio=0.8, disable_hybrid_swa_memory=False, radix_eviction_policy='lru', device='cuda', tp_size=4, pp_size=1, pp_max_micro_batch_size=None, stream_interval=1, stream_output=False, random_seed=569940826, constrained_json_whitespace_pattern=None, constrained_json_disable_any_whitespace=False, watchdog_timeout=300, dist_timeout=None, download_dir=None, base_gpu_id=0, gpu_id_step=1, sleep_on_idle=False, mm_process_config={}, log_level='info', log_level_http=None, log_requests=False, log_requests_level=2, crash_dump_folder=None, show_time_cost=False, enable_metrics=False, enable_metrics_for_all_schedulers=False, tokenizer_metrics_custom_labels_header='x-custom-labels', tokenizer_metrics_allowed_custom_labels=None, bucket_time_to_first_token=None, bucket_inter_token_latency=None, bucket_e2e_request_latency=None, collect_tokens_histogram=False, prompt_tokens_buckets=None, generation_tokens_buckets=None, gc_warning_threshold_secs=0.0, decode_log_interval=40, enable_request_time_stats_logging=False, kv_events_config=None, enable_trace=False, otlp_traces_endpoint='localhost:4317', export_metrics_to_file=False, export_metrics_to_file_dir=None, api_key=None, served_model_name='Qwen/Qwen3-Next-80B-A3B-Thinking-FP8', weight_version='default', chat_template=None, completion_template=None, file_storage_path='sglang_storage', enable_cache_report=False, reasoning_parser=None, tool_call_parser=None, tool_server=None, sampling_defaults='model', dp_size=1, load_balance_method='round_robin', load_watch_interval=0.1, prefill_round_robin_balance=False, dist_init_addr=None, nnodes=1, node_rank=0, json_model_override_args='{}', preferred_sampling_params=None, enable_lora=None, max_lora_rank=None, lora_target_modules=None, lora_paths=None, max_loaded_loras=None, max_loras_per_batch=8, lora_eviction_policy='lru', lora_backend='csgmv', max_lora_chunk_size=16, attention_backend='flashinfer', decode_attention_backend=None, prefill_attention_backend=None, sampling_backend='flashinfer', grammar_backend='xgrammar', mm_attention_backend=None, nsa_prefill_backend='flashmla_sparse', nsa_decode_backend='fa3', enable_flashinfer_autotune=False, speculative_algorithm=None, speculative_draft_model_path=None, speculative_draft_model_revision=None, speculative_draft_load_format=None, speculative_num_steps=None, speculative_eagle_topk=None, speculative_num_draft_tokens=None, speculative_accept_threshold_single=1.0, speculative_accept_threshold_acc=1.0, speculative_token_map=None, speculative_attention_mode='prefill', speculative_moe_runner_backend=None, speculative_ngram_min_match_window_size=1, speculative_ngram_max_match_window_size=12, speculative_ngram_min_bfs_breadth=1, speculative_ngram_max_bfs_breadth=10, speculative_ngram_match_type='BFS', speculative_ngram_branch_length=18, speculative_ngram_capacity=10000000, ep_size=1, moe_a2a_backend='none', moe_runner_backend='triton', flashinfer_mxfp4_moe_precision='default', enable_flashinfer_allreduce_fusion=False, deepep_mode='auto', ep_num_redundant_experts=0, ep_dispatch_algorithm=None, init_expert_location='trivial', enable_eplb=False, eplb_algorithm='auto', eplb_rebalance_num_iterations=1000, eplb_rebalance_layers_per_chunk=None, eplb_min_rebalancing_utilization_threshold=1.0, expert_distribution_recorder_mode=None, expert_distribution_recorder_buffer_size=1000, enable_expert_distribution_metrics=False, deepep_config=None, moe_dense_tp_size=None, elastic_ep_backend=None, mooncake_ib_device=None, max_mamba_cache_size=None, mamba_ssm_dtype='float32', mamba_full_memory_ratio=0.9, enable_hierarchical_cache=False, hicache_ratio=2.0, hicache_size=0, hicache_write_policy='write_through', hicache_io_backend='kernel', hicache_mem_layout='layer_first', hicache_storage_backend=None, hicache_storage_prefetch_policy='best_effort', hicache_storage_backend_extra_config=None, enable_lmcache=False, kt_weight_path=None, kt_method='AMXINT4', kt_cpuinfer=None, kt_threadpool_count=2, kt_num_gpu_experts=None, kt_max_deferred_experts_per_token=None, dllm_algorithm=None, dllm_block_size=None, enable_double_sparsity=False, ds_channel_config_path=None, ds_heavy_channel_num=32, ds_heavy_token_num=256, ds_heavy_channel_type='qk', ds_sparse_decode_threshold=4096, cpu_offload_gb=0, offload_group_size=-1, offload_num_in_group=1, offload_prefetch_step=1, offload_mode='cpu', multi_item_scoring_delimiter=None, disable_radix_cache=False, cuda_graph_max_bs=8, cuda_graph_bs=[1, 2, 4, 8], disable_cuda_graph=False, disable_cuda_graph_padding=False, enable_profile_cuda_graph=False, enable_cudagraph_gc=False, enable_layerwise_nvtx_marker=False, enable_nccl_nvls=False, enable_symm_mem=False, disable_flashinfer_cutlass_moe_fp4_allgather=False, enable_tokenizer_batch_encode=False, disable_tokenizer_batch_decode=False, disable_outlines_disk_cache=False, disable_custom_all_reduce=False, enable_mscclpp=False, enable_torch_symm_mem=False, disable_overlap_schedule=True, enable_mixed_chunk=False, enable_dp_attention=False, enable_dp_lm_head=False, enable_two_batch_overlap=False, enable_single_batch_overlap=False, tbo_token_distribution_threshold=0.48, enable_torch_compile=False, enable_piecewise_cuda_graph=False, enable_torch_compile_debug_mode=False, torch_compile_max_bs=32, piecewise_cuda_graph_max_tokens=4096, piecewise_cuda_graph_tokens=[4, 8, 12, 16, 20, 24, 28, 32, 48, 64, 80, 96, 112, 128, 144, 160, 176, 192, 208, 224, 240, 256, 288, 320, 352, 384, 416, 448, 480, 512, 640, 768, 896, 1024, 1152, 1280, 1408, 1536, 1664, 1792, 1920, 2048, 2176, 2304, 2432, 2560, 2688, 2816, 2944, 3072, 3200, 3328, 3456, 3584, 3712, 3840, 3968, 4096], piecewise_cuda_graph_compiler='eager', torchao_config='', enable_nan_detection=False, enable_p2p_check=False, triton_attention_reduce_in_fp32=False, triton_attention_num_kv_splits=8, triton_attention_split_tile_size=None, num_continuous_decode_steps=1, delete_ckpt_after_loading=False, enable_memory_saver=False, enable_weights_cpu_backup=False, enable_draft_weights_cpu_backup=False, allow_auto_truncate=False, enable_custom_logit_processor=False, flashinfer_mla_disable_ragged=False, disable_shared_experts_fusion=True, disable_chunked_prefix_cache=False, disable_fast_image_processor=False, keep_mm_feature_on_device=False, enable_return_hidden_states=False, scheduler_recv_interval=1, numa_node=None, enable_deterministic_inference=False, rl_on_policy_target=None, enable_attn_tp_input_scattered=False, enable_nsa_prefill_context_parallel=False, enable_dynamic_batch_tokenizer=False, dynamic_batch_tokenizer_batch_size=32, dynamic_batch_tokenizer_batch_timeout=0.002, debug_tensor_dump_output_folder=None, debug_tensor_dump_layers=None, debug_tensor_dump_input_file=None, debug_tensor_dump_inject=False, disaggregation_mode='null', disaggregation_transfer_backend='mooncake', disaggregation_bootstrap_port=8998, disaggregation_decode_tp=None, disaggregation_decode_dp=None, disaggregation_prefill_pp=1, disaggregation_ib_device=None, disaggregation_decode_enable_offload_kvcache=False, num_reserved_decode_tokens=512, disaggregation_decode_polling_interval=1, custom_weight_loader=[], weight_loader_disable_mmap=False, remote_instance_weight_loader_seed_instance_ip=None, remote_instance_weight_loader_seed_instance_service_port=None, remote_instance_weight_loader_send_weights_group_ports=None, enable_pdmux=False, pdmux_config_path=None, sm_group_num=8, mm_max_concurrent_calls=32, mm_per_request_timeout=10.0, enable_broadcast_mm_inputs_process=False, decrypted_config_file=None, decrypted_draft_config_file=None, mm_enable_dp_encoder=False, forward_hooks=None)
+[2026-07-21 17:14:41] Using default HuggingFace chat template with detected content format: string
+[2026-07-21 17:14:41] Detected the force reasoning pattern in chat template.
+[2026-07-21 17:14:47 TP3] Init torch distributed begin.
+[2026-07-21 17:14:47 TP2] Init torch distributed begin.
+[2026-07-21 17:14:47 TP0] Init torch distributed begin.
+[2026-07-21 17:14:47 TP1] Init torch distributed begin.
+[Gloo] Rank 0 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 1 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 2 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 3 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 1 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 3 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 0 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 2 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[2026-07-21 17:14:48 TP0] sglang is using nccl==2.27.5
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 2 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 1 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 3 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[2026-07-21 17:14:48 TP0] Init torch distributed ends. mem usage=1.24 GB
+[2026-07-21 17:14:48 TP3] Init torch distributed ends. mem usage=1.05 GB
+[2026-07-21 17:14:48 TP2] Init torch distributed ends. mem usage=1.29 GB
+[2026-07-21 17:14:48 TP1] Init torch distributed ends. mem usage=1.29 GB
+[2026-07-21 17:14:49 TP0] Ignore import error when loading sglang.srt.models.mindspore: name 'ms' is not defined
+[2026-07-21 17:14:49 TP2] Ignore import error when loading sglang.srt.models.mindspore: name 'ms' is not defined
+[2026-07-21 17:14:49 TP3] Ignore import error when loading sglang.srt.models.mindspore: name 'ms' is not defined
+[2026-07-21 17:14:49 TP1] Ignore import error when loading sglang.srt.models.mindspore: name 'ms' is not defined
+[2026-07-21 17:14:50 TP0] Load weight begin. avail mem=137.95 GB
+[2026-07-21 17:14:50 TP0] Detected fp8 checkpoint.
+[2026-07-21 17:14:50 TP3] Load weight begin. avail mem=138.13 GB
+`torch_dtype` is deprecated! Use `dtype` instead!
+`torch_dtype` is deprecated! Use `dtype` instead!
+[2026-07-21 17:14:50 TP0] using attn output gate!
+[2026-07-21 17:14:50 TP3] using attn output gate!
+[2026-07-21 17:14:50 TP2] Load weight begin. avail mem=137.90 GB
+`torch_dtype` is deprecated! Use `dtype` instead!
+[2026-07-21 17:14:50 TP2] using attn output gate!
+[2026-07-21 17:14:50 TP1] Load weight begin. avail mem=137.90 GB
+`torch_dtype` is deprecated! Use `dtype` instead!
+[2026-07-21 17:14:50 TP1] using attn output gate!
+
+Loading safetensors checkpoint shards:   0% Completed | 0/8 [00:00<?, ?it/s]
+
+Loading safetensors checkpoint shards:  12% Completed | 1/8 [00:02<00:20,  2.92s/it]
+
+Loading safetensors checkpoint shards:  25% Completed | 2/8 [00:06<00:18,  3.07s/it]
+
+Loading safetensors checkpoint shards:  38% Completed | 3/8 [00:09<00:15,  3.14s/it]
+
+Loading safetensors checkpoint shards:  50% Completed | 4/8 [00:12<00:12,  3.05s/it]
+
+Loading safetensors checkpoint shards:  62% Completed | 5/8 [00:15<00:09,  3.10s/it]
+
+Loading safetensors checkpoint shards:  75% Completed | 6/8 [00:18<00:06,  3.14s/it]
+
+Loading safetensors checkpoint shards:  88% Completed | 7/8 [00:20<00:02,  2.65s/it]
+[2026-07-21 17:15:13 TP1] Load weight end. type=Qwen3NextForCausalLM, dtype=torch.bfloat16, avail mem=119.04 GB, mem usage=18.86 GB.
+[2026-07-21 17:15:13 TP3] Load weight end. type=Qwen3NextForCausalLM, dtype=torch.bfloat16, avail mem=119.27 GB, mem usage=18.86 GB.
+[2026-07-21 17:15:13 TP2] Load weight end. type=Qwen3NextForCausalLM, dtype=torch.bfloat16, avail mem=119.04 GB, mem usage=18.86 GB.
+
+Loading safetensors checkpoint shards: 100% Completed | 8/8 [00:23<00:00,  2.81s/it]
+
+Loading safetensors checkpoint shards: 100% Completed | 8/8 [00:23<00:00,  2.93s/it]
+
+[2026-07-21 17:15:14 TP0] Load weight end. type=Qwen3NextForCausalLM, dtype=torch.bfloat16, avail mem=119.08 GB, mem usage=18.86 GB.
+[2026-07-21 17:15:14 TP0] Using KV cache dtype: torch.bfloat16
+[2026-07-21 17:15:14 TP3] Mamba Cache is allocated. max_mamba_cache_size: 2589, conv_state size: 1.07GB, ssm_state size: 45.53GB 
+[2026-07-21 17:15:14 TP0] Mamba Cache is allocated. max_mamba_cache_size: 2589, conv_state size: 1.07GB, ssm_state size: 45.53GB 
+[2026-07-21 17:15:14 TP1] Mamba Cache is allocated. max_mamba_cache_size: 2589, conv_state size: 1.07GB, ssm_state size: 45.53GB 
+[2026-07-21 17:15:14 TP2] Mamba Cache is allocated. max_mamba_cache_size: 2589, conv_state size: 1.07GB, ssm_state size: 45.53GB 
+[2026-07-21 17:15:14 TP3] KV Cache is allocated. #tokens: 4522853, K size: 25.88 GB, V size: 25.88 GB
+[2026-07-21 17:15:14 TP3] Memory pool end. avail mem=20.84 GB
+[2026-07-21 17:15:14 TP0] KV Cache is allocated. #tokens: 4522853, K size: 25.88 GB, V size: 25.88 GB
+[2026-07-21 17:15:14 TP0] Memory pool end. avail mem=20.65 GB
+[2026-07-21 17:15:14 TP2] KV Cache is allocated. #tokens: 4522853, K size: 25.88 GB, V size: 25.88 GB
+[2026-07-21 17:15:14 TP2] Memory pool end. avail mem=20.61 GB
+[2026-07-21 17:15:14 TP1] KV Cache is allocated. #tokens: 4522853, K size: 25.88 GB, V size: 25.88 GB
+[2026-07-21 17:15:14 TP1] Memory pool end. avail mem=20.61 GB
+[2026-07-21 17:15:14 TP3] Using hybrid linear attention backend for hybrid GDN models.
+[2026-07-21 17:15:14 TP3] Capture cuda graph begin. This can take up to several minutes. avail mem=20.27 GB
+[2026-07-21 17:15:14 TP2] Using hybrid linear attention backend for hybrid GDN models.
+[2026-07-21 17:15:14 TP2] Capture cuda graph begin. This can take up to several minutes. avail mem=20.04 GB
+[2026-07-21 17:15:14 TP0] Using hybrid linear attention backend for hybrid GDN models.
+[2026-07-21 17:15:14 TP0] Capture cuda graph begin. This can take up to several minutes. avail mem=20.08 GB
+[2026-07-21 17:15:14 TP0] Capture cuda graph bs [1, 2, 4, 8]
+[2026-07-21 17:15:14 TP1] Using hybrid linear attention backend for hybrid GDN models.
+[2026-07-21 17:15:14 TP1] Capture cuda graph begin. This can take up to several minutes. avail mem=20.04 GB
+
+  0%|          | 0/4 [00:00<?, ?it/s]
+Capturing batches (bs=8 avail_mem=20.08 GB):   0%|          | 0/4 [00:00<?, ?it/s][2026-07-21 17:15:33 TP0] Entering DeepGEMM JIT Pre-Compile session. It may take a long time (typically 10-20 mins) if you have not run `sglang.compile_deep_gemm`. It is recommended to run `sglang.compile_deep_gemm` with same args as `sglang.launch_server` for pre-compilation to reduce the overhead if you have not run it before. For example: `python3 -m sglang.compile_deep_gemm --model deepseek-ai/DeepSeek-V3 --tp 8 --trust-remote-code`
+[2026-07-21 17:15:33 TP0] Try DeepGEMM JIT Compiling for <GEMM_NT_F8F8BF16> N=3072, K=2048, num_groups=1 with all Ms. It only takes a little time (typically 1 sec) if you have run `python3 -m sglang.compile_deep_gemm`. 
+
+
+DeepGEMM warmup:   0%|          | 0/16384 [00:00<?, ?it/s][A
+
+DeepGEMM warmup:   0%|          | 1/16384 [00:02<12:38:01,  2.78s/it][A
+
+DeepGEMM warmup:   0%|          | 65/16384 [00:04<14:58, 18.17it/s]  [A
+
+DeepGEMM warmup:   1%|          | 129/16384 [00:06<10:13, 26.49it/s][A[2026-07-21 17:15:41 TP1] Using default MoE kernel config. Performance might be sub-optimal! Config file not found at /opt/pinned/sglang/python/sglang/srt/layers/moe/fused_moe_triton/configs/triton_3_5_1/E=512,N=128,device_name=NVIDIA_H200,dtype=fp8_w8a8,block_shape=[128, 128].json, you can create them with https://github.com/sgl-project/sglang/tree/main/benchmark/kernels/fused_moe_triton
+[2026-07-21 17:15:41 TP1] Using MoE kernel config with down_moe=False. Performance might be sub-optimal! Config file not found at /opt/pinned/sglang/python/sglang/srt/layers/moe/fused_moe_triton/configs/triton_3_5_1/E=512,N=128,device_name=NVIDIA_H200,dtype=fp8_w8a8,block_shape=[128, 128]_down.json, you can create them with https://github.com/sgl-project/sglang/tree/main/benchmark/kernels/fused_moe_triton
+[2026-07-21 17:15:41 TP3] Using default MoE kernel config. Performance might be sub-optimal! Config file not found at /opt/pinned/sglang/python/sglang/srt/layers/moe/fused_moe_triton/configs/triton_3_5_1/E=512,N=128,device_name=NVIDIA_H200,dtype=fp8_w8a8,block_shape=[128, 128].json, you can create them with https://github.com/sgl-project/sglang/tree/main/benchmark/kernels/fused_moe_triton
+[2026-07-21 17:15:41 TP3] Using MoE kernel config with down_moe=False. Performance might be sub-optimal! Config file not found at /opt/pinned/sglang/python/sglang/srt/layers/moe/fused_moe_triton/configs/triton_3_5_1/E=512,N=128,device_name=NVIDIA_H200,dtype=fp8_w8a8,block_shape=[128, 128]_down.json, you can create them with https://github.com/sgl-project/sglang/tree/main/benchmark/kernels/fused_moe_triton
+[2026-07-21 17:15:41 TP2] Using default MoE kernel config. Performance might be sub-optimal! Config file not found at /opt/pinned/sglang/python/sglang/srt/layers/moe/fused_moe_triton/configs/triton_3_5_1/E=512,N=128,device_name=NVIDIA_H200,dtype=fp8_w8a8,block_shape=[128, 128].json, you can create them with https://github.com/sgl-project/sglang/tree/main/benchmark/kernels/fused_moe_triton
+[2026-07-21 17:15:41 TP2] Using MoE kernel config with down_moe=False. Performance might be sub-optimal! Config file not found at /opt/pinned/sglang/python/sglang/srt/layers/moe/fused_moe_triton/configs/triton_3_5_1/E=512,N=128,device_name=NVIDIA_H200,dtype=fp8_w8a8,block_shape=[128, 128]_down.json, you can create them with https://github.com/sgl-project/sglang/tree/main/benchmark/kernels/fused_moe_triton
+
+
+DeepGEMM warmup:   1%|          | 193/16384 [00:08<10:34, 25.54it/s][A
+
+DeepGEMM warmup:   2%|▏         | 257/16384 [00:10<09:23, 28.60it/s][A
+
+DeepGEMM warmup:   2%|▏         | 321/16384 [00:12<08:53, 30.09it/s][A
+
+DeepGEMM warmup:   2%|▏         | 385/16384 [00:14<09:23, 28.38it/s][A
+
+DeepGEMM warmup:   3%|▎         | 449/16384 [00:18<11:05, 23.95it/s][A
+
+DeepGEMM warmup:   3%|▎         | 512/16384 [00:21<12:12, 21.67it/s][A
+
+DeepGEMM warmup:   3%|▎         | 515/16384 [00:23<15:10, 17.42it/s][A
+
+DeepGEMM warmup:   4%|▍         | 641/16384 [00:25<08:50, 29.66it/s][A
+
+DeepGEMM warmup:   5%|▍         | 769/16384 [00:30<09:19, 27.90it/s][A
+
+DeepGEMM warmup:   5%|▌         | 897/16384 [00:34<08:27, 30.54it/s][A
+
+DeepGEMM warmup:   6%|▋         | 1025/16384 [00:36<07:09, 35.75it/s][A
+
+DeepGEMM warmup:   8%|▊         | 1281/16384 [00:38<04:22, 57.62it/s][A
+
+DeepGEMM warmup:   9%|▉         | 1537/16384 [00:42<04:15, 58.21it/s][A
+
+DeepGEMM warmup:  10%|█         | 1665/16384 [00:46<04:48, 50.93it/s][A
+
+DeepGEMM warmup:  13%|█▎        | 2049/16384 [00:48<03:05, 77.43it/s][A
+
+DeepGEMM warmup:  16%|█▌        | 2561/16384 [00:51<02:04, 110.89it/s][A
+
+DeepGEMM warmup:  19%|█▉        | 3073/16384 [00:53<01:35, 138.78it/s][A
+
+DeepGEMM warmup:  20%|██        | 3329/16384 [00:55<01:39, 130.90it/s][A
+
+DeepGEMM warmup:  23%|██▎       | 3841/16384 [00:58<01:21, 152.97it/s][A
+
+DeepGEMM warmup:  25%|██▌       | 4097/16384 [01:01<01:40, 122.55it/s][A
+
+DeepGEMM warmup:  26%|██▌       | 4225/16384 [01:04<01:55, 104.99it/s][A
+
+DeepGEMM warmup:  28%|██▊       | 4609/16384 [01:06<01:38, 119.38it/s][A
+
+DeepGEMM warmup:  31%|███▏      | 5121/16384 [01:09<01:17, 144.53it/s][A
+
+DeepGEMM warmup:  34%|███▍      | 5633/16384 [01:11<01:05, 165.36it/s][A
+
+DeepGEMM warmup:  36%|███▌      | 5889/16384 [01:13<01:11, 147.33it/s][A
+
+DeepGEMM warmup:  41%|████      | 6657/16384 [01:16<00:49, 195.27it/s][A
+
+DeepGEMM warmup:  47%|████▋     | 7681/16384 [01:18<00:33, 260.13it/s][A
+
+DeepGEMM warmup:  52%|█████▏    | 8449/16384 [01:21<00:28, 274.76it/s][A
+
+DeepGEMM warmup:  72%|███████▏  | 11864/16384 [01:21<00:05, 847.84it/s][A
+
+DeepGEMM warmup:  94%|█████████▍| 15361/16384 [01:23<00:00, 1050.55it/s][A
+DeepGEMM warmup: 100%|██████████| 16384/16384 [01:24<00:00, 195.02it/s] 
+[2026-07-21 17:16:58 TP0] Entering DeepGEMM JIT Pre-Compile session. It may take a long time (typically 10-20 mins) if you have not run `sglang.compile_deep_gemm`. It is recommended to run `sglang.compile_deep_gemm` with same args as `sglang.launch_server` for pre-compilation to reduce the overhead if you have not run it before. For example: `python3 -m sglang.compile_deep_gemm --model deepseek-ai/DeepSeek-V3 --tp 8 --trust-remote-code`
+[2026-07-21 17:16:58 TP0] Try DeepGEMM JIT Compiling for <GEMM_NT_F8F8BF16> N=2048, K=1024, num_groups=1 with all Ms. It only takes a little time (typically 1 sec) if you have run `python3 -m sglang.compile_deep_gemm`. 
+
+
+DeepGEMM warmup:   0%|          | 0/16384 [00:00<?, ?it/s][A
+
+DeepGEMM warmup:   0%|          | 1/16384 [00:00<4:22:47,  1.04it/s][A
+
+DeepGEMM warmup:   0%|          | 65/16384 [00:02<09:11, 29.62it/s] [A
+
+DeepGEMM warmup:   1%|          | 129/16384 [00:04<07:38, 35.43it/s][A
+
+DeepGEMM warmup:   1%|          | 193/16384 [00:05<07:10, 37.59it/s][A
+
+DeepGEMM warmup:   2%|▏         | 257/16384 [00:07<07:01, 38.22it/s][A
+
+DeepGEMM warmup:   2%|▏         | 321/16384 [00:09<08:10, 32.73it/s][A
+
+DeepGEMM warmup:   2%|▏         | 385/16384 [00:11<07:35, 35.15it/s][A
+
+DeepGEMM warmup:   3%|▎         | 449/16384 [00:13<07:28, 35.53it/s][A
+
+DeepGEMM warmup:   3%|▎         | 512/16384 [00:14<07:26, 35.58it/s][A
+
+DeepGEMM warmup:   3%|▎         | 516/16384 [00:16<10:18, 25.68it/s][A
+
+DeepGEMM warmup:   4%|▎         | 577/16384 [00:20<13:28, 19.55it/s][A
+
+DeepGEMM warmup:   4%|▍         | 641/16384 [00:23<12:15, 21.39it/s][A
+
+DeepGEMM warmup:   4%|▍         | 705/16384 [00:26<12:59, 20.10it/s][A
+
+DeepGEMM warmup:   5%|▍         | 769/16384 [00:28<11:06, 23.42it/s][A
+
+DeepGEMM warmup:   5%|▌         | 897/16384 [00:30<07:25, 34.73it/s][A
+
+DeepGEMM warmup:   6%|▋         | 1025/16384 [00:32<06:00, 42.55it/s][A
+
+DeepGEMM warmup:   7%|▋         | 1153/16384 [00:36<06:57, 36.47it/s][A
+
+DeepGEMM warmup:   8%|▊         | 1281/16384 [00:41<07:53, 31.87it/s][A
+
+DeepGEMM warmup:   9%|▊         | 1409/16384 [00:45<07:33, 33.00it/s][A
+
+DeepGEMM warmup:   9%|▉         | 1537/16384 [00:48<06:44, 36.72it/s][A
+
+DeepGEMM warmup:  11%|█         | 1793/16384 [00:50<04:40, 52.08it/s][A
+
+DeepGEMM warmup:  13%|█▎        | 2049/16384 [00:52<03:27, 69.20it/s][A
+
+DeepGEMM warmup:  13%|█▎        | 2177/16384 [00:57<04:28, 53.01it/s][A
+
+DeepGEMM warmup:  16%|█▌        | 2561/16384 [01:02<03:41, 62.54it/s][A
+
+DeepGEMM warmup:  16%|█▋        | 2689/16384 [01:05<04:11, 54.55it/s][A
+
+DeepGEMM warmup:  19%|█▉        | 3073/16384 [01:08<02:54, 76.44it/s][A
+
+DeepGEMM warmup:  22%|██▏       | 3585/16384 [01:10<02:00, 105.85it/s][A
+
+DeepGEMM warmup:  25%|██▌       | 4097/16384 [01:15<01:57, 104.32it/s][A
+
+DeepGEMM warmup:  26%|██▌       | 4225/16384 [01:19<02:24, 84.27it/s] [A
+
+DeepGEMM warmup:  28%|██▊       | 4609/16384 [01:21<01:58, 99.67it/s][A
+
+DeepGEMM warmup:  30%|██▉       | 4865/16384 [01:24<01:54, 100.27it/s][A
+
+DeepGEMM warmup:  33%|███▎      | 5377/16384 [01:27<01:27, 125.16it/s][A
+
+DeepGEMM warmup:  34%|███▍      | 5633/16384 [01:29<01:31, 116.92it/s][A
+
+DeepGEMM warmup:  38%|███▊      | 6145/16384 [01:32<01:12, 140.30it/s][A
+
+DeepGEMM warmup:  41%|████      | 6657/16384 [01:34<01:01, 157.83it/s][A
+
+DeepGEMM warmup:  44%|████▍     | 7169/16384 [01:37<00:54, 167.61it/s][A
+
+DeepGEMM warmup:  50%|█████     | 8193/16384 [01:40<00:35, 230.78it/s][A
+
+DeepGEMM warmup:  58%|█████▊    | 9473/16384 [01:42<00:22, 303.14it/s][A
+
+DeepGEMM warmup:  59%|█████▉    | 9729/16384 [01:45<00:27, 240.96it/s][A
+
+DeepGEMM warmup:  80%|████████  | 13161/16384 [01:45<00:04, 773.10it/s][A
+DeepGEMM warmup: 100%|██████████| 16384/16384 [01:45<00:00, 154.76it/s]
+[2026-07-21 17:18:44 TP0] Entering DeepGEMM JIT Pre-Compile session. It may take a long time (typically 10-20 mins) if you have not run `sglang.compile_deep_gemm`. It is recommended to run `sglang.compile_deep_gemm` with same args as `sglang.launch_server` for pre-compilation to reduce the overhead if you have not run it before. For example: `python3 -m sglang.compile_deep_gemm --model deepseek-ai/DeepSeek-V3 --tp 8 --trust-remote-code`
+[2026-07-21 17:18:44 TP0] Try DeepGEMM JIT Compiling for <GEMM_NT_F8F8BF16> N=256, K=2048, num_groups=1 with all Ms. It only takes a little time (typically 1 sec) if you have run `python3 -m sglang.compile_deep_gemm`. 
+
+
+DeepGEMM warmup:   0%|          | 0/16384 [00:00<?, ?it/s][A
+
+DeepGEMM warmup:   0%|          | 65/16384 [00:01<06:23, 42.56it/s][A
+
+DeepGEMM warmup:   1%|          | 129/16384 [00:03<06:23, 42.34it/s][A
+
+DeepGEMM warmup:   1%|          | 193/16384 [00:04<06:21, 42.42it/s][A
+
+DeepGEMM warmup:   2%|▏         | 257/16384 [00:06<06:21, 42.24it/s][A
+
+DeepGEMM warmup:   2%|▏         | 321/16384 [00:07<06:21, 42.11it/s][A
+
+DeepGEMM warmup:   2%|▏         | 385/16384 [00:09<06:19, 42.11it/s][A
+
+DeepGEMM warmup:   3%|▎         | 449/16384 [00:10<06:18, 42.05it/s][A
+
+DeepGEMM warmup:   3%|▎         | 512/16384 [00:12<06:17, 42.05it/s][A
+
+DeepGEMM warmup:   3%|▎         | 517/16384 [00:13<08:49, 29.97it/s][A
+
+DeepGEMM warmup:   4%|▎         | 577/16384 [00:15<08:02, 32.76it/s][A
+
+DeepGEMM warmup:   4%|▍         | 641/16384 [00:16<07:20, 35.71it/s][A
+
+DeepGEMM warmup:   4%|▍         | 705/16384 [00:18<06:56, 37.66it/s][A
+
+DeepGEMM warmup:   5%|▍         | 769/16384 [00:19<06:39, 39.11it/s][A
+
+DeepGEMM warmup:   5%|▌         | 833/16384 [00:21<06:29, 39.88it/s][A
+
+DeepGEMM warmup:   5%|▌         | 897/16384 [00:22<06:21, 40.62it/s][A
+
+DeepGEMM warmup:   6%|▌         | 961/16384 [00:24<06:15, 41.03it/s][A
+
+DeepGEMM warmup:   6%|▋         | 1025/16384 [00:25<06:14, 40.99it/s][A
+
+DeepGEMM warmup:   7%|▋         | 1089/16384 [00:27<06:14, 40.80it/s][A
+
+DeepGEMM warmup:   7%|▋         | 1153/16384 [00:29<06:13, 40.76it/s][A
+
+DeepGEMM warmup:   7%|▋         | 1217/16384 [00:30<06:13, 40.61it/s][A
+
+DeepGEMM warmup:   8%|▊         | 1281/16384 [00:32<06:11, 40.69it/s][A
+
+DeepGEMM warmup:   8%|▊         | 1345/16384 [00:33<06:10, 40.64it/s][A
+
+DeepGEMM warmup:   9%|▊         | 1409/16384 [00:35<06:05, 41.00it/s][A
+
+DeepGEMM warmup:   9%|▉         | 1473/16384 [00:36<06:08, 40.49it/s][A
+
+DeepGEMM warmup:   9%|▉         | 1537/16384 [00:38<06:04, 40.72it/s][A
+
+DeepGEMM warmup:  10%|█         | 1665/16384 [00:40<04:36, 53.21it/s][A
+
+DeepGEMM warmup:  11%|█         | 1729/16384 [00:41<04:57, 49.29it/s][A
+
+DeepGEMM warmup:  11%|█         | 1793/16384 [00:43<05:10, 46.92it/s][A
+
+DeepGEMM warmup:  12%|█▏        | 1921/16384 [00:44<04:10, 57.70it/s][A
+
+DeepGEMM warmup:  12%|█▏        | 1985/16384 [00:46<04:35, 52.19it/s][A
+
+DeepGEMM warmup:  13%|█▎        | 2049/16384 [00:47<04:56, 48.38it/s][A
+
+DeepGEMM warmup:  13%|█▎        | 2113/16384 [00:50<06:07, 38.79it/s][A
+
+DeepGEMM warmup:  13%|█▎        | 2177/16384 [00:52<06:02, 39.24it/s][A
+
+DeepGEMM warmup:  14%|█▎        | 2241/16384 [00:54<06:57, 33.89it/s][A
+
+DeepGEMM warmup:  14%|█▍        | 2305/16384 [00:56<06:35, 35.55it/s][A
+
+DeepGEMM warmup:  14%|█▍        | 2369/16384 [00:58<07:21, 31.76it/s][A
+
+DeepGEMM warmup:  15%|█▍        | 2433/16384 [01:00<06:52, 33.85it/s][A
+
+DeepGEMM warmup:  15%|█▌        | 2497/16384 [01:02<07:31, 30.73it/s][A
+
+DeepGEMM warmup:  16%|█▌        | 2561/16384 [01:04<06:57, 33.14it/s][A
+
+DeepGEMM warmup:  16%|█▌        | 2625/16384 [01:06<07:33, 30.33it/s][A
+
+DeepGEMM warmup:  16%|█▋        | 2689/16384 [01:08<06:56, 32.88it/s][A
+
+DeepGEMM warmup:  17%|█▋        | 2753/16384 [01:11<07:31, 30.20it/s][A
+
+DeepGEMM warmup:  17%|█▋        | 2817/16384 [01:12<06:56, 32.54it/s][A
+
+DeepGEMM warmup:  18%|█▊        | 2945/16384 [01:14<04:59, 44.85it/s][A
+
+DeepGEMM warmup:  18%|█▊        | 3009/16384 [01:16<05:16, 42.20it/s][A
+
+DeepGEMM warmup:  19%|█▉        | 3073/16384 [01:17<05:22, 41.31it/s][A
+
+DeepGEMM warmup:  20%|█▉        | 3201/16384 [01:19<04:12, 52.13it/s][A
+
+DeepGEMM warmup:  20%|█▉        | 3265/16384 [01:21<04:37, 47.22it/s][A
+
+DeepGEMM warmup:  20%|██        | 3329/16384 [01:22<04:49, 45.11it/s][A
+
+DeepGEMM warmup:  21%|██        | 3457/16384 [01:24<03:53, 55.33it/s][A
+
+DeepGEMM warmup:  21%|██▏       | 3521/16384 [01:26<04:20, 49.38it/s][A
+
+DeepGEMM warmup:  22%|██▏       | 3585/16384 [01:27<04:34, 46.63it/s][A
+
+DeepGEMM warmup:  23%|██▎       | 3713/16384 [01:29<03:44, 56.54it/s][A
+
+DeepGEMM warmup:  23%|██▎       | 3777/16384 [01:30<04:11, 50.12it/s][A
+
+DeepGEMM warmup:  23%|██▎       | 3841/16384 [01:32<04:25, 47.17it/s][A
+
+DeepGEMM warmup:  24%|██▍       | 3969/16384 [01:34<03:38, 56.93it/s][A
+
+DeepGEMM warmup:  25%|██▍       | 4033/16384 [01:35<04:04, 50.45it/s][A
+
+DeepGEMM warmup:  25%|██▌       | 4097/16384 [01:37<04:18, 47.51it/s][A
+
+DeepGEMM warmup:  25%|██▌       | 4161/16384 [01:39<04:37, 44.00it/s][A
+
+DeepGEMM warmup:  26%|██▌       | 4225/16384 [01:41<05:32, 36.52it/s][A
+
+DeepGEMM warmup:  27%|██▋       | 4353/16384 [01:43<04:16, 46.93it/s][A
+
+DeepGEMM warmup:  27%|██▋       | 4481/16384 [01:46<04:06, 48.19it/s][A
+
+DeepGEMM warmup:  28%|██▊       | 4609/16384 [01:47<03:33, 55.13it/s][A
+
+DeepGEMM warmup:  29%|██▉       | 4737/16384 [01:50<03:38, 53.36it/s][A
+
+DeepGEMM warmup:  30%|██▉       | 4865/16384 [01:52<03:16, 58.77it/s][A
+
+DeepGEMM warmup:  30%|███       | 4993/16384 [01:54<03:23, 55.88it/s][A
+
+DeepGEMM warmup:  31%|███▏      | 5121/16384 [01:56<03:05, 60.63it/s][A
+
+DeepGEMM warmup:  32%|███▏      | 5249/16384 [01:58<03:15, 57.09it/s][A
+
+DeepGEMM warmup:  33%|███▎      | 5377/16384 [02:00<02:58, 61.57it/s][A
+
+DeepGEMM warmup:  34%|███▎      | 5505/16384 [02:03<03:08, 57.61it/s][A
+
+DeepGEMM warmup:  34%|███▍      | 5633/16384 [02:04<02:55, 61.24it/s][A
+
+DeepGEMM warmup:  35%|███▌      | 5761/16384 [02:06<02:45, 64.16it/s][A
+
+DeepGEMM warmup:  36%|███▌      | 5889/16384 [02:08<02:38, 66.41it/s][A
+
+DeepGEMM warmup:  37%|███▋      | 6017/16384 [02:10<02:32, 68.13it/s][A
+
+DeepGEMM warmup:  38%|███▊      | 6145/16384 [02:11<02:27, 69.20it/s][A
+
+DeepGEMM warmup:  38%|███▊      | 6273/16384 [02:13<02:24, 70.15it/s][A
+
+DeepGEMM warmup:  39%|███▉      | 6401/16384 [02:15<02:21, 70.54it/s][A
+
+DeepGEMM warmup:  40%|███▉      | 6529/16384 [02:17<02:18, 71.08it/s][A
+
+DeepGEMM warmup:  41%|████      | 6657/16384 [02:19<02:16, 71.15it/s][A
+
+DeepGEMM warmup:  41%|████▏     | 6785/16384 [02:20<02:14, 71.57it/s][A
+
+DeepGEMM warmup:  42%|████▏     | 6913/16384 [02:22<02:12, 71.27it/s][A
+
+DeepGEMM warmup:  43%|████▎     | 7041/16384 [02:24<02:10, 71.36it/s][A
+
+DeepGEMM warmup:  44%|████▍     | 7169/16384 [02:26<02:09, 71.27it/s][A
+
+DeepGEMM warmup:  45%|████▍     | 7297/16384 [02:28<02:07, 71.50it/s][A
+
+DeepGEMM warmup:  45%|████▌     | 7425/16384 [02:29<02:05, 71.61it/s][A
+
+DeepGEMM warmup:  46%|████▌     | 7553/16384 [02:31<02:03, 71.79it/s][A
+
+DeepGEMM warmup:  47%|████▋     | 7681/16384 [02:33<02:00, 71.95it/s][A
+
+DeepGEMM warmup:  48%|████▊     | 7809/16384 [02:35<01:58, 72.16it/s][A
+
+DeepGEMM warmup:  48%|████▊     | 7937/16384 [02:36<01:58, 71.57it/s][A
+
+DeepGEMM warmup:  49%|████▉     | 8065/16384 [02:38<01:55, 71.81it/s][A
+
+DeepGEMM warmup:  50%|█████     | 8193/16384 [02:40<01:53, 71.96it/s][A
+
+DeepGEMM warmup:  51%|█████     | 8321/16384 [02:42<01:51, 72.06it/s][A
+
+DeepGEMM warmup:  52%|█████▏    | 8449/16384 [02:47<02:48, 47.06it/s][A
+
+DeepGEMM warmup:  53%|█████▎    | 8705/16384 [02:52<02:37, 48.82it/s][A
+
+DeepGEMM warmup:  55%|█████▍    | 8961/16384 [02:57<02:28, 50.06it/s][A
+
+DeepGEMM warmup:  56%|█████▋    | 9217/16384 [03:02<02:21, 50.50it/s][A
+
+DeepGEMM warmup:  58%|█████▊    | 9473/16384 [03:07<02:16, 50.67it/s][A
+
+DeepGEMM warmup:  59%|█████▉    | 9729/16384 [03:12<02:10, 50.85it/s][A
+
+DeepGEMM warmup:  61%|██████    | 9985/16384 [03:17<02:05, 50.82it/s][A
+
+DeepGEMM warmup:  63%|██████▎   | 10241/16384 [03:22<02:00, 51.04it/s][A
+
+DeepGEMM warmup:  64%|██████▍   | 10497/16384 [03:27<01:54, 51.24it/s][A
+
+DeepGEMM warmup:  66%|██████▌   | 10753/16384 [03:31<01:49, 51.56it/s][A
+
+DeepGEMM warmup:  67%|██████▋   | 11009/16384 [03:36<01:44, 51.62it/s][A
+
+DeepGEMM warmup:  69%|██████▉   | 11265/16384 [03:39<01:24, 60.87it/s][A
+
+DeepGEMM warmup:  70%|███████   | 11521/16384 [03:41<01:09, 69.53it/s][A
+
+DeepGEMM warmup:  72%|███████▏  | 11777/16384 [03:44<00:59, 77.36it/s][A
+
+DeepGEMM warmup:  73%|███████▎  | 12033/16384 [03:46<00:52, 83.66it/s][A
+
+DeepGEMM warmup:  75%|███████▌  | 12289/16384 [03:49<00:46, 88.90it/s][A
+
+DeepGEMM warmup:  77%|███████▋  | 12545/16384 [03:51<00:41, 93.06it/s][A
+
+DeepGEMM warmup:  78%|███████▊  | 12801/16384 [03:54<00:37, 96.11it/s][A
+
+DeepGEMM warmup:  80%|███████▉  | 13057/16384 [03:56<00:33, 98.56it/s][A
+
+DeepGEMM warmup:  81%|████████▏ | 13313/16384 [03:59<00:30, 100.04it/s][A
+
+DeepGEMM warmup:  83%|████████▎ | 13569/16384 [04:01<00:27, 100.99it/s][A
+
+DeepGEMM warmup:  84%|████████▍ | 13825/16384 [04:04<00:25, 101.74it/s][A
+
+DeepGEMM warmup:  86%|████████▌ | 14081/16384 [04:06<00:22, 102.37it/s][A
+
+DeepGEMM warmup:  88%|████████▊ | 14337/16384 [04:08<00:19, 102.70it/s][A
+
+DeepGEMM warmup:  89%|████████▉ | 14593/16384 [04:11<00:17, 102.79it/s][A
+
+DeepGEMM warmup:  91%|█████████ | 14849/16384 [04:13<00:14, 103.25it/s][A
+
+DeepGEMM warmup:  92%|█████████▏| 15105/16384 [04:16<00:12, 103.18it/s][A
+
+DeepGEMM warmup:  94%|█████████▍| 15361/16384 [04:18<00:09, 103.30it/s][A
+
+DeepGEMM warmup:  95%|█████████▌| 15617/16384 [04:21<00:07, 103.45it/s][A
+
+DeepGEMM warmup:  97%|█████████▋| 15873/16384 [04:23<00:04, 103.50it/s][A
+
+DeepGEMM warmup:  98%|█████████▊| 16129/16384 [04:26<00:02, 103.63it/s][A
+DeepGEMM warmup: 100%|██████████| 16384/16384 [04:26<00:00, 61.53it/s] 
+[2026-07-21 17:23:11 TP0] Entering DeepGEMM JIT Pre-Compile session. It may take a long time (typically 10-20 mins) if you have not run `sglang.compile_deep_gemm`. It is recommended to run `sglang.compile_deep_gemm` with same args as `sglang.launch_server` for pre-compilation to reduce the overhead if you have not run it before. For example: `python3 -m sglang.compile_deep_gemm --model deepseek-ai/DeepSeek-V3 --tp 8 --trust-remote-code`
+[2026-07-21 17:23:11 TP0] Try DeepGEMM JIT Compiling for <GEMM_NT_F8F8BF16> N=2048, K=128, num_groups=1 with all Ms. It only takes a little time (typically 1 sec) if you have run `python3 -m sglang.compile_deep_gemm`. 
+
+
+DeepGEMM warmup:   0%|          | 0/16384 [00:00<?, ?it/s][A
+
+DeepGEMM warmup:   0%|          | 1/16384 [00:00<4:21:36,  1.04it/s][A
+
+DeepGEMM warmup:   0%|          | 65/16384 [00:02<08:55, 30.46it/s] [A
+
+DeepGEMM warmup:   1%|          | 129/16384 [00:03<07:22, 36.76it/s][A
+
+DeepGEMM warmup:   1%|          | 193/16384 [00:05<06:49, 39.53it/s][A
+
+DeepGEMM warmup:   2%|▏         | 257/16384 [00:06<06:36, 40.70it/s][A
+
+DeepGEMM warmup:   2%|▏         | 321/16384 [00:08<06:37, 40.40it/s][A
+
+DeepGEMM warmup:   2%|▏         | 385/16384 [00:10<06:32, 40.74it/s][A
+
+DeepGEMM warmup:   3%|▎         | 449/16384 [00:11<06:25, 41.39it/s][A
+
+DeepGEMM warmup:   3%|▎         | 512/16384 [00:13<06:21, 41.56it/s][A
+
+DeepGEMM warmup:   3%|▎         | 517/16384 [00:14<08:51, 29.86it/s][A
+
+DeepGEMM warmup:   4%|▎         | 577/16384 [00:16<08:23, 31.41it/s][A
+
+DeepGEMM warmup:   4%|▍         | 641/16384 [00:17<07:42, 34.02it/s][A
+
+DeepGEMM warmup:   4%|▍         | 705/16384 [00:19<07:22, 35.44it/s][A
+
+DeepGEMM warmup:   5%|▍         | 769/16384 [00:21<06:55, 37.62it/s][A
+
+DeepGEMM warmup:   5%|▌         | 897/16384 [00:22<05:00, 51.56it/s][A
+
+DeepGEMM warmup:   6%|▋         | 1025/16384 [00:24<04:11, 61.13it/s][A
+
+DeepGEMM warmup:   7%|▋         | 1153/16384 [00:25<03:54, 64.92it/s][A
+
+DeepGEMM warmup:   8%|▊         | 1281/16384 [00:27<03:41, 68.07it/s][A
+
+DeepGEMM warmup:   9%|▊         | 1409/16384 [00:29<03:32, 70.50it/s][A
+
+DeepGEMM warmup:   9%|▉         | 1537/16384 [00:30<03:21, 73.83it/s][A
+
+DeepGEMM warmup:  11%|█         | 1793/16384 [00:32<02:26, 99.91it/s][A
+
+DeepGEMM warmup:  13%|█▎        | 2049/16384 [00:33<02:00, 119.35it/s][A
+
+DeepGEMM warmup:  13%|█▎        | 2177/16384 [00:35<02:16, 104.20it/s][A
+
+DeepGEMM warmup:  16%|█▌        | 2561/16384 [00:37<01:38, 140.54it/s][A
+
+DeepGEMM warmup:  16%|█▋        | 2689/16384 [00:39<01:53, 120.69it/s][A
+
+DeepGEMM warmup:  19%|█▉        | 3073/16384 [00:40<01:25, 155.81it/s][A
+
+DeepGEMM warmup:  22%|██▏       | 3585/16384 [00:42<01:02, 205.06it/s][A
+
+DeepGEMM warmup:  25%|██▌       | 4097/16384 [00:43<00:52, 232.95it/s][A
+
+DeepGEMM warmup:  26%|██▌       | 4225/16384 [00:45<01:05, 184.30it/s][A
+
+DeepGEMM warmup:  28%|██▊       | 4609/16384 [00:47<00:58, 202.05it/s][A
+
+DeepGEMM warmup:  30%|██▉       | 4865/16384 [00:48<01:00, 191.43it/s][A
+
+DeepGEMM warmup:  33%|███▎      | 5377/16384 [00:50<00:47, 232.16it/s][A
+
+DeepGEMM warmup:  34%|███▍      | 5633/16384 [00:51<00:50, 211.87it/s][A
+
+DeepGEMM warmup:  38%|███▊      | 6145/16384 [00:53<00:41, 246.26it/s][A
+
+DeepGEMM warmup:  41%|████      | 6657/16384 [00:55<00:35, 270.87it/s][A
+
+DeepGEMM warmup:  44%|████▍     | 7169/16384 [00:56<00:32, 287.74it/s][A
+
+DeepGEMM warmup:  50%|█████     | 8193/16384 [00:58<00:20, 397.27it/s][A
+
+DeepGEMM warmup:  58%|█████▊    | 9473/16384 [00:59<00:13, 522.52it/s][A
+
+DeepGEMM warmup:  59%|█████▉    | 9729/16384 [01:01<00:15, 417.26it/s][A
+
+DeepGEMM warmup:  81%|████████  | 13232/16384 [01:01<00:02, 1342.60it/s][A
+DeepGEMM warmup: 100%|██████████| 16384/16384 [01:01<00:00, 266.68it/s] 
+[2026-07-21 17:24:12 TP0] Using default MoE kernel config. Performance might be sub-optimal! Config file not found at /opt/pinned/sglang/python/sglang/srt/layers/moe/fused_moe_triton/configs/triton_3_5_1/E=512,N=128,device_name=NVIDIA_H200,dtype=fp8_w8a8,block_shape=[128, 128].json, you can create them with https://github.com/sgl-project/sglang/tree/main/benchmark/kernels/fused_moe_triton
+[2026-07-21 17:24:12 TP0] Using MoE kernel config with down_moe=False. Performance might be sub-optimal! Config file not found at /opt/pinned/sglang/python/sglang/srt/layers/moe/fused_moe_triton/configs/triton_3_5_1/E=512,N=128,device_name=NVIDIA_H200,dtype=fp8_w8a8,block_shape=[128, 128]_down.json, you can create them with https://github.com/sgl-project/sglang/tree/main/benchmark/kernels/fused_moe_triton
+[2026-07-21 17:24:14 TP0] Entering DeepGEMM JIT Pre-Compile session. It may take a long time (typically 10-20 mins) if you have not run `sglang.compile_deep_gemm`. It is recommended to run `sglang.compile_deep_gemm` with same args as `sglang.launch_server` for pre-compilation to reduce the overhead if you have not run it before. For example: `python3 -m sglang.compile_deep_gemm --model deepseek-ai/DeepSeek-V3 --tp 8 --trust-remote-code`
+[2026-07-21 17:24:14 TP0] Try DeepGEMM JIT Compiling for <GEMM_NT_F8F8BF16> N=2560, K=2048, num_groups=1 with all Ms. It only takes a little time (typically 1 sec) if you have run `python3 -m sglang.compile_deep_gemm`. 
+
+
+DeepGEMM warmup:   0%|          | 0/16384 [00:00<?, ?it/s][A
+
+DeepGEMM warmup:   0%|          | 65/16384 [00:01<06:36, 41.18it/s][A
+
+DeepGEMM warmup:   1%|          | 129/16384 [00:03<06:41, 40.47it/s][A
+
+DeepGEMM warmup:   1%|          | 193/16384 [00:04<06:50, 39.49it/s][A
+
+DeepGEMM warmup:   2%|▏         | 257/16384 [00:06<06:44, 39.88it/s][A
+
+DeepGEMM warmup:   2%|▏         | 321/16384 [00:08<06:56, 38.60it/s][A
+
+DeepGEMM warmup:   2%|▏         | 385/16384 [00:09<06:54, 38.56it/s][A
+
+DeepGEMM warmup:   3%|▎         | 449/16384 [00:14<10:31, 25.23it/s][A
+
+DeepGEMM warmup:   3%|▎         | 512/16384 [00:18<12:58, 20.39it/s][A
+
+DeepGEMM warmup:   3%|▎         | 515/16384 [00:22<19:21, 13.66it/s][A
+
+DeepGEMM warmup:   4%|▎         | 577/16384 [00:23<14:51, 17.73it/s][A
+
+DeepGEMM warmup:   4%|▍         | 641/16384 [00:25<12:06, 21.68it/s][A
+
+DeepGEMM warmup:   5%|▍         | 769/16384 [00:27<07:56, 32.75it/s][A
+
+DeepGEMM warmup:   5%|▌         | 897/16384 [00:32<08:13, 31.35it/s][A
+
+DeepGEMM warmup:   6%|▋         | 1025/16384 [00:35<07:45, 32.98it/s][A
+
+DeepGEMM warmup:   7%|▋         | 1153/16384 [00:37<06:38, 38.19it/s][A
+
+DeepGEMM warmup:   8%|▊         | 1281/16384 [00:40<06:00, 41.89it/s][A
+
+DeepGEMM warmup:   9%|▉         | 1537/16384 [00:42<03:51, 64.04it/s][A
+
+DeepGEMM warmup:  10%|█         | 1665/16384 [00:44<03:46, 64.86it/s][A
+
+DeepGEMM warmup:  13%|█▎        | 2049/16384 [00:49<03:23, 70.49it/s][A
+
+DeepGEMM warmup:  16%|█▌        | 2561/16384 [00:51<02:09, 106.61it/s][A
+
+DeepGEMM warmup:  19%|█▉        | 3073/16384 [00:53<01:39, 133.13it/s][A
+
+DeepGEMM warmup:  21%|██        | 3457/16384 [00:57<01:44, 124.12it/s][A
+
+DeepGEMM warmup:  23%|██▎       | 3841/16384 [00:59<01:33, 133.83it/s][A
+
+DeepGEMM warmup:  25%|██▌       | 4097/16384 [01:02<01:36, 127.12it/s][A
+
+DeepGEMM warmup:  28%|██▊       | 4609/16384 [01:04<01:18, 149.48it/s][A
+
+DeepGEMM warmup:  31%|███▏      | 5121/16384 [01:07<01:07, 168.09it/s][A
+
+DeepGEMM warmup:  34%|███▍      | 5633/16384 [01:09<00:59, 179.69it/s][A
+
+DeepGEMM warmup:  38%|███▊      | 6145/16384 [01:12<00:54, 187.47it/s][A
+
+DeepGEMM warmup:  41%|████      | 6657/16384 [01:14<00:49, 195.75it/s][A
+
+DeepGEMM warmup:  42%|████▏     | 6913/16384 [01:16<00:55, 170.51it/s][A
+
+DeepGEMM warmup:  47%|████▋     | 7681/16384 [01:19<00:41, 211.97it/s][A
+
+DeepGEMM warmup:  50%|█████     | 8193/16384 [01:21<00:38, 210.34it/s][A
+
+DeepGEMM warmup:  53%|█████▎    | 8705/16384 [01:24<00:36, 209.22it/s][A
+
+DeepGEMM warmup:  74%|███████▍  | 12115/16384 [01:24<00:05, 787.68it/s][A
+
+DeepGEMM warmup:  94%|█████████▍| 15361/16384 [01:26<00:01, 975.76it/s][A
+DeepGEMM warmup: 100%|██████████| 16384/16384 [01:26<00:00, 188.46it/s]
+
+Capturing batches (bs=8 avail_mem=20.08 GB):  25%|██▌       | 1/4 [10:26<31:19, 626.50s/it]
+Capturing batches (bs=4 avail_mem=19.93 GB):  25%|██▌       | 1/4 [10:26<31:19, 626.50s/it]
+Capturing batches (bs=4 avail_mem=19.93 GB):  50%|█████     | 2/4 [10:28<08:38, 259.04s/it]
+Capturing batches (bs=2 avail_mem=19.92 GB):  50%|█████     | 2/4 [10:28<08:38, 259.04s/it]
+Capturing batches (bs=2 avail_mem=19.92 GB):  75%|███████▌  | 3/4 [10:28<02:20, 140.89s/it]
+Capturing batches (bs=1 avail_mem=19.90 GB):  75%|███████▌  | 3/4 [10:28<02:20, 140.89s/it]
+Capturing batches (bs=1 avail_mem=19.90 GB): 100%|██████████| 4/4 [10:29<00:00, 85.76s/it] 
+Capturing batches (bs=1 avail_mem=19.90 GB): 100%|██████████| 4/4 [10:29<00:00, 157.46s/it]
+[2026-07-21 17:25:44 TP0] Registering 388 cuda graph addresses
+[2026-07-21 17:25:45 TP1] Capture cuda graph end. Time elapsed: 630.63 s. mem usage=0.18 GB. avail mem=19.86 GB.
+[2026-07-21 17:25:45 TP3] Capture cuda graph end. Time elapsed: 630.68 s. mem usage=0.18 GB. avail mem=20.09 GB.
+[2026-07-21 17:25:45 TP0] Capture cuda graph end. Time elapsed: 630.67 s. mem usage=0.19 GB. avail mem=19.89 GB.
+[2026-07-21 17:25:45 TP2] Capture cuda graph end. Time elapsed: 630.72 s. mem usage=0.18 GB. avail mem=19.86 GB.
+[2026-07-21 17:25:45 TP0] max_total_num_tokens=4522853, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=32, context_len=16384, available_gpu_mem=19.89 GB
+[2026-07-21 17:25:46] INFO:     Started server process [1]
+[2026-07-21 17:25:46] INFO:     Waiting for application startup.
+[2026-07-21 17:25:46] Using default chat sampling params from model generation config: {'repetition_penalty': 1.0, 'temperature': 0.6, 'top_k': 20, 'top_p': 0.95}
+[2026-07-21 17:25:46] Using default chat sampling params from model generation config: {'repetition_penalty': 1.0, 'temperature': 0.6, 'top_k': 20, 'top_p': 0.95}
+[2026-07-21 17:25:46] INFO:     Application startup complete.
+[2026-07-21 17:25:46] INFO:     Uvicorn running on http://0.0.0.0:30200 (Press CTRL+C to quit)
+[2026-07-21 17:25:47] INFO:     127.0.0.1:46134 - "GET /get_model_info HTTP/1.1" 200 OK
+[2026-07-21 17:25:47] Endpoint '/get_model_info' is deprecated and will be removed in a future version. Please use '/model_info' instead.
+[2026-07-21 17:25:47 TP0] Prefill batch, #new-seq: 1, #new-token: 6, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-07-21 17:26:38] INFO:     127.0.0.1:43826 - "GET /server_info HTTP/1.1" 200 OK
+[2026-07-21 17:26:38] INFO:     127.0.0.1:46142 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:26:38] The server is fired up and ready to roll!
+[2026-07-21 17:27:04] INFO:     127.0.0.1:44994 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:27:04 TP0] Prefill batch, #new-seq: 1, #new-token: 64, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-07-21 17:27:05 TP3] Cache flushed successfully!
+[2026-07-21 17:27:05 TP2] Cache flushed successfully!
+[2026-07-21 17:27:05 TP0] Cache flushed successfully!
+[2026-07-21 17:27:05 TP1] Cache flushed successfully!
+[2026-07-21 17:27:05] INFO:     127.0.0.1:44996 - "POST /flush_cache HTTP/1.1" 200 OK
+[2026-07-21 17:27:06] INFO:     127.0.0.1:45004 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:27:06 TP0] Prefill batch, #new-seq: 1, #new-token: 64, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-07-21 17:27:07] INFO:     127.0.0.1:45006 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:27:07 TP0] Prefill batch, #new-seq: 1, #new-token: 64, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-07-21 17:27:07 TP0] Decode batch, #running-req: 1, #full token: 73, full token usage: 0.00, mamba num: 2, mamba usage: 0.00, cuda graph: True, gen throughput (token/s): 0.49, #queue-req: 0, 
+[2026-07-21 17:27:07] INFO:     127.0.0.1:45010 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:27:07 TP0] Prefill batch, #new-seq: 1, #new-token: 64, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-07-21 17:27:07 TP0] Decode batch, #running-req: 1, #full token: 82, full token usage: 0.00, mamba num: 2, mamba usage: 0.00, cuda graph: True, gen throughput (token/s): 109.56, #queue-req: 0, 
+[2026-07-21 17:27:07] INFO:     127.0.0.1:45022 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:27:07 TP0] Prefill batch, #new-seq: 1, #new-token: 64, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-07-21 17:27:07 TP0] Decode batch, #running-req: 1, #full token: 91, full token usage: 0.00, mamba num: 2, mamba usage: 0.00, cuda graph: True, gen throughput (token/s): 107.58, #queue-req: 0, 
+[2026-07-21 17:27:08] Endpoint '/get_server_info' is deprecated and will be removed in a future version. Please use '/server_info' instead.
+[2026-07-21 17:27:08] INFO:     127.0.0.1:45028 - "GET /get_server_info HTTP/1.1" 200 OK
+[2026-07-21 17:27:08] Endpoint '/get_server_info' is deprecated and will be removed in a future version. Please use '/server_info' instead.
+[2026-07-21 17:27:08] INFO:     127.0.0.1:45040 - "GET /get_server_info HTTP/1.1" 200 OK
+[2026-07-21 17:27:18] INFO:     127.0.0.1:58188 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:27:18 TP0] Prefill batch, #new-seq: 1, #new-token: 64, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-07-21 17:27:18 TP3] Cache flushed successfully!
+[2026-07-21 17:27:18 TP1] Cache flushed successfully!
+[2026-07-21 17:27:18 TP2] Cache flushed successfully!
+[2026-07-21 17:27:18 TP0] Cache flushed successfully!
+[2026-07-21 17:27:18] INFO:     127.0.0.1:58204 - "POST /flush_cache HTTP/1.1" 200 OK
+[2026-07-21 17:27:19] INFO:     127.0.0.1:58214 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:27:19 TP0] Prefill batch, #new-seq: 1, #new-token: 64, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-07-21 17:27:19] INFO:     127.0.0.1:58216 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:27:19 TP0] Prefill batch, #new-seq: 1, #new-token: 64, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-07-21 17:27:20 TP0] Decode batch, #running-req: 1, #full token: 73, full token usage: 0.00, mamba num: 2, mamba usage: 0.00, cuda graph: True, gen throughput (token/s): 3.29, #queue-req: 0, 
+[2026-07-21 17:27:20] INFO:     127.0.0.1:58228 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:27:20 TP0] Prefill batch, #new-seq: 1, #new-token: 64, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-07-21 17:27:20 TP0] Decode batch, #running-req: 1, #full token: 82, full token usage: 0.00, mamba num: 2, mamba usage: 0.00, cuda graph: True, gen throughput (token/s): 108.09, #queue-req: 0, 
+[2026-07-21 17:27:20] INFO:     127.0.0.1:58242 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:27:20 TP0] Prefill batch, #new-seq: 1, #new-token: 64, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-07-21 17:27:20 TP0] Decode batch, #running-req: 1, #full token: 91, full token usage: 0.00, mamba num: 2, mamba usage: 0.00, cuda graph: True, gen throughput (token/s): 108.31, #queue-req: 0, 
+[2026-07-21 17:27:20] Endpoint '/get_server_info' is deprecated and will be removed in a future version. Please use '/server_info' instead.
+[2026-07-21 17:27:20] INFO:     127.0.0.1:58248 - "GET /get_server_info HTTP/1.1" 200 OK
+[2026-07-21 17:27:20] Endpoint '/get_server_info' is deprecated and will be removed in a future version. Please use '/server_info' instead.
+[2026-07-21 17:27:20] INFO:     127.0.0.1:58252 - "GET /get_server_info HTTP/1.1" 200 OK
+[2026-07-21 17:27:30] INFO:     127.0.0.1:56590 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:27:30 TP0] Prefill batch, #new-seq: 1, #new-token: 64, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-07-21 17:27:31 TP0] Cache flushed successfully!
+[2026-07-21 17:27:31] INFO:     127.0.0.1:56600 - "POST /flush_cache HTTP/1.1" 200 OK
+[2026-07-21 17:27:31 TP1] Cache flushed successfully!
+[2026-07-21 17:27:31 TP2] Cache flushed successfully!
+[2026-07-21 17:27:31 TP3] Cache flushed successfully!
+[2026-07-21 17:27:32] INFO:     127.0.0.1:56604 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:27:32 TP0] Prefill batch, #new-seq: 1, #new-token: 64, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-07-21 17:27:32] INFO:     127.0.0.1:56608 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:27:32 TP0] Prefill batch, #new-seq: 1, #new-token: 64, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-07-21 17:27:32 TP0] Decode batch, #running-req: 1, #full token: 73, full token usage: 0.00, mamba num: 2, mamba usage: 0.00, cuda graph: True, gen throughput (token/s): 3.40, #queue-req: 0, 
+[2026-07-21 17:27:32] INFO:     127.0.0.1:56614 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:27:32 TP0] Prefill batch, #new-seq: 1, #new-token: 64, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-07-21 17:27:33 TP0] Decode batch, #running-req: 1, #full token: 82, full token usage: 0.00, mamba num: 2, mamba usage: 0.00, cuda graph: True, gen throughput (token/s): 109.89, #queue-req: 0, 
+[2026-07-21 17:27:33] INFO:     127.0.0.1:56620 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:27:33 TP0] Prefill batch, #new-seq: 1, #new-token: 64, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-07-21 17:27:33 TP0] Decode batch, #running-req: 1, #full token: 91, full token usage: 0.00, mamba num: 2, mamba usage: 0.00, cuda graph: True, gen throughput (token/s): 108.66, #queue-req: 0, 
+[2026-07-21 17:27:33] Endpoint '/get_server_info' is deprecated and will be removed in a future version. Please use '/server_info' instead.
+[2026-07-21 17:27:33] INFO:     127.0.0.1:56636 - "GET /get_server_info HTTP/1.1" 200 OK
+[2026-07-21 17:27:33] Endpoint '/get_server_info' is deprecated and will be removed in a future version. Please use '/server_info' instead.
+[2026-07-21 17:27:33] INFO:     127.0.0.1:56642 - "GET /get_server_info HTTP/1.1" 200 OK
+[2026-07-21 17:27:43] INFO:     127.0.0.1:33530 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:27:43 TP0] Prefill batch, #new-seq: 1, #new-token: 64, #cached-token: 64, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-07-21 17:27:48 TP3] Cache flushed successfully!
+[2026-07-21 17:27:48 TP1] Cache flushed successfully!
+[2026-07-21 17:27:48 TP0] Cache flushed successfully!
+[2026-07-21 17:27:48 TP2] Cache flushed successfully!
+[2026-07-21 17:27:48] INFO:     127.0.0.1:53874 - "POST /flush_cache HTTP/1.1" 200 OK
+[2026-07-21 17:27:49] INFO:     127.0.0.1:53878 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:27:49] INFO:     127.0.0.1:53894 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:27:49] INFO:     127.0.0.1:53904 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:27:49] INFO:     127.0.0.1:53906 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:27:49 TP0] Prefill batch, #new-seq: 1, #new-token: 128, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-07-21 17:27:49 TP0] Prefill batch, #new-seq: 3, #new-token: 384, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 1, #queue-req: 0, 
+[2026-07-21 17:27:50 TP0] Decode batch, #running-req: 4, #full token: 672, full token usage: 0.00, mamba num: 8, mamba usage: 0.00, cuda graph: True, gen throughput (token/s): 9.40, #queue-req: 0, 
+[2026-07-21 17:27:50 TP0] Decode batch, #running-req: 4, #full token: 832, full token usage: 0.00, mamba num: 8, mamba usage: 0.00, cuda graph: True, gen throughput (token/s): 551.34, #queue-req: 0, 
+[2026-07-21 17:27:50 TP0] Decode batch, #running-req: 4, #full token: 992, full token usage: 0.00, mamba num: 8, mamba usage: 0.00, cuda graph: True, gen throughput (token/s): 548.41, #queue-req: 0, 
+[2026-07-21 17:27:51] INFO:     127.0.0.1:53920 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:27:51] INFO:     127.0.0.1:53936 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:27:51] INFO:     127.0.0.1:53946 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:27:51] INFO:     127.0.0.1:53960 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:27:51 TP0] Prefill batch, #new-seq: 1, #new-token: 128, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-07-21 17:27:51 TP0] Prefill batch, #new-seq: 3, #new-token: 384, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 1, #queue-req: 0, 
+[2026-07-21 17:27:51 TP0] Decode batch, #running-req: 4, #full token: 644, full token usage: 0.00, mamba num: 8, mamba usage: 0.00, cuda graph: True, gen throughput (token/s): 306.90, #queue-req: 0, 
+[2026-07-21 17:27:51 TP0] Decode batch, #running-req: 4, #full token: 804, full token usage: 0.00, mamba num: 8, mamba usage: 0.00, cuda graph: True, gen throughput (token/s): 554.55, #queue-req: 0, 
+[2026-07-21 17:27:52 TP0] Decode batch, #running-req: 4, #full token: 964, full token usage: 0.00, mamba num: 8, mamba usage: 0.00, cuda graph: True, gen throughput (token/s): 551.09, #queue-req: 0, 
+[2026-07-21 17:27:52] Endpoint '/get_server_info' is deprecated and will be removed in a future version. Please use '/server_info' instead.
+[2026-07-21 17:27:52] INFO:     127.0.0.1:53976 - "GET /get_server_info HTTP/1.1" 200 OK
+[2026-07-21 17:27:52] Endpoint '/get_server_info' is deprecated and will be removed in a future version. Please use '/server_info' instead.
+[2026-07-21 17:27:52] INFO:     127.0.0.1:53986 - "GET /get_server_info HTTP/1.1" 200 OK
+[2026-07-21 17:28:01] INFO:     127.0.0.1:47000 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:28:01 TP0] Prefill batch, #new-seq: 1, #new-token: 128, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-07-21 17:28:02 TP0] Decode batch, #running-req: 1, #full token: 154, full token usage: 0.00, mamba num: 2, mamba usage: 0.00, cuda graph: True, gen throughput (token/s): 8.21, #queue-req: 0, 
+[2026-07-21 17:28:02 TP1] Cache flushed successfully!
+[2026-07-21 17:28:02 TP0] Cache flushed successfully!
+[2026-07-21 17:28:02 TP2] Cache flushed successfully!
+[2026-07-21 17:28:02 TP3] Cache flushed successfully!
+[2026-07-21 17:28:02] INFO:     127.0.0.1:47010 - "POST /flush_cache HTTP/1.1" 200 OK
+[2026-07-21 17:28:03] INFO:     127.0.0.1:47014 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:28:03] INFO:     127.0.0.1:47026 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:28:03] INFO:     127.0.0.1:47040 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:28:03] INFO:     127.0.0.1:47054 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:28:03 TP0] Prefill batch, #new-seq: 1, #new-token: 128, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-07-21 17:28:03 TP0] Prefill batch, #new-seq: 3, #new-token: 384, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 1, #queue-req: 0, 
+[2026-07-21 17:28:03 TP0] Decode batch, #running-req: 4, #full token: 672, full token usage: 0.00, mamba num: 8, mamba usage: 0.00, cuda graph: True, gen throughput (token/s): 101.53, #queue-req: 0, 
+[2026-07-21 17:28:03 TP0] Decode batch, #running-req: 4, #full token: 832, full token usage: 0.00, mamba num: 8, mamba usage: 0.00, cuda graph: True, gen throughput (token/s): 558.78, #queue-req: 0, 
+[2026-07-21 17:28:04 TP0] Decode batch, #running-req: 4, #full token: 992, full token usage: 0.00, mamba num: 8, mamba usage: 0.00, cuda graph: True, gen throughput (token/s): 549.65, #queue-req: 0, 
+[2026-07-21 17:28:04] INFO:     127.0.0.1:49104 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:28:04] INFO:     127.0.0.1:49112 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:28:04 TP0] Prefill batch, #new-seq: 1, #new-token: 128, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-07-21 17:28:04] INFO:     127.0.0.1:49126 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:28:04] INFO:     127.0.0.1:49128 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:28:04 TP0] Prefill batch, #new-seq: 3, #new-token: 384, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 1, #queue-req: 0, 
+[2026-07-21 17:28:04 TP0] Decode batch, #running-req: 4, #full token: 644, full token usage: 0.00, mamba num: 8, mamba usage: 0.00, cuda graph: True, gen throughput (token/s): 310.13, #queue-req: 0, 
+[2026-07-21 17:28:05 TP0] Decode batch, #running-req: 4, #full token: 804, full token usage: 0.00, mamba num: 8, mamba usage: 0.00, cuda graph: True, gen throughput (token/s): 557.09, #queue-req: 0, 
+[2026-07-21 17:28:05 TP0] Decode batch, #running-req: 4, #full token: 964, full token usage: 0.00, mamba num: 8, mamba usage: 0.00, cuda graph: True, gen throughput (token/s): 557.75, #queue-req: 0, 
+[2026-07-21 17:28:05] Endpoint '/get_server_info' is deprecated and will be removed in a future version. Please use '/server_info' instead.
+[2026-07-21 17:28:05] INFO:     127.0.0.1:49142 - "GET /get_server_info HTTP/1.1" 200 OK
+[2026-07-21 17:28:05] Endpoint '/get_server_info' is deprecated and will be removed in a future version. Please use '/server_info' instead.
+[2026-07-21 17:28:05] INFO:     127.0.0.1:49154 - "GET /get_server_info HTTP/1.1" 200 OK
+[2026-07-21 17:28:14] INFO:     127.0.0.1:38058 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:28:14 TP0] Prefill batch, #new-seq: 1, #new-token: 128, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-07-21 17:28:15 TP0] Decode batch, #running-req: 1, #full token: 154, full token usage: 0.00, mamba num: 2, mamba usage: 0.00, cuda graph: True, gen throughput (token/s): 8.27, #queue-req: 0, 
+[2026-07-21 17:28:15 TP1] Cache flushed successfully!
+[2026-07-21 17:28:15 TP0] Cache flushed successfully!
+[2026-07-21 17:28:15 TP2] Cache flushed successfully!
+[2026-07-21 17:28:15 TP3] Cache flushed successfully!
+[2026-07-21 17:28:15] INFO:     127.0.0.1:38066 - "POST /flush_cache HTTP/1.1" 200 OK
+[2026-07-21 17:28:16] INFO:     127.0.0.1:38072 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:28:16] INFO:     127.0.0.1:38088 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:28:16] INFO:     127.0.0.1:38102 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:28:16] INFO:     127.0.0.1:38108 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:28:16 TP0] Prefill batch, #new-seq: 1, #new-token: 128, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-07-21 17:28:16 TP0] Prefill batch, #new-seq: 3, #new-token: 384, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 1, #queue-req: 0, 
+[2026-07-21 17:28:16 TP0] Decode batch, #running-req: 4, #full token: 672, full token usage: 0.00, mamba num: 8, mamba usage: 0.00, cuda graph: True, gen throughput (token/s): 101.69, #queue-req: 0, 
+[2026-07-21 17:28:17 TP0] Decode batch, #running-req: 4, #full token: 832, full token usage: 0.00, mamba num: 8, mamba usage: 0.00, cuda graph: True, gen throughput (token/s): 552.40, #queue-req: 0, 
+[2026-07-21 17:28:17 TP0] Decode batch, #running-req: 4, #full token: 992, full token usage: 0.00, mamba num: 8, mamba usage: 0.00, cuda graph: True, gen throughput (token/s): 552.50, #queue-req: 0, 
+[2026-07-21 17:28:17] INFO:     127.0.0.1:38124 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:28:17 TP0] Prefill batch, #new-seq: 1, #new-token: 128, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-07-21 17:28:17] INFO:     127.0.0.1:38134 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:28:17] INFO:     127.0.0.1:38148 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:28:17] INFO:     127.0.0.1:38154 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:28:17 TP0] Prefill batch, #new-seq: 3, #new-token: 384, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 1, #queue-req: 0, 
+[2026-07-21 17:28:17 TP0] Decode batch, #running-req: 4, #full token: 644, full token usage: 0.00, mamba num: 8, mamba usage: 0.00, cuda graph: True, gen throughput (token/s): 306.74, #queue-req: 0, 
+[2026-07-21 17:28:18 TP0] Decode batch, #running-req: 4, #full token: 804, full token usage: 0.00, mamba num: 8, mamba usage: 0.00, cuda graph: True, gen throughput (token/s): 552.35, #queue-req: 0, 
+[2026-07-21 17:28:18 TP0] Decode batch, #running-req: 4, #full token: 964, full token usage: 0.00, mamba num: 8, mamba usage: 0.00, cuda graph: True, gen throughput (token/s): 550.24, #queue-req: 0, 
+[2026-07-21 17:28:18] Endpoint '/get_server_info' is deprecated and will be removed in a future version. Please use '/server_info' instead.
+[2026-07-21 17:28:18] INFO:     127.0.0.1:38156 - "GET /get_server_info HTTP/1.1" 200 OK
+[2026-07-21 17:28:18] Endpoint '/get_server_info' is deprecated and will be removed in a future version. Please use '/server_info' instead.
+[2026-07-21 17:28:18] INFO:     127.0.0.1:38166 - "GET /get_server_info HTTP/1.1" 200 OK
+[2026-07-21 17:28:28] INFO:     127.0.0.1:41250 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:28:28 TP0] Prefill batch, #new-seq: 1, #new-token: 1920, #cached-token: 128, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-07-21 17:28:28 TP0] Decode batch, #running-req: 1, #full token: 2074, full token usage: 0.00, mamba num: 2, mamba usage: 0.00, cuda graph: True, gen throughput (token/s): 7.85, #queue-req: 0, 
+[2026-07-21 17:28:28 TP0] Cache flushed successfully!
+[2026-07-21 17:28:28 TP2] Cache flushed successfully!
+[2026-07-21 17:28:28 TP3] Cache flushed successfully!
+[2026-07-21 17:28:28 TP1] Cache flushed successfully!
+[2026-07-21 17:28:28] INFO:     127.0.0.1:41256 - "POST /flush_cache HTTP/1.1" 200 OK
+[2026-07-21 17:28:29] INFO:     127.0.0.1:41264 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:28:29 TP0] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-07-21 17:28:30] INFO:     127.0.0.1:41274 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:28:30 TP0] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-07-21 17:28:30 TP0] Decode batch, #running-req: 1, #full token: 2057, full token usage: 0.00, mamba num: 2, mamba usage: 0.00, cuda graph: True, gen throughput (token/s): 23.67, #queue-req: 0, 
+[2026-07-21 17:28:30] INFO:     127.0.0.1:41286 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:28:30 TP0] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-07-21 17:28:31 TP0] Decode batch, #running-req: 1, #full token: 2066, full token usage: 0.00, mamba num: 2, mamba usage: 0.00, cuda graph: True, gen throughput (token/s): 104.18, #queue-req: 0, 
+[2026-07-21 17:28:31] Endpoint '/get_server_info' is deprecated and will be removed in a future version. Please use '/server_info' instead.
+[2026-07-21 17:28:31] INFO:     127.0.0.1:41290 - "GET /get_server_info HTTP/1.1" 200 OK
+[2026-07-21 17:28:31] Endpoint '/get_server_info' is deprecated and will be removed in a future version. Please use '/server_info' instead.
+[2026-07-21 17:28:31] INFO:     127.0.0.1:41298 - "GET /get_server_info HTTP/1.1" 200 OK
+[2026-07-21 17:28:41] INFO:     127.0.0.1:39664 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:28:41 TP0] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-07-21 17:28:41 TP0] Decode batch, #running-req: 1, #full token: 2075, full token usage: 0.00, mamba num: 2, mamba usage: 0.00, cuda graph: True, gen throughput (token/s): 3.79, #queue-req: 0, 
+[2026-07-21 17:28:41 TP0] Cache flushed successfully!
+[2026-07-21 17:28:41 TP2] Cache flushed successfully!
+[2026-07-21 17:28:41 TP3] Cache flushed successfully!
+[2026-07-21 17:28:41 TP1] Cache flushed successfully!
+[2026-07-21 17:28:41] INFO:     127.0.0.1:39678 - "POST /flush_cache HTTP/1.1" 200 OK
+[2026-07-21 17:28:42] INFO:     127.0.0.1:39684 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:28:42 TP0] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-07-21 17:28:42] INFO:     127.0.0.1:39700 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:28:42 TP0] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-07-21 17:28:43 TP0] Decode batch, #running-req: 1, #full token: 2057, full token usage: 0.00, mamba num: 2, mamba usage: 0.00, cuda graph: True, gen throughput (token/s): 25.66, #queue-req: 0, 
+[2026-07-21 17:28:43] INFO:     127.0.0.1:39716 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:28:43 TP0] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-07-21 17:28:43 TP0] Decode batch, #running-req: 1, #full token: 2066, full token usage: 0.00, mamba num: 2, mamba usage: 0.00, cuda graph: True, gen throughput (token/s): 107.02, #queue-req: 0, 
+[2026-07-21 17:28:43] Endpoint '/get_server_info' is deprecated and will be removed in a future version. Please use '/server_info' instead.
+[2026-07-21 17:28:43] INFO:     127.0.0.1:54934 - "GET /get_server_info HTTP/1.1" 200 OK
+[2026-07-21 17:28:43] Endpoint '/get_server_info' is deprecated and will be removed in a future version. Please use '/server_info' instead.
+[2026-07-21 17:28:43] INFO:     127.0.0.1:54936 - "GET /get_server_info HTTP/1.1" 200 OK
+[2026-07-21 17:28:53] INFO:     127.0.0.1:54950 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:28:53 TP0] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-07-21 17:28:53 TP0] Decode batch, #running-req: 1, #full token: 2075, full token usage: 0.00, mamba num: 2, mamba usage: 0.00, cuda graph: True, gen throughput (token/s): 3.95, #queue-req: 0, 
+[2026-07-21 17:28:53 TP1] Cache flushed successfully!
+[2026-07-21 17:28:53 TP3] Cache flushed successfully!
+[2026-07-21 17:28:53 TP0] Cache flushed successfully!
+[2026-07-21 17:28:53 TP2] Cache flushed successfully!
+[2026-07-21 17:28:53] INFO:     127.0.0.1:49490 - "POST /flush_cache HTTP/1.1" 200 OK
+[2026-07-21 17:28:54] INFO:     127.0.0.1:49500 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:28:54 TP0] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-07-21 17:28:55] INFO:     127.0.0.1:49506 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:28:55 TP0] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-07-21 17:28:55 TP0] Decode batch, #running-req: 1, #full token: 2057, full token usage: 0.00, mamba num: 2, mamba usage: 0.00, cuda graph: True, gen throughput (token/s): 25.66, #queue-req: 0, 
+[2026-07-21 17:28:55] INFO:     127.0.0.1:49518 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:28:55 TP0] Prefill batch, #new-seq: 1, #new-token: 2048, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-07-21 17:28:55 TP0] Decode batch, #running-req: 1, #full token: 2066, full token usage: 0.00, mamba num: 2, mamba usage: 0.00, cuda graph: True, gen throughput (token/s): 107.07, #queue-req: 0, 
+[2026-07-21 17:28:55] Endpoint '/get_server_info' is deprecated and will be removed in a future version. Please use '/server_info' instead.
+[2026-07-21 17:28:55] INFO:     127.0.0.1:49526 - "GET /get_server_info HTTP/1.1" 200 OK
+[2026-07-21 17:28:55] Endpoint '/get_server_info' is deprecated and will be removed in a future version. Please use '/server_info' instead.
+[2026-07-21 17:28:55] INFO:     127.0.0.1:49532 - "GET /get_server_info HTTP/1.1" 200 OK
+[2026-07-21 17:29:06] INFO:     127.0.0.1:39500 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:29:06 TP0] Prefill batch, #new-seq: 1, #new-token: 64, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-07-21 17:29:07 TP0] Decode batch, #running-req: 1, #full token: 91, full token usage: 0.00, mamba num: 2, mamba usage: 0.00, cuda graph: True, gen throughput (token/s): 3.39, #queue-req: 0, 
+[2026-07-21 17:29:07 TP0] Cache flushed successfully!
+[2026-07-21 17:29:07 TP1] Cache flushed successfully!
+[2026-07-21 17:29:07 TP3] Cache flushed successfully!
+[2026-07-21 17:29:07] INFO:     127.0.0.1:39502 - "POST /flush_cache HTTP/1.1" 200 OK
+[2026-07-21 17:29:07 TP2] Cache flushed successfully!
+[2026-07-21 17:29:08] INFO:     127.0.0.1:39516 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:29:08 TP0] Prefill batch, #new-seq: 1, #new-token: 64, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-07-21 17:29:08] INFO:     127.0.0.1:39518 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:29:08] INFO:     127.0.0.1:39522 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:29:08] INFO:     127.0.0.1:39538 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:29:08] INFO:     127.0.0.1:39552 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:29:08] INFO:     127.0.0.1:39562 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:29:08] INFO:     127.0.0.1:39574 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:29:08] INFO:     127.0.0.1:39576 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:29:08 TP0] Prefill batch, #new-seq: 7, #new-token: 448, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 1, #queue-req: 0, 
+[2026-07-21 17:29:09 TP0] Decode batch, #running-req: 8, #full token: 832, full token usage: 0.00, mamba num: 16, mamba usage: 0.01, cuda graph: True, gen throughput (token/s): 167.99, #queue-req: 0, 
+[2026-07-21 17:29:09] Endpoint '/get_server_info' is deprecated and will be removed in a future version. Please use '/server_info' instead.
+[2026-07-21 17:29:09] INFO:     127.0.0.1:39578 - "GET /get_server_info HTTP/1.1" 200 OK
+[2026-07-21 17:29:09] Endpoint '/get_server_info' is deprecated and will be removed in a future version. Please use '/server_info' instead.
+[2026-07-21 17:29:09] INFO:     127.0.0.1:39592 - "GET /get_server_info HTTP/1.1" 200 OK
+[2026-07-21 17:29:22] INFO:     127.0.0.1:42048 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:29:22 TP0] Prefill batch, #new-seq: 1, #new-token: 64, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-07-21 17:29:22 TP0] Decode batch, #running-req: 1, #full token: 81, full token usage: 0.00, mamba num: 2, mamba usage: 0.00, cuda graph: True, gen throughput (token/s): 15.11, #queue-req: 0, 
+[2026-07-21 17:29:22 TP1] Cache flushed successfully!
+[2026-07-21 17:29:22 TP2] Cache flushed successfully!
+[2026-07-21 17:29:22 TP3] Cache flushed successfully!
+[2026-07-21 17:29:22 TP0] Cache flushed successfully!
+[2026-07-21 17:29:22] INFO:     127.0.0.1:42050 - "POST /flush_cache HTTP/1.1" 200 OK
+[2026-07-21 17:29:23] INFO:     127.0.0.1:50430 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:29:23] INFO:     127.0.0.1:50440 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:29:23] INFO:     127.0.0.1:50452 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:29:23] INFO:     127.0.0.1:50462 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:29:23 TP0] Prefill batch, #new-seq: 1, #new-token: 64, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-07-21 17:29:23] INFO:     127.0.0.1:50464 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:29:23] INFO:     127.0.0.1:50474 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:29:23] INFO:     127.0.0.1:50482 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:29:23] INFO:     127.0.0.1:50492 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:29:23 TP0] Prefill batch, #new-seq: 7, #new-token: 448, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 1, #queue-req: 0, 
+[2026-07-21 17:29:24 TP0] Decode batch, #running-req: 8, #full token: 832, full token usage: 0.00, mamba num: 16, mamba usage: 0.01, cuda graph: True, gen throughput (token/s): 193.21, #queue-req: 0, 
+[2026-07-21 17:29:24] Endpoint '/get_server_info' is deprecated and will be removed in a future version. Please use '/server_info' instead.
+[2026-07-21 17:29:24] INFO:     127.0.0.1:50494 - "GET /get_server_info HTTP/1.1" 200 OK
+[2026-07-21 17:29:24] Endpoint '/get_server_info' is deprecated and will be removed in a future version. Please use '/server_info' instead.
+[2026-07-21 17:29:24] INFO:     127.0.0.1:50508 - "GET /get_server_info HTTP/1.1" 200 OK
+[2026-07-21 17:29:34] INFO:     127.0.0.1:60290 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:29:34 TP0] Prefill batch, #new-seq: 1, #new-token: 64, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-07-21 17:29:34 TP0] Decode batch, #running-req: 1, #full token: 81, full token usage: 0.00, mamba num: 2, mamba usage: 0.00, cuda graph: True, gen throughput (token/s): 19.63, #queue-req: 0, 
+[2026-07-21 17:29:34 TP0] Cache flushed successfully!
+[2026-07-21 17:29:34 TP3] Cache flushed successfully!
+[2026-07-21 17:29:34 TP1] Cache flushed successfully!
+[2026-07-21 17:29:34 TP2] Cache flushed successfully!
+[2026-07-21 17:29:34] INFO:     127.0.0.1:60298 - "POST /flush_cache HTTP/1.1" 200 OK
+[2026-07-21 17:29:35] INFO:     127.0.0.1:60304 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:29:35] INFO:     127.0.0.1:60306 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:29:35] INFO:     127.0.0.1:60312 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:29:35] INFO:     127.0.0.1:60318 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:29:35] INFO:     127.0.0.1:60326 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:29:35] INFO:     127.0.0.1:60340 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:29:35 TP0] Prefill batch, #new-seq: 1, #new-token: 64, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-07-21 17:29:35] INFO:     127.0.0.1:60356 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:29:35] INFO:     127.0.0.1:60362 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:29:35 TP0] Prefill batch, #new-seq: 7, #new-token: 448, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 1, #queue-req: 0, 
+[2026-07-21 17:29:36 TP0] Decode batch, #running-req: 8, #full token: 832, full token usage: 0.00, mamba num: 16, mamba usage: 0.01, cuda graph: True, gen throughput (token/s): 192.98, #queue-req: 0, 
+[2026-07-21 17:29:36] Endpoint '/get_server_info' is deprecated and will be removed in a future version. Please use '/server_info' instead.
+[2026-07-21 17:29:36] INFO:     127.0.0.1:60372 - "GET /get_server_info HTTP/1.1" 200 OK
+[2026-07-21 17:29:36] Endpoint '/get_server_info' is deprecated and will be removed in a future version. Please use '/server_info' instead.
+[2026-07-21 17:29:36] INFO:     127.0.0.1:60388 - "GET /get_server_info HTTP/1.1" 200 OK
+[2026-07-21 17:29:45] INFO:     127.0.0.1:52262 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:29:45 TP0] Prefill batch, #new-seq: 1, #new-token: 316, #cached-token: 64, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-07-21 17:29:46 TP0] Decode batch, #running-req: 1, #full token: 397, full token usage: 0.00, mamba num: 2, mamba usage: 0.00, cuda graph: True, gen throughput (token/s): 19.67, #queue-req: 0, 
+[2026-07-21 17:29:46 TP0] Cache flushed successfully!
+[2026-07-21 17:29:46 TP2] Cache flushed successfully!
+[2026-07-21 17:29:46] INFO:     127.0.0.1:52270 - "POST /flush_cache HTTP/1.1" 200 OK
+[2026-07-21 17:29:46 TP3] Cache flushed successfully!
+[2026-07-21 17:29:46 TP1] Cache flushed successfully!
+[2026-07-21 17:29:47] INFO:     127.0.0.1:52282 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:29:47 TP0] Prefill batch, #new-seq: 1, #new-token: 380, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-07-21 17:29:47] INFO:     127.0.0.1:52294 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:29:47 TP0] Prefill batch, #new-seq: 1, #new-token: 288, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 1, #queue-req: 0, 
+[2026-07-21 17:29:48 TP0] Decode batch, #running-req: 2, #full token: 748, full token usage: 0.00, mamba num: 4, mamba usage: 0.00, cuda graph: True, gen throughput (token/s): 44.01, #queue-req: 0, 
+[2026-07-21 17:29:48] INFO:     127.0.0.1:52304 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:29:48 TP0] Prefill batch, #new-seq: 1, #new-token: 266, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 2, #queue-req: 0, 
+[2026-07-21 17:29:48] INFO:     127.0.0.1:52308 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:29:48 TP0] Prefill batch, #new-seq: 1, #new-token: 332, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 2, #queue-req: 0, 
+[2026-07-21 17:29:48 TP0] Decode batch, #running-req: 3, #full token: 1020, full token usage: 0.00, mamba num: 6, mamba usage: 0.00, cuda graph: True, gen throughput (token/s): 165.93, #queue-req: 0, 
+[2026-07-21 17:29:49 TP0] Decode batch, #running-req: 3, #full token: 1140, full token usage: 0.00, mamba num: 6, mamba usage: 0.00, cuda graph: True, gen throughput (token/s): 412.00, #queue-req: 0, 
+[2026-07-21 17:29:49] INFO:     127.0.0.1:52320 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:29:49 TP0] Prefill batch, #new-seq: 1, #new-token: 405, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 2, #queue-req: 0, 
+[2026-07-21 17:29:49] INFO:     127.0.0.1:52322 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:29:49 TP0] Prefill batch, #new-seq: 1, #new-token: 340, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 2, #queue-req: 0, 
+[2026-07-21 17:29:49 TP0] Decode batch, #running-req: 2, #full token: 794, full token usage: 0.00, mamba num: 4, mamba usage: 0.00, cuda graph: True, gen throughput (token/s): 152.07, #queue-req: 0, 
+[2026-07-21 17:29:50 TP0] Decode batch, #running-req: 1, #full token: 393, full token usage: 0.00, mamba num: 2, mamba usage: 0.00, cuda graph: True, gen throughput (token/s): 277.25, #queue-req: 0, 
+[2026-07-21 17:29:50] Endpoint '/get_server_info' is deprecated and will be removed in a future version. Please use '/server_info' instead.
+[2026-07-21 17:29:50] INFO:     127.0.0.1:52326 - "GET /get_server_info HTTP/1.1" 200 OK
+[2026-07-21 17:29:50] Endpoint '/get_server_info' is deprecated and will be removed in a future version. Please use '/server_info' instead.
+[2026-07-21 17:29:50] INFO:     127.0.0.1:52340 - "GET /get_server_info HTTP/1.1" 200 OK
+[2026-07-21 17:30:00] INFO:     127.0.0.1:44184 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:30:00 TP0] Prefill batch, #new-seq: 1, #new-token: 380, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-07-21 17:30:00 TP0] Decode batch, #running-req: 1, #full token: 390, full token usage: 0.00, mamba num: 2, mamba usage: 0.00, cuda graph: True, gen throughput (token/s): 3.92, #queue-req: 0, 
+[2026-07-21 17:30:00 TP2] Cache flushed successfully!
+[2026-07-21 17:30:00 TP0] Cache flushed successfully!
+[2026-07-21 17:30:00 TP3] Cache flushed successfully!
+[2026-07-21 17:30:00 TP1] Cache flushed successfully!
+[2026-07-21 17:30:00] INFO:     127.0.0.1:44200 - "POST /flush_cache HTTP/1.1" 200 OK
+[2026-07-21 17:30:01] INFO:     127.0.0.1:44202 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:30:01 TP0] Prefill batch, #new-seq: 1, #new-token: 380, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-07-21 17:30:01] INFO:     127.0.0.1:44210 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:30:01 TP0] Prefill batch, #new-seq: 1, #new-token: 288, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 1, #queue-req: 0, 
+[2026-07-21 17:30:02 TP0] Decode batch, #running-req: 2, #full token: 748, full token usage: 0.00, mamba num: 4, mamba usage: 0.00, cuda graph: True, gen throughput (token/s): 48.22, #queue-req: 0, 
+[2026-07-21 17:30:02] INFO:     127.0.0.1:44214 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:30:02 TP0] Prefill batch, #new-seq: 1, #new-token: 266, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 1, #queue-req: 0, 
+[2026-07-21 17:30:02] INFO:     127.0.0.1:44220 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:30:02 TP0] Prefill batch, #new-seq: 1, #new-token: 332, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 2, #queue-req: 0, 
+[2026-07-21 17:30:02 TP0] Decode batch, #running-req: 3, #full token: 984, full token usage: 0.00, mamba num: 6, mamba usage: 0.00, cuda graph: True, gen throughput (token/s): 152.51, #queue-req: 0, 
+[2026-07-21 17:30:02 TP0] Decode batch, #running-req: 3, #full token: 1104, full token usage: 0.00, mamba num: 6, mamba usage: 0.00, cuda graph: True, gen throughput (token/s): 405.86, #queue-req: 0, 
+[2026-07-21 17:30:02] INFO:     127.0.0.1:44222 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:30:02 TP0] Prefill batch, #new-seq: 1, #new-token: 405, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 2, #queue-req: 0, 
+[2026-07-21 17:30:03] INFO:     127.0.0.1:44238 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:30:03 TP0] Prefill batch, #new-seq: 1, #new-token: 340, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 2, #queue-req: 0, 
+[2026-07-21 17:30:03 TP0] Decode batch, #running-req: 3, #full token: 1139, full token usage: 0.00, mamba num: 6, mamba usage: 0.00, cuda graph: True, gen throughput (token/s): 227.45, #queue-req: 0, 
+[2026-07-21 17:30:03 TP0] Decode batch, #running-req: 1, #full token: 383, full token usage: 0.00, mamba num: 2, mamba usage: 0.00, cuda graph: True, gen throughput (token/s): 319.36, #queue-req: 0, 
+[2026-07-21 17:30:03 TP0] Decode batch, #running-req: 1, #full token: 0, full token usage: 0.00, mamba num: 0, mamba usage: 0.00, cuda graph: True, gen throughput (token/s): 159.72, #queue-req: 0, 
+[2026-07-21 17:30:03] Endpoint '/get_server_info' is deprecated and will be removed in a future version. Please use '/server_info' instead.
+[2026-07-21 17:30:03] INFO:     127.0.0.1:56866 - "GET /get_server_info HTTP/1.1" 200 OK
+[2026-07-21 17:30:03] Endpoint '/get_server_info' is deprecated and will be removed in a future version. Please use '/server_info' instead.
+[2026-07-21 17:30:03] INFO:     127.0.0.1:56878 - "GET /get_server_info HTTP/1.1" 200 OK
+[2026-07-21 17:30:13] INFO:     127.0.0.1:60738 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:30:13 TP0] Prefill batch, #new-seq: 1, #new-token: 380, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-07-21 17:30:14 TP0] Cache flushed successfully!
+[2026-07-21 17:30:14 TP2] Cache flushed successfully!
+[2026-07-21 17:30:14 TP3] Cache flushed successfully!
+[2026-07-21 17:30:14 TP1] Cache flushed successfully!
+[2026-07-21 17:30:14] INFO:     127.0.0.1:60744 - "POST /flush_cache HTTP/1.1" 200 OK
+[2026-07-21 17:30:15] INFO:     127.0.0.1:60754 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:30:15 TP0] Prefill batch, #new-seq: 1, #new-token: 380, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-07-21 17:30:15] INFO:     127.0.0.1:60766 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:30:15 TP0] Prefill batch, #new-seq: 1, #new-token: 288, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 1, #queue-req: 0, 
+[2026-07-21 17:30:15 TP0] Decode batch, #running-req: 2, #full token: 748, full token usage: 0.00, mamba num: 4, mamba usage: 0.00, cuda graph: True, gen throughput (token/s): 6.87, #queue-req: 0, 
+[2026-07-21 17:30:15] INFO:     127.0.0.1:60776 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:30:15 TP0] Prefill batch, #new-seq: 1, #new-token: 266, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 1, #queue-req: 0, 
+[2026-07-21 17:30:15] INFO:     127.0.0.1:60790 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:30:15 TP0] Prefill batch, #new-seq: 1, #new-token: 332, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 2, #queue-req: 0, 
+[2026-07-21 17:30:16 TP0] Decode batch, #running-req: 3, #full token: 981, full token usage: 0.00, mamba num: 6, mamba usage: 0.00, cuda graph: True, gen throughput (token/s): 158.10, #queue-req: 0, 
+[2026-07-21 17:30:16 TP0] Decode batch, #running-req: 3, #full token: 1101, full token usage: 0.00, mamba num: 6, mamba usage: 0.00, cuda graph: True, gen throughput (token/s): 405.38, #queue-req: 0, 
+[2026-07-21 17:30:16] INFO:     127.0.0.1:60804 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:30:16 TP0] Prefill batch, #new-seq: 1, #new-token: 405, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 2, #queue-req: 0, 
+[2026-07-21 17:30:16] INFO:     127.0.0.1:60808 - "POST /generate HTTP/1.1" 200 OK
+[2026-07-21 17:30:16 TP0] Prefill batch, #new-seq: 1, #new-token: 340, #cached-token: 0, full token usage: 0.00, mamba usage: 0.00, #running-req: 2, #queue-req: 0, 
+[2026-07-21 17:30:16 TP0] Decode batch, #running-req: 3, #full token: 1136, full token usage: 0.00, mamba num: 6, mamba usage: 0.00, cuda graph: True, gen throughput (token/s): 226.61, #queue-req: 0, 
+[2026-07-21 17:30:17 TP0] Decode batch, #running-req: 1, #full token: 381, full token usage: 0.00, mamba num: 2, mamba usage: 0.00, cuda graph: True, gen throughput (token/s): 320.68, #queue-req: 0, 
+[2026-07-21 17:30:17 TP0] Decode batch, #running-req: 1, #full token: 421, full token usage: 0.00, mamba num: 2, mamba usage: 0.00, cuda graph: True, gen throughput (token/s): 156.76, #queue-req: 0, 
+[2026-07-21 17:30:17] Endpoint '/get_server_info' is deprecated and will be removed in a future version. Please use '/server_info' instead.
+[2026-07-21 17:30:17] INFO:     127.0.0.1:60812 - "GET /get_server_info HTTP/1.1" 200 OK
+[2026-07-21 17:30:17] Endpoint '/get_server_info' is deprecated and will be removed in a future version. Please use '/server_info' instead.
+[2026-07-21 17:30:17] INFO:     127.0.0.1:60820 - "GET /get_server_info HTTP/1.1" 200 OK

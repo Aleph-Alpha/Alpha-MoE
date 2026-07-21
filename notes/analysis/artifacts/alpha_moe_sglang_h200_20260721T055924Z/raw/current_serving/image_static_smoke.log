@@ -1,0 +1,11 @@
+started_at_utc=2026-07-21T09:44:28Z
+image_id=sha256:d7d640d02c9dec9f47d8a353c17c6f8db55c74d5c567150f8f0ba06eda585c70
+sha256:d7d640d02c9dec9f47d8a353c17c6f8db55c74d5c567150f8f0ba06eda585c70
+SGLANG_GIT=
+fatal: not a git repository: /home/t-chendili/git/Alpha-MoE-alpha-moe-sglang-h200-20260721T055924Z/.worktrees/sglang-source/.git/worktrees/sglang-current
+fatal: cannot change to '/opt/pinned/alpha-moe': No such file or directory
+ALPHA_GIT=
+{"alpha_commit_constant": "0fbed62bdda3702fd5d4b8c497e68746f0304c3a", "cuda": "13.0", "sglang_build_commit": "99f5a6f46b14e244d90fcbd751a5e238c1ba1290", "sglang_file": "/opt/pinned/sglang/python/sglang/__init__.py", "torch": "2.11.0+cu130"}
+/opt/pinned/sglang/python/sglang/srt/model_executor/model_runner.py:3012:            f"Capture piecewise CUDA graph end. Time elapsed: {time.perf_counter() - tic:.2f} s. "
+/opt/pinned/sglang/python/sglang/srt/model_executor/cuda_graph_runner.py:699:        log_info_on_rank0(logger, f"Capture cuda graph bs {self.capture_bs}")
+completed_at_utc=2026-07-21T09:44:34Z

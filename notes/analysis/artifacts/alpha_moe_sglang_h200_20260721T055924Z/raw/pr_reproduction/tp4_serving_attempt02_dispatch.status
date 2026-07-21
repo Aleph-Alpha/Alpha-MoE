@@ -1,0 +1,5 @@
+started_at_utc=2026-07-21T18:09:50Z
+tmux_session=alpha-pr-serving-retry
+command=python3 scripts/run_pr_tp4_serving.py --attempt-name tp4_serving_attempt02_packaging_repair
+exit_code=0
+completed_at_utc=2026-07-21T18:42:53Z

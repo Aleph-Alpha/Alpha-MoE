@@ -1,0 +1,90 @@
+{
+  "created_at_utc": "2026-07-21T18:10:09.308280Z",
+  "errors": [],
+  "gpu_indices": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "gpu_uuids": [
+    "GPU-fea36592-5efe-1473-93d5-fb4234732d1c",
+    "GPU-4d59ba77-214f-8497-b3d5-633c2daec974",
+    "GPU-4ef95a9f-42e7-d269-9750-3a01ba92edb4",
+    "GPU-09be9e7c-fadf-d2d4-69de-f4815fcc22e3"
+  ],
+  "inventory": [
+    {
+      "index": 0,
+      "memory_total_mib": 143771,
+      "memory_used_mib": 0,
+      "name": "NVIDIA H200",
+      "utilization_percent": 0,
+      "uuid": "GPU-fea36592-5efe-1473-93d5-fb4234732d1c"
+    },
+    {
+      "index": 1,
+      "memory_total_mib": 143771,
+      "memory_used_mib": 0,
+      "name": "NVIDIA H200",
+      "utilization_percent": 0,
+      "uuid": "GPU-4d59ba77-214f-8497-b3d5-633c2daec974"
+    },
+    {
+      "index": 2,
+      "memory_total_mib": 143771,
+      "memory_used_mib": 0,
+      "name": "NVIDIA H200",
+      "utilization_percent": 0,
+      "uuid": "GPU-4ef95a9f-42e7-d269-9750-3a01ba92edb4"
+    },
+    {
+      "index": 3,
+      "memory_total_mib": 143771,
+      "memory_used_mib": 0,
+      "name": "NVIDIA H200",
+      "utilization_percent": 0,
+      "uuid": "GPU-09be9e7c-fadf-d2d4-69de-f4815fcc22e3"
+    },
+    {
+      "index": 4,
+      "memory_total_mib": 143771,
+      "memory_used_mib": 0,
+      "name": "NVIDIA H200",
+      "utilization_percent": 0,
+      "uuid": "GPU-a46c4c44-1b58-f528-27a4-ab44078f0d76"
+    },
+    {
+      "index": 5,
+      "memory_total_mib": 143771,
+      "memory_used_mib": 0,
+      "name": "NVIDIA H200",
+      "utilization_percent": 0,
+      "uuid": "GPU-7208afae-db81-549d-ccad-1ffd396968e2"
+    },
+    {
+      "index": 6,
+      "memory_total_mib": 143771,
+      "memory_used_mib": 0,
+      "name": "NVIDIA H200",
+      "utilization_percent": 0,
+      "uuid": "GPU-983e66d8-6043-34f0-139c-b89330c69b7c"
+    },
+    {
+      "index": 7,
+      "memory_total_mib": 143771,
+      "memory_used_mib": 0,
+      "name": "NVIDIA H200",
+      "utilization_percent": 0,
+      "uuid": "GPU-1f94f783-9507-49f6-a42f-c08e5b331d5f"
+    }
+  ],
+  "lease_ids": [
+    "60de03be-8213-4ad3-bd1e-7b1527f255c1",
+    "a257e3ef-46fc-4da0-8a4e-31343b11e194",
+    "c19d68d5-5bb6-4e91-aa30-9b21d17d4263",
+    "9152110c-263b-4571-89ff-33c02284061d"
+  ],
+  "schema_version": 1,
+  "status": "success"
+}

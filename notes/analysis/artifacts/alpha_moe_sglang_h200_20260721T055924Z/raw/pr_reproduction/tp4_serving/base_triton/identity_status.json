@@ -1,0 +1,25 @@
+{
+  "alpha_moe_config": null,
+  "alpha_moe_config_sha256": null,
+  "backend": "base_triton",
+  "container_gpu_uuids": [
+    "GPU-fea36592-5efe-1473-93d5-fb4234732d1c",
+    "GPU-4d59ba77-214f-8497-b3d5-633c2daec974",
+    "GPU-4ef95a9f-42e7-d269-9750-3a01ba92edb4",
+    "GPU-09be9e7c-fadf-d2d4-69de-f4815fcc22e3"
+  ],
+  "created_at_utc": "2026-07-21T17:26:40.257353Z",
+  "errors": [],
+  "image": "sha256:579dbf86345a4d3d8a6b9835f39bf70ab8f980212d706193643cb959324c4d6e",
+  "requested_moe_runner_backend": "triton",
+  "resolved_moe_runner_backend": "triton",
+  "runtime": {
+    "alpha_config_sha256": null,
+    "sglang_file": "/opt/pinned/sglang/python/sglang/__init__.py",
+    "torch_cuda": "12.9",
+    "torch_version": "2.9.1+cu129"
+  },
+  "schema_version": 1,
+  "sglang_commit": "9325f94534e820be725fc5fb036258afaf12f6ea",
+  "status": "success"
+}

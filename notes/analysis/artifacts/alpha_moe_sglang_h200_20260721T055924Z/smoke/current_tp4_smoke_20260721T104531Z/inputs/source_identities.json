@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "campaign_created_at_utc": "2026-07-21T05:59:24Z",
+  "alpha_moe": {
+    "repository": "https://github.com/Aleph-Alpha/Alpha-MoE.git",
+    "commit": "0fbed62bdda3702fd5d4b8c497e68746f0304c3a"
+  },
+  "sglang": {
+    "upstream_repository": "https://github.com/sgl-project/sglang.git",
+    "target_repository": "https://github.com/Lurkrazy/sglang.git",
+    "reproduction_base": "9325f94534e820be725fc5fb036258afaf12f6ea",
+    "pr_head": "883454397186d15dbca0931d7c42733f7facfc8d",
+    "port_target": "247b633718da744f6eb9769439a13124d113a72e",
+    "pr": "https://github.com/sgl-project/sglang/pull/14238"
+  },
+  "model": {
+    "id": "Qwen/Qwen3-Next-80B-A3B-Thinking-FP8",
+    "revision": "1a28d48a94e799860201879be67616b9e21c4bd2",
+    "config": {
+      "hidden_size": 2048,
+      "moe_intermediate_size": 512,
+      "num_experts": 512,
+      "num_experts_per_tok": 10,
+      "weight_block_size": [
+        128,
+        128
+      ]
+    }
+  },
+  "inherited_inputs": {
+    "root": "C:\\Users\\t-chendili\\git\\2026-summer-ms-research\\notes\\analysis\\artifacts\\hpc_ops_moe_h200_20260720T035117Z",
+    "manifest_sha256": "e1fc4a75b38413d2613d778233dcd2d8581e2264adf6b2d32daa868f32343ac6",
+    "common_py_sha256": "3e4daf3f3b097fb82403882a032f091e39a40e63b7c19368eca73e0d7cab7376",
+    "report_generation_sha256": "16bf97af9df55e19a025c388862f692cfc815921d7301e56117652571625ed69",
+    "infra_and_profiling_sha256": "c2544370c570f9266f2dc2e16f0ce276269ed1bc82df15bf2557c09881d63e32"
+  },
+  "quarantined_checkout": {
+    "path": "C:\\Users\\t-chendili\\git\\2026-summer-ms-research\\thirdparty\\sglang",
+    "commit": "247b633718da744f6eb9769439a13124d113a72e",
+    "policy": "read-only; never used for builds, imports, tests, or experiments"
+  }
+}
+

@@ -1,0 +1,11 @@
+--- inputs/moe_jit_512_256_2048_original.json
++++ candidates/c08_m4_bm8.json
+@@ -162,7 +162,7 @@
+     "warp_n": 4
+   },
+   "4": {
+-    "block_m": 16,
++    "block_m": 8,
+     "block_n": 32,
+     "stages": 5,
+     "warp_n": 8

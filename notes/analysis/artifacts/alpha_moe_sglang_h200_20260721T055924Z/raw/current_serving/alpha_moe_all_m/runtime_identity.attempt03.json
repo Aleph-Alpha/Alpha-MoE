@@ -1,0 +1,1 @@
+{"alpha_moe_dependency_commit": "0fbed62bdda3702fd5d4b8c497e68746f0304c3a", "sglang_file": "/opt/pinned/sglang/python/sglang/__init__.py", "sglang_version": "0.0.0.dev0", "stale_env_sglang_build_commit": "99f5a6f46b14e244d90fcbd751a5e238c1ba1290", "torch_cuda": "13.0", "torch_version": "2.11.0+cu130"}

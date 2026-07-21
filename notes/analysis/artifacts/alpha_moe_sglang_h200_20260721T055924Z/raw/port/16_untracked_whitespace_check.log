@@ -1,0 +1,5 @@
+  File "<string>", line 1
+    from pathlib import Path; files=[Path(r"python\sglang\srt\alpha_moe_config.py"),Path(r"python\sglang\srt\layers\moe\moe_runner\alpha_moe.py"),Path(r"test\registered\unit\layers\test_alpha_moe_backend.py")]; bad=[]\nfor p in files:\n    for i,line in enumerate(p.read_text().splitlines(),1):\n        if line.rstrip()!=line:\n            bad.append(f"{p}:{i}: trailing whitespace")\nprint("OK" if not bad else "\\n".join(bad)); raise SystemExit(1 if bad else 0)
+                                                                                                                                                                                                                          ^
+SyntaxError: unexpected character after line continuation character
+EXIT_CODE=1

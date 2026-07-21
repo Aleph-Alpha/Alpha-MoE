@@ -1,0 +1,222 @@
+Welcome to Microsoft Azure Linux 3.0 (x86_64)
+Warning: all data in the system drive will be lost. 
+If your program cannot find GPU, run 'nvidia-smi' to check if the GPUs are in normal state. If it says 'NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver', run 'sudo nvidia-smi' instead. 
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 13.0.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+WARNING: The NVIDIA Driver was not detected.  GPU functionality will not be available.
+   Use the NVIDIA Container Toolkit to start this container with GPU support; see
+   https://docs.nvidia.com/datacenter/cloud-native/ .
+
+FFF.F.F.                                                                 [100%]
+=================================== FAILURES ===================================
+______ TestAlphaMoeBackend.test_alpha_cli_choice_and_config_path_plumbing ______
+
+self = <test_alpha_moe_backend.TestAlphaMoeBackend testMethod=test_alpha_cli_choice_and_config_path_plumbing>
+
+    def test_alpha_cli_choice_and_config_path_plumbing(self):
+>       config_path = self._write_config(
+            ".alpha_moe_valid_config.json",
+            {"1": {"block_m": 8, "block_n": 32, "warp_n": 8, "stages": 4}},
+        )
+
+test/registered/unit/layers/test_alpha_moe_backend.py:165: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test/registered/unit/layers/test_alpha_moe_backend.py:42: in _write_config
+    path.write_text(json.dumps(payload), encoding="utf-8")
+/usr/lib/python3.12/pathlib.py:1049: in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/opt/pinned/sglang/test/registered/unit/layers/.alpha_moe_valid_config.json')
+mode = 'w', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       OSError: [Errno 30] Read-only file system: '/opt/pinned/sglang/test/registered/unit/layers/.alpha_moe_valid_config.json'
+
+/usr/lib/python3.12/pathlib.py:1015: OSError
+_ TestAlphaMoeBackend.test_alpha_cli_traverses_validation_chain_in_subprocess __
+
+self = <test_alpha_moe_backend.TestAlphaMoeBackend testMethod=test_alpha_cli_traverses_validation_chain_in_subprocess>
+
+    def test_alpha_cli_traverses_validation_chain_in_subprocess(self):
+        repo_root = Path(__file__).resolve().parents[4]
+>       model_dir = self._make_local_model_dir(".alpha_moe_alpha_model")
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test/registered/unit/layers/test_alpha_moe_backend.py:101: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test/registered/unit/layers/test_alpha_moe_backend.py:48: in _make_local_model_dir
+    path.mkdir(exist_ok=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/opt/pinned/sglang/test/registered/unit/layers/.alpha_moe_alpha_model')
+mode = 511, parents = False, exist_ok = True
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           OSError: [Errno 30] Read-only file system: '/opt/pinned/sglang/test/registered/unit/layers/.alpha_moe_alpha_model'
+
+/usr/lib/python3.12/pathlib.py:1313: OSError
+_ TestAlphaMoeBackend.test_default_and_triton_do_not_import_external_alpha_moe _
+
+self = <test_alpha_moe_backend.TestAlphaMoeBackend testMethod=test_default_and_triton_do_not_import_external_alpha_moe>
+
+    def test_default_and_triton_do_not_import_external_alpha_moe(self):
+        repo_root = Path(__file__).resolve().parents[4]
+>       model_dir = self._make_local_model_dir(".alpha_moe_triton_model")
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test/registered/unit/layers/test_alpha_moe_backend.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test/registered/unit/layers/test_alpha_moe_backend.py:48: in _make_local_model_dir
+    path.mkdir(exist_ok=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/opt/pinned/sglang/test/registered/unit/layers/.alpha_moe_triton_model')
+mode = 511, parents = False, exist_ok = True
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           OSError: [Errno 30] Read-only file system: '/opt/pinned/sglang/test/registered/unit/layers/.alpha_moe_triton_model'
+
+/usr/lib/python3.12/pathlib.py:1313: OSError
+_ TestAlphaMoeBackend.test_missing_dependency_and_malformed_config_fail_explicitly _
+
+self = <test_alpha_moe_backend.TestAlphaMoeBackend testMethod=test_missing_dependency_and_malformed_config_fail_explicitly>
+
+    def test_missing_dependency_and_malformed_config_fail_explicitly(self):
+        with self.assertRaisesRegex(ValueError, "--alpha-moe-config"):
+            load_alpha_moe_config(None)
+    
+>       malformed_path = self._write_config(".alpha_moe_bad_config.json", ["bad"])
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test/registered/unit/layers/test_alpha_moe_backend.py:193: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test/registered/unit/layers/test_alpha_moe_backend.py:42: in _write_config
+    path.write_text(json.dumps(payload), encoding="utf-8")
+/usr/lib/python3.12/pathlib.py:1049: in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/opt/pinned/sglang/test/registered/unit/layers/.alpha_moe_bad_config.json')
+mode = 'w', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       OSError: [Errno 30] Read-only file system: '/opt/pinned/sglang/test/registered/unit/layers/.alpha_moe_bad_config.json'
+
+/usr/lib/python3.12/pathlib.py:1015: OSError
+_ TestAlphaMoeBackend.test_server_args_alpha_validation_defers_auto_fp8_and_rejects_ep _
+
+self = <test_alpha_moe_backend.TestAlphaMoeBackend testMethod=test_server_args_alpha_validation_defers_auto_fp8_and_rejects_ep>
+
+    def test_server_args_alpha_validation_defers_auto_fp8_and_rejects_ep(self):
+>       config_path = self._write_config(
+            ".alpha_moe_server_config.json",
+            {"1": {"block_m": 8, "block_n": 32, "warp_n": 8, "stages": 4}},
+        )
+
+test/registered/unit/layers/test_alpha_moe_backend.py:312: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test/registered/unit/layers/test_alpha_moe_backend.py:42: in _write_config
+    path.write_text(json.dumps(payload), encoding="utf-8")
+/usr/lib/python3.12/pathlib.py:1049: in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/opt/pinned/sglang/test/registered/unit/layers/.alpha_moe_server_config.json')
+mode = 'w', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       OSError: [Errno 30] Read-only file system: '/opt/pinned/sglang/test/registered/unit/layers/.alpha_moe_server_config.json'
+
+/usr/lib/python3.12/pathlib.py:1015: OSError
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.12/dist-packages/_pytest/config/__init__.py:1464
+  /usr/local/lib/python3.12/dist-packages/_pytest/config/__init__.py:1464: PytestConfigWarning: Unknown config option: asyncio_mode
+  
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+
+python/sglang/srt/layers/attention/fla/utils.py:223
+  /opt/pinned/sglang/python/sglang/srt/layers/attention/fla/utils.py:223: UserWarning: Triton is not supported on current platform, roll back to CPU.
+    warnings.warn(
+
+../../../usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:365: 14 warnings
+  /usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:365: DeprecationWarning: `torch.jit.script_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+python/sglang/srt/layers/quantization/awq/awq.py:52
+  /opt/pinned/sglang/python/sglang/srt/layers/quantization/awq/awq.py:52: UserWarning: Only CUDA, HIP and XPU support AWQ currently.
+    warnings.warn(f"Only CUDA, HIP and XPU support AWQ currently.")
+
+python/sglang/srt/layers/quantization/gguf.py:64
+  /opt/pinned/sglang/python/sglang/srt/layers/quantization/gguf.py:64: UserWarning: Only CUDA, MUSA and NPU support GGUF quantization currently.
+    warnings.warn(f"Only CUDA, MUSA and NPU support GGUF quantization currently.")
+
+../../../usr/local/lib/python3.12/dist-packages/_pytest/cacheprovider.py:469
+  /usr/local/lib/python3.12/dist-packages/_pytest/cacheprovider.py:469: PytestCacheWarning: could not create cache path /opt/pinned/sglang/test/.pytest_cache/v/cache/nodeids: [Errno 30] Read-only file system: '/opt/pinned/sglang/test/pytest-cache-files-k2lnczy5'
+    config.cache.set("cache/nodeids", sorted(self.cached_nodeids))
+
+../../../usr/local/lib/python3.12/dist-packages/_pytest/cacheprovider.py:423
+  /usr/local/lib/python3.12/dist-packages/_pytest/cacheprovider.py:423: PytestCacheWarning: could not create cache path /opt/pinned/sglang/test/.pytest_cache/v/cache/lastfailed: [Errno 30] Read-only file system: '/opt/pinned/sglang/test/pytest-cache-files-774xrzm5'
+    config.cache.set("cache/lastfailed", self.lastfailed)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED test/registered/unit/layers/test_alpha_moe_backend.py::TestAlphaMoeBackend::test_alpha_cli_choice_and_config_path_plumbing
+FAILED test/registered/unit/layers/test_alpha_moe_backend.py::TestAlphaMoeBackend::test_alpha_cli_traverses_validation_chain_in_subprocess
+FAILED test/registered/unit/layers/test_alpha_moe_backend.py::TestAlphaMoeBackend::test_default_and_triton_do_not_import_external_alpha_moe
+FAILED test/registered/unit/layers/test_alpha_moe_backend.py::TestAlphaMoeBackend::test_missing_dependency_and_malformed_config_fail_explicitly
+FAILED test/registered/unit/layers/test_alpha_moe_backend.py::TestAlphaMoeBackend::test_server_args_alpha_validation_defers_auto_fp8_and_rejects_ep
+5 failed, 3 passed, 20 warnings in 9.89s

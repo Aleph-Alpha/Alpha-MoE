@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "status": "unsealed",
+  "required_runtime_identities": {
+    "host": null,
+    "gpu_indices": [],
+    "gpu_uuids": [],
+    "gpu_lease_ids": [],
+    "image_reference": null,
+    "image_id": null,
+    "cuda_version": null,
+    "driver_version": null,
+    "alpha_moe_extension_sha256": null,
+    "alpha_moe_wheel_sha256": null,
+    "common_server_args_sha256": null
+  },
+  "fixed_identities_file": "inputs/source_identities.json",
+  "workloads_file": "inputs/workloads.json",
+  "search_plan_file": "search_plan.json",
+  "backends": [
+    "triton",
+    "alpha_moe_original",
+    "alpha_moe_all_m",
+    "alpha_moe_decode",
+    "alpha_moe_prefill"
+  ],
+  "expected_serving_cells": 25,
+  "expected_serving_repeats_per_cell": 3,
+  "expected_serving_repeats_total": 75
+}
+

@@ -1,0 +1,31 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from pr_alpha_moe_packaging_shim.Dockerfile
+#1 transferring dockerfile: 735B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/alpha-moe-sglang:pr-8834543-original
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/2] FROM docker.io/library/alpha-moe-sglang:pr-8834543-original
+#4 DONE 0.0s
+
+#5 [2/2] RUN set -eux;     wrapper=/opt/pinned/alpha_moe/alpha_moe_ops.py;     package_dir="$(python3 -c 'import alpha_moe_python; print(next(iter(alpha_moe_python.__path__)))')";     test -f "${wrapper}";     test ! -e "${package_dir}/alpha_moe_ops.py";     ln -s "${wrapper}" "${package_dir}/alpha_moe_ops.py";     python3 -c "import torch; from alpha_moe_python.alpha_moe_ops import fused_moe_w8a8_up_down; assert callable(fused_moe_w8a8_up_down); assert hasattr(torch.ops.alpha_moe, 'fused_moe_w8a8_up_down')"
+#5 0.239 + wrapper=/opt/pinned/alpha_moe/alpha_moe_ops.py
+#5 0.239 + python3 -c import alpha_moe_python; print(next(iter(alpha_moe_python.__path__)))
+#5 0.265 + package_dir=/usr/local/lib/python3.12/dist-packages/alpha_moe_python
+#5 0.265 + test -f /opt/pinned/alpha_moe/alpha_moe_ops.py
+#5 0.265 + test ! -e /usr/local/lib/python3.12/dist-packages/alpha_moe_python/alpha_moe_ops.py
+#5 0.265 + ln -s /opt/pinned/alpha_moe/alpha_moe_ops.py /usr/local/lib/python3.12/dist-packages/alpha_moe_python/alpha_moe_ops.py
+#5 0.267 + python3 -c import torch; from alpha_moe_python.alpha_moe_ops import fused_moe_w8a8_up_down; assert callable(fused_moe_w8a8_up_down); assert hasattr(torch.ops.alpha_moe, 'fused_moe_w8a8_up_down')
+#5 DONE 1.6s
+
+#6 exporting to image
+#6 exporting layers done
+#6 writing image sha256:bc19cef2e9e971120219b81cb5a90b13b79480b9732bdc0bf97eb4364ac95f1e done
+#6 naming to docker.io/library/alpha-moe-sglang:pr-8834543-packaging-shim done
+#6 DONE 0.0s

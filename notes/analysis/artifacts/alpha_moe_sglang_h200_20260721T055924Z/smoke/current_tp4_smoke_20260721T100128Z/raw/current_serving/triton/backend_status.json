@@ -1,0 +1,11 @@
+{
+  "backend": "triton",
+  "ended_at_utc": "2026-07-21T10:03:06.089318Z",
+  "gsm8k_limit": 20,
+  "phases": {},
+  "schema_version": 1,
+  "scope": "smoke",
+  "started_at_utc": "2026-07-21T10:03:05.919900Z",
+  "status": "failed",
+  "token_alignment_limit": 1
+}

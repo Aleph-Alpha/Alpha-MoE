@@ -1,0 +1,353 @@
+Welcome to Microsoft Azure Linux 3.0 (x86_64)
+Warning: all data in the system drive will be lost. 
+If your program cannot find GPU, run 'nvidia-smi' to check if the GPUs are in normal state. If it says 'NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver', run 'sudo nvidia-smi' instead. 
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.14kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker.io/docker/dockerfile:1.7
+#2 DONE 0.5s
+
+#3 docker-image://docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/research/sglang-baseline:a1e33474bfad
+#4 DONE 0.0s
+
+#5 [context sglang] load .dockerignore
+#5 transferring sglang: 4.56kB done
+#5 DONE 0.0s
+
+#6 [context alpha_moe] load .dockerignore
+#6 transferring alpha_moe: 101B done
+#6 DONE 0.0s
+
+#7 [internal] load .dockerignore
+#7 transferring context: 2B done
+#7 DONE 0.0s
+
+#8 [stage-0 1/8] FROM docker.io/research/sglang-baseline:a1e33474bfad
+#8 CACHED
+
+#9 [context alpha_moe] load from client
+#9 transferring alpha_moe: 924B done
+#9 DONE 0.0s
+
+#10 [stage-0 2/8] COPY --from=alpha_moe / /opt/pinned/alpha_moe
+#10 DONE 0.0s
+
+#11 [context sglang] load from client
+#11 transferring sglang: 4.65MB 0.3s done
+#11 DONE 0.3s
+
+#12 [stage-0 3/8] RUN cd /opt/pinned/alpha_moe     && python3 -m pip install --no-build-isolation .
+#12 0.538 Processing ./.
+#12 0.539   Preparing metadata (pyproject.toml): started
+#12 4.188   Preparing metadata (pyproject.toml): finished with status 'done'
+#12 4.191 Building wheels for collected packages: alpha_moe_python
+#12 4.192   Building wheel for alpha_moe_python (pyproject.toml): started
+#12 101.5   Building wheel for alpha_moe_python (pyproject.toml): still running...
+#12 102.8   Building wheel for alpha_moe_python (pyproject.toml): finished with status 'done'
+#12 102.8   Created wheel for alpha_moe_python: filename=alpha_moe_python-0.0.1-cp312-cp312-linux_x86_64.whl size=4261757 sha256=64f157dc8a22f917c4f23ebc198bf0769a01107c89e4fbcc470dfd58dc2acc9e
+#12 102.8   Stored in directory: /tmp/pip-ephem-wheel-cache-eqdjrxyb/wheels/83/fa/09/087f387f8dd34b4b3ea30c3bfc38dda02565ea3bf76f4d020f
+#12 102.8 Successfully built alpha_moe_python
+#12 103.0 Installing collected packages: alpha_moe_python
+#12 103.1 Successfully installed alpha_moe_python-0.0.1
+#12 103.1 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#12 DONE 103.2s
+
+#13 [stage-0 4/8] RUN python3 -m pip uninstall -y sgl-kernel sglang-kernel     && python3 -m pip install --no-deps "sglang-kernel==0.4.3"
+#13 0.665 WARNING: Skipping sgl-kernel as it is not installed.
+#13 0.670 Found existing installation: sglang-kernel 0.4.5
+#13 0.677 Uninstalling sglang-kernel-0.4.5:
+#13 1.320   Successfully uninstalled sglang-kernel-0.4.5
+#13 1.465 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#13 1.869 Collecting sglang-kernel==0.4.3
+#13 1.958   Downloading sglang_kernel-0.4.3-cp310-abi3-manylinux2014_x86_64.whl.metadata (18 kB)
+#13 1.966 Downloading sglang_kernel-0.4.3-cp310-abi3-manylinux2014_x86_64.whl (322.7 MB)
+#13 7.192    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 322.7/322.7 MB 68.4 MB/s  0:00:05
+#13 7.431 Installing collected packages: sglang-kernel
+#13 11.29 Successfully installed sglang-kernel-0.4.3
+#13 11.29 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#13 DONE 11.7s
+
+#14 [stage-0 5/8] COPY --from=sglang / /opt/pinned/sglang
+#14 DONE 0.5s
+
+#15 [stage-0 6/8] RUN python3 -m pip install --no-deps -e /opt/pinned/sglang/python
+#15 0.486 Obtaining file:///opt/pinned/sglang/python
+#15 0.488   Installing build dependencies: started
+#15 1.396   Installing build dependencies: finished with status 'done'
+#15 1.397   Checking if build backend supports build_editable: started
+#15 1.616   Checking if build backend supports build_editable: finished with status 'done'
+#15 1.617   Getting requirements to build editable: started
+#15 2.041   Getting requirements to build editable: finished with status 'done'
+#15 2.042   Preparing editable metadata (pyproject.toml): started
+#15 2.324   Preparing editable metadata (pyproject.toml): finished with status 'done'
+#15 2.331 Building wheels for collected packages: sglang
+#15 2.332   Building editable for sglang (pyproject.toml): started
+#15 18.38   Building editable for sglang (pyproject.toml): finished with status 'done'
+#15 18.38   Created wheel for sglang: filename=sglang-0.0.0.dev0-0.editable-cp312-cp312-linux_x86_64.whl size=6556 sha256=734b33959888bf39a1748b4121a7965370f75093f54db408e030d3bab069b0df
+#15 18.38   Stored in directory: /tmp/pip-ephem-wheel-cache-08_og7uu/wheels/40/20/2d/09b2557b578a6c35d9c2ca1984933932b6b617bc7f0d123091
+#15 18.38 Successfully built sglang
+#15 18.38 Installing collected packages: sglang
+#15 18.38   Attempting uninstall: sglang
+#15 18.38     Found existing installation: sglang 0.0.0.dev0
+#15 18.39     Uninstalling sglang-0.0.0.dev0:
+#15 18.39       Successfully uninstalled sglang-0.0.0.dev0
+#15 18.41 Successfully installed sglang-0.0.0.dev0
+#15 18.41 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#15 DONE 18.8s
+
+#16 [stage-0 7/8] RUN python3 -c "import torch; import alpha_moe, alpha_moe_python, sglang; assert hasattr(torch.ops.alpha_moe, 'fused_moe_w8a8_up_down')"
+#16 4.554 /opt/pinned/sglang/python/sglang/srt/environ.py:844: UserWarning: Environment variable SGL_KERNEL_SPEC is deprecated, please use SGLANG_KERNEL_SPEC
+#16 4.554   warnings.warn(
+#16 6.848 /usr/local/lib/python3.12/dist-packages/torchao/quantization/quant_api.py:1731: SyntaxWarning: invalid escape sequence '\.'
+#16 6.848   """Configuration class for applying different quantization configs to modules or parameters based on their fully qualified names (FQNs).
+#16 DONE 9.9s
+
+#17 [stage-0 8/8] WORKDIR /opt/pinned/sglang
+#17 DONE 0.0s
+
+#18 exporting to image
+#18 exporting layers
+#18 exporting layers 2.1s done
+#18 writing image sha256:d7d640d02c9dec9f47d8a353c17c6f8db55c74d5c567150f8f0ba06eda585c70 done
+#18 naming to docker.io/library/alpha-moe-sglang:current-247b633 done
+#18 DONE 2.1s
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.14kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker.io/docker/dockerfile:1.7
+#2 DONE 0.3s
+
+#3 docker-image://docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/research/sglang-baseline:a1e33474bfad
+#4 DONE 0.0s
+
+#5 [context sglang] load .dockerignore
+#5 transferring sglang: 2B done
+#5 DONE 0.0s
+
+#6 [context alpha_moe] load .dockerignore
+#6 transferring alpha_moe: 101B done
+#6 DONE 0.0s
+
+#7 [internal] load .dockerignore
+#7 transferring context: 2B done
+#7 DONE 0.0s
+
+#8 [stage-0 1/8] FROM docker.io/research/sglang-baseline:a1e33474bfad
+#8 DONE 0.0s
+
+#9 [context alpha_moe] load from client
+#9 transferring alpha_moe: 924B done
+#9 DONE 0.0s
+
+#10 [stage-0 2/8] COPY --from=alpha_moe / /opt/pinned/alpha_moe
+#10 CACHED
+
+#11 [context sglang] load from client
+#11 transferring sglang: 31.72MB 0.3s done
+#11 DONE 0.3s
+
+#12 [stage-0 3/8] RUN cd /opt/pinned/alpha_moe     && python3 -m pip install --no-build-isolation .
+#12 0.525 Processing ./.
+#12 0.526   Preparing metadata (pyproject.toml): started
+#12 4.270   Preparing metadata (pyproject.toml): finished with status 'done'
+#12 4.273 Building wheels for collected packages: alpha_moe_python
+#12 4.274   Building wheel for alpha_moe_python (pyproject.toml): started
+#12 100.8   Building wheel for alpha_moe_python (pyproject.toml): still running...
+#12 102.1   Building wheel for alpha_moe_python (pyproject.toml): finished with status 'done'
+#12 102.1   Created wheel for alpha_moe_python: filename=alpha_moe_python-0.0.1-cp312-cp312-linux_x86_64.whl size=4261757 sha256=f80afedb853f06232fb65f2b44d5bafa3b72c204c1a13341520ced25f25ef2ab
+#12 102.1   Stored in directory: /tmp/pip-ephem-wheel-cache-ide0rpd5/wheels/83/fa/09/087f387f8dd34b4b3ea30c3bfc38dda02565ea3bf76f4d020f
+#12 102.1 Successfully built alpha_moe_python
+#12 102.3 Installing collected packages: alpha_moe_python
+#12 102.4 Successfully installed alpha_moe_python-0.0.1
+#12 102.4 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#12 DONE 102.5s
+
+#13 [stage-0 4/8] RUN python3 -m pip uninstall -y sgl-kernel sglang-kernel     && python3 -m pip install --no-deps "sgl-kernel==0.3.18.post1"
+#13 0.610 WARNING: Skipping sgl-kernel as it is not installed.
+#13 0.615 Found existing installation: sglang-kernel 0.4.5
+#13 0.621 Uninstalling sglang-kernel-0.4.5:
+#13 1.251   Successfully uninstalled sglang-kernel-0.4.5
+#13 1.388 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#13 1.799 Collecting sgl-kernel==0.3.18.post1
+#13 2.283   Downloading sgl_kernel-0.3.18.post1-cp310-abi3-manylinux2014_x86_64.whl.metadata (17 kB)
+#13 2.617 Downloading sgl_kernel-0.3.18.post1-cp310-abi3-manylinux2014_x86_64.whl (513.2 MB)
+#13 72.97    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 513.2/513.2 MB 7.3 MB/s  0:01:10
+#13 73.33 Installing collected packages: sgl-kernel
+#13 79.42 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#13 79.42 Successfully installed sgl-kernel-0.3.18.post1
+#13 DONE 80.0s
+
+#14 [stage-0 5/8] COPY --from=sglang / /opt/pinned/sglang
+#14 DONE 0.2s
+
+#15 [stage-0 6/8] RUN python3 -m pip install --no-deps -e /opt/pinned/sglang/python
+#15 0.489 Obtaining file:///opt/pinned/sglang/python
+#15 0.490   Installing build dependencies: started
+#15 1.294   Installing build dependencies: finished with status 'done'
+#15 1.294   Checking if build backend supports build_editable: started
+#15 1.511   Checking if build backend supports build_editable: finished with status 'done'
+#15 1.511   Getting requirements to build editable: started
+#15 1.774   Getting requirements to build editable: finished with status 'done'
+#15 1.774   Preparing editable metadata (pyproject.toml): started
+#15 1.947   Preparing editable metadata (pyproject.toml): finished with status 'done'
+#15 1.952 Building wheels for collected packages: sglang
+#15 1.953   Building editable for sglang (pyproject.toml): started
+#15 2.217   Building editable for sglang (pyproject.toml): finished with status 'done'
+#15 2.218   Created wheel for sglang: filename=sglang-0.5.5.post3-0.editable-py3-none-any.whl size=5057 sha256=c0089368ae36e6fb5394accdf83d8c066e0d5c4faf1be79e6d9358963f6fc48e
+#15 2.218   Stored in directory: /tmp/pip-ephem-wheel-cache-9hrk7e2s/wheels/40/20/2d/09b2557b578a6c35d9c2ca1984933932b6b617bc7f0d123091
+#15 2.221 Successfully built sglang
+#15 2.223 Installing collected packages: sglang
+#15 2.223   Attempting uninstall: sglang
+#15 2.224     Found existing installation: sglang 0.5.5.post3
+#15 2.225     Uninstalling sglang-0.5.5.post3:
+#15 2.227       Successfully uninstalled sglang-0.5.5.post3
+#15 2.245 Successfully installed sglang-0.5.5.post3
+#15 2.245 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#15 DONE 2.3s
+
+#16 [stage-0 7/8] RUN python3 -c "import torch; import alpha_moe, alpha_moe_python, sglang; assert hasattr(torch.ops.alpha_moe, 'fused_moe_w8a8_up_down')"
+#16 2.446 /opt/pinned/sglang/python/sglang/srt/environ.py:368: UserWarning: Environment variable SGL_KERNEL_SPEC is deprecated, please use SGLANG_KERNEL_SPEC
+#16 2.446   warnings.warn(
+#16 DONE 3.0s
+
+#17 [stage-0 8/8] WORKDIR /opt/pinned/sglang
+#17 DONE 0.0s
+
+#18 exporting to image
+#18 exporting layers
+#18 exporting layers 3.5s done
+#18 writing image sha256:74b4b9a1750ec224dccc8e605f51b0608610d3a14201c0776567d0248af78d4f done
+#18 naming to docker.io/library/alpha-moe-sglang:base-9325f94 done
+#18 DONE 3.5s
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.14kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker.io/docker/dockerfile:1.7
+#2 DONE 0.5s
+
+#3 docker-image://docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/research/sglang-baseline:a1e33474bfad
+#4 DONE 0.0s
+
+#5 [context sglang] load .dockerignore
+#5 transferring sglang: 2B done
+#5 DONE 0.0s
+
+#6 [context alpha_moe] load .dockerignore
+#6 transferring alpha_moe: 101B done
+#6 DONE 0.0s
+
+#7 [internal] load .dockerignore
+#7 transferring context: 2B done
+#7 DONE 0.0s
+
+#8 [stage-0 1/8] FROM docker.io/research/sglang-baseline:a1e33474bfad
+#8 DONE 0.0s
+
+#9 [context alpha_moe] load from client
+#9 transferring alpha_moe: 924B done
+#9 DONE 0.0s
+
+#10 [stage-0 2/8] COPY --from=alpha_moe / /opt/pinned/alpha_moe
+#10 CACHED
+
+#11 [context sglang] load from client
+#11 transferring sglang: 31.72MB 0.2s done
+#11 DONE 0.3s
+
+#12 [stage-0 3/8] RUN cd /opt/pinned/alpha_moe     && python3 -m pip install --no-build-isolation .
+#12 0.554 Processing ./.
+#12 0.555   Preparing metadata (pyproject.toml): started
+#12 4.342   Preparing metadata (pyproject.toml): finished with status 'done'
+#12 4.344 Building wheels for collected packages: alpha_moe_python
+#12 4.345   Building wheel for alpha_moe_python (pyproject.toml): started
+#12 100.9   Building wheel for alpha_moe_python (pyproject.toml): still running...
+#12 102.3   Building wheel for alpha_moe_python (pyproject.toml): finished with status 'done'
+#12 102.3   Created wheel for alpha_moe_python: filename=alpha_moe_python-0.0.1-cp312-cp312-linux_x86_64.whl size=4261757 sha256=3ff4f8be6d134bebc36ad486686569096439b9a5c5ed060364f4a68fccbc70c7
+#12 102.3   Stored in directory: /tmp/pip-ephem-wheel-cache-jazanmsu/wheels/83/fa/09/087f387f8dd34b4b3ea30c3bfc38dda02565ea3bf76f4d020f
+#12 102.3 Successfully built alpha_moe_python
+#12 102.5 Installing collected packages: alpha_moe_python
+#12 102.6 Successfully installed alpha_moe_python-0.0.1
+#12 102.6 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#12 DONE 102.7s
+
+#13 [stage-0 4/8] RUN python3 -m pip uninstall -y sgl-kernel sglang-kernel     && python3 -m pip install --no-deps "sgl-kernel==0.3.18.post1"
+#13 0.638 WARNING: Skipping sgl-kernel as it is not installed.
+#13 0.643 Found existing installation: sglang-kernel 0.4.5
+#13 0.649 Uninstalling sglang-kernel-0.4.5:
+#13 1.273   Successfully uninstalled sglang-kernel-0.4.5
+#13 1.409 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#13 1.756 Collecting sgl-kernel==0.3.18.post1
+#13 1.799   Downloading sgl_kernel-0.3.18.post1-cp310-abi3-manylinux2014_x86_64.whl.metadata (17 kB)
+#13 1.807 Downloading sgl_kernel-0.3.18.post1-cp310-abi3-manylinux2014_x86_64.whl (513.2 MB)
+#13 3.255    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 513.2/513.2 MB 284.3 MB/s  0:00:01
+#13 3.620 Installing collected packages: sgl-kernel
+#13 9.706 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#13 9.706 Successfully installed sgl-kernel-0.3.18.post1
+#13 DONE 10.3s
+
+#14 [stage-0 5/8] COPY --from=sglang / /opt/pinned/sglang
+#14 DONE 0.2s
+
+#15 [stage-0 6/8] RUN python3 -m pip install --no-deps -e /opt/pinned/sglang/python
+#15 0.506 Obtaining file:///opt/pinned/sglang/python
+#15 0.507   Installing build dependencies: started
+#15 1.315   Installing build dependencies: finished with status 'done'
+#15 1.315   Checking if build backend supports build_editable: started
+#15 1.528   Checking if build backend supports build_editable: finished with status 'done'
+#15 1.529   Getting requirements to build editable: started
+#15 1.790   Getting requirements to build editable: finished with status 'done'
+#15 1.791   Preparing editable metadata (pyproject.toml): started
+#15 1.964   Preparing editable metadata (pyproject.toml): finished with status 'done'
+#15 1.969 Building wheels for collected packages: sglang
+#15 1.970   Building editable for sglang (pyproject.toml): started
+#15 2.231   Building editable for sglang (pyproject.toml): finished with status 'done'
+#15 2.231   Created wheel for sglang: filename=sglang-0.5.5.post3-0.editable-py3-none-any.whl size=5057 sha256=32ecf260e7fd33e4ec44f36a143d55705e8fb33b10d005c1da3006259373cd7c
+#15 2.231   Stored in directory: /tmp/pip-ephem-wheel-cache-9u28zozu/wheels/40/20/2d/09b2557b578a6c35d9c2ca1984933932b6b617bc7f0d123091
+#15 2.234 Successfully built sglang
+#15 2.236 Installing collected packages: sglang
+#15 2.236   Attempting uninstall: sglang
+#15 2.237     Found existing installation: sglang 0.5.5.post3
+#15 2.238     Uninstalling sglang-0.5.5.post3:
+#15 2.240       Successfully uninstalled sglang-0.5.5.post3
+#15 2.257 Successfully installed sglang-0.5.5.post3
+#15 2.257 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#15 DONE 2.3s
+
+#16 [stage-0 7/8] RUN python3 -c "import torch; import alpha_moe, alpha_moe_python, sglang; assert hasattr(torch.ops.alpha_moe, 'fused_moe_w8a8_up_down')"
+#16 2.406 /opt/pinned/sglang/python/sglang/srt/environ.py:368: UserWarning: Environment variable SGL_KERNEL_SPEC is deprecated, please use SGLANG_KERNEL_SPEC
+#16 2.406   warnings.warn(
+#16 DONE 2.9s
+
+#17 [stage-0 8/8] WORKDIR /opt/pinned/sglang
+#17 DONE 0.0s
+
+#18 exporting to image
+#18 exporting layers
+#18 exporting layers 3.4s done
+#18 writing image sha256:b459f728923312abe6b05c28c1d692ec3dda5c1e9c11dc3fd4d3c70f7b839799 done
+#18 naming to docker.io/library/alpha-moe-sglang:pr-8834543 done
+#18 DONE 3.4s
+TAG=alpha-moe-sglang:current-247b633
+sha256:d7d640d02c9dec9f47d8a353c17c6f8db55c74d5c567150f8f0ba06eda585c70|2026-07-21T07:43:58.330606464Z|{"ai.alpha-moe.campaign":"alpha_moe_sglang_h200_20260721T055924Z","ai.alpha-moe.commit":"0fbed62bdda3702fd5d4b8c497e68746f0304c3a","ai.sglang.base-image":"research/sglang-baseline:a1e33474bfad","ai.sglang.build.commit":"99f5a6f46b14e244d90fcbd751a5e238c1ba1290","ai.sglang.build.url":"https://github.com/sgl-project/sglang/actions/runs/29667107703","ai.sglang.image.tag":"lmsysorg/sglang:nightly-dev-20260719-99f5a6f4","com.nvidia.cudnn.version":"9.13.0.50-1","maintainer":"NVIDIA CORPORATION <cudatools@nvidia.com>","org.opencontainers.image.ref.name":"ubuntu","org.opencontainers.image.revision":"247b633718da744f6eb9769439a13124d113a72e","org.opencontainers.image.source":"https://github.com/Aleph-Alpha/Alpha-MoE","org.opencontainers.image.url":"https://github.com/sgl-project/sglang/actions/runs/29667107703","org.opencontainers.image.version":"lmsysorg/sglang:nightly-dev-20260719-99f5a6f4"}
+TAG=alpha-moe-sglang:base-9325f94
+sha256:74b4b9a1750ec224dccc8e605f51b0608610d3a14201c0776567d0248af78d4f|2026-07-21T07:47:09.210137098Z|{"ai.alpha-moe.campaign":"alpha_moe_sglang_h200_20260721T055924Z","ai.alpha-moe.commit":"0fbed62bdda3702fd5d4b8c497e68746f0304c3a","ai.sglang.base-image":"research/sglang-baseline:a1e33474bfad","ai.sglang.build.commit":"99f5a6f46b14e244d90fcbd751a5e238c1ba1290","ai.sglang.build.url":"https://github.com/sgl-project/sglang/actions/runs/29667107703","ai.sglang.image.tag":"lmsysorg/sglang:nightly-dev-20260719-99f5a6f4","com.nvidia.cudnn.version":"9.13.0.50-1","maintainer":"NVIDIA CORPORATION <cudatools@nvidia.com>","org.opencontainers.image.ref.name":"ubuntu","org.opencontainers.image.revision":"9325f94534e820be725fc5fb036258afaf12f6ea","org.opencontainers.image.source":"https://github.com/Aleph-Alpha/Alpha-MoE","org.opencontainers.image.url":"https://github.com/sgl-project/sglang/actions/runs/29667107703","org.opencontainers.image.version":"lmsysorg/sglang:nightly-dev-20260719-99f5a6f4"}
+TAG=alpha-moe-sglang:pr-8834543
+sha256:b459f728923312abe6b05c28c1d692ec3dda5c1e9c11dc3fd4d3c70f7b839799|2026-07-21T07:49:12.04229552Z|{"ai.alpha-moe.campaign":"alpha_moe_sglang_h200_20260721T055924Z","ai.alpha-moe.commit":"0fbed62bdda3702fd5d4b8c497e68746f0304c3a","ai.sglang.base-image":"research/sglang-baseline:a1e33474bfad","ai.sglang.build.commit":"99f5a6f46b14e244d90fcbd751a5e238c1ba1290","ai.sglang.build.url":"https://github.com/sgl-project/sglang/actions/runs/29667107703","ai.sglang.image.tag":"lmsysorg/sglang:nightly-dev-20260719-99f5a6f4","com.nvidia.cudnn.version":"9.13.0.50-1","maintainer":"NVIDIA CORPORATION <cudatools@nvidia.com>","org.opencontainers.image.ref.name":"ubuntu","org.opencontainers.image.revision":"883454397186d15dbca0931d7c42733f7facfc8d","org.opencontainers.image.source":"https://github.com/Aleph-Alpha/Alpha-MoE","org.opencontainers.image.url":"https://github.com/sgl-project/sglang/actions/runs/29667107703","org.opencontainers.image.version":"lmsysorg/sglang:nightly-dev-20260719-99f5a6f4"}

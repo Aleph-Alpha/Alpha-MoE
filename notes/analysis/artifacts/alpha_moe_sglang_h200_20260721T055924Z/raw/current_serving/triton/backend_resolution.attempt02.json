@@ -1,0 +1,14 @@
+{
+  "backend": "triton",
+  "errors": [],
+  "evidence": {
+    "alpha_moe_config_sha256": null,
+    "expected_alpha_moe_config": null,
+    "requested_moe_runner_backend": "triton",
+    "resolved_alpha_moe_config": null,
+    "resolved_moe_runner_backend": "triton"
+  },
+  "schema_version": 1,
+  "server_info_path": "/home/t-chendili/git/Alpha-MoE-alpha-moe-sglang-h200-20260721T055924Z/notes/analysis/artifacts/alpha_moe_sglang_h200_20260721T055924Z/raw/current_serving/triton/server_info.attempt02.json",
+  "status": "success"
+}

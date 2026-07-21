@@ -1,0 +1,5 @@
+candidate_id,status,correctness_passed,correctness_total,cell_count,repeats_per_cell,raw_to_aggregate_match,raw_environment_rows,raw_correctness_rows,raw_microbenchmark_rows,all_m_geomean_latency_us,decode_geomean_latency_us,prefill_geomean_latency_us,refresh,evidence_frontier,selected_slots,raw_path
+alpha_moe_original,success,40,40,40,3,True,1,40,240,108.51544172065942,76.09698956314946,137.4804421411997,True,True,,raw/alpha_moe_original_microbench.jsonl
+c01_prefill_stage3,success,40,40,40,3,True,1,40,240,107.44156676654349,76.73414699142894,134.47083703556385,False,False,alpha_moe_all_m,raw/c01_prefill_stage3_microbench.jsonl
+c02_prefill_stage5,success,40,40,40,3,True,1,40,240,108.0601155037448,74.7701084220613,138.13075070163092,False,False,alpha_moe_decode,raw/c02_prefill_stage5_microbench.jsonl
+c03_prefill_bn64_wn4,success,40,40,40,3,True,1,40,240,108.53972631451025,75.74228370043785,137.9607690669553,False,False,alpha_moe_prefill,raw/c03_prefill_bn64_wn4_microbench.jsonl

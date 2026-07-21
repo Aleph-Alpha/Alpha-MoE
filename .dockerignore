@@ -1,0 +1,6 @@
+.git
+.worktrees
+.cache
+notes
+**/__pycache__
+**/*.pyc

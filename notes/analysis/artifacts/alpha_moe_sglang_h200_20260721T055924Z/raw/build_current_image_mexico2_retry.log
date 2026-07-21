@@ -1,0 +1,103 @@
+Welcome to Microsoft Azure Linux 3.0 (x86_64)
+Warning: all data in the system drive will be lost. 
+If your program cannot find GPU, run 'nvidia-smi' to check if the GPUs are in normal state. If it says 'NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver', run 'sudo nvidia-smi' instead. 
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 997B done
+#1 DONE 0.0s
+
+#2 resolve image config for docker.io/docker/dockerfile:1.7
+#2 DONE 0.2s
+
+#3 docker-image://docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/research/sglang-baseline:a1e33474bfad
+#4 DONE 0.0s
+
+#5 [context alpha_moe] load .dockerignore
+#5 transferring alpha_moe: 101B done
+#5 DONE 0.0s
+
+#6 [context sglang] load .dockerignore
+#6 transferring sglang: 4.56kB done
+#6 DONE 0.0s
+
+#7 [internal] load .dockerignore
+#7 transferring context: 2B done
+#7 DONE 0.0s
+
+#8 [stage-0 1/7] FROM docker.io/research/sglang-baseline:a1e33474bfad
+#8 DONE 0.0s
+
+#9 [context alpha_moe] load from client
+#9 transferring alpha_moe: 924B done
+#9 DONE 0.0s
+
+#10 [context sglang] load from client
+#10 transferring sglang: 539.88kB 0.2s done
+#10 DONE 0.2s
+
+#11 [stage-0 2/7] COPY --from=sglang / /opt/pinned/sglang
+#11 CACHED
+
+#12 [stage-0 3/7] COPY --from=alpha_moe / /opt/pinned/alpha_moe
+#12 CACHED
+
+#13 [stage-0 4/7] RUN cd /opt/pinned/alpha_moe     && python3 -m pip install --no-build-isolation .
+#13 0.518 Processing ./.
+#13 0.519   Preparing metadata (pyproject.toml): started
+#13 4.261   Preparing metadata (pyproject.toml): finished with status 'done'
+#13 4.263 Building wheels for collected packages: alpha_moe_python
+#13 4.264   Building wheel for alpha_moe_python (pyproject.toml): started
+#13 101.3   Building wheel for alpha_moe_python (pyproject.toml): still running...
+#13 102.7   Building wheel for alpha_moe_python (pyproject.toml): finished with status 'done'
+#13 102.7   Created wheel for alpha_moe_python: filename=alpha_moe_python-0.0.1-cp312-cp312-linux_x86_64.whl size=4261757 sha256=f605c35f09354a4f08cf16410851cd893ca10d299ab037a5f0a3b61bca8d0c08
+#13 102.7   Stored in directory: /tmp/pip-ephem-wheel-cache-9z_jwj3i/wheels/83/fa/09/087f387f8dd34b4b3ea30c3bfc38dda02565ea3bf76f4d020f
+#13 102.7 Successfully built alpha_moe_python
+#13 102.9 Installing collected packages: alpha_moe_python
+#13 102.9 Successfully installed alpha_moe_python-0.0.1
+#13 102.9 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#13 DONE 103.0s
+
+#14 [stage-0 5/7] RUN python3 -m pip install --no-deps -e /opt/pinned/sglang/python
+#14 0.693 Obtaining file:///opt/pinned/sglang/python
+#14 0.695   Installing build dependencies: started
+#14 1.606   Installing build dependencies: finished with status 'done'
+#14 1.607   Checking if build backend supports build_editable: started
+#14 1.821   Checking if build backend supports build_editable: finished with status 'done'
+#14 1.822   Getting requirements to build editable: started
+#14 2.246   Getting requirements to build editable: finished with status 'done'
+#14 2.247   Preparing editable metadata (pyproject.toml): started
+#14 2.527   Preparing editable metadata (pyproject.toml): finished with status 'done'
+#14 2.534 Building wheels for collected packages: sglang
+#14 2.535   Building editable for sglang (pyproject.toml): started
+#14 17.89   Building editable for sglang (pyproject.toml): finished with status 'done'
+#14 17.89   Created wheel for sglang: filename=sglang-0.0.0.dev0-0.editable-cp312-cp312-linux_x86_64.whl size=6556 sha256=690eaaeacb389f68ac846e00f0f281c4e167b6bf4841e720975720b7f74a1c9d
+#14 17.89   Stored in directory: /tmp/pip-ephem-wheel-cache-mksuajl1/wheels/40/20/2d/09b2557b578a6c35d9c2ca1984933932b6b617bc7f0d123091
+#14 17.89 Successfully built sglang
+#14 17.89 Installing collected packages: sglang
+#14 17.89   Attempting uninstall: sglang
+#14 17.89     Found existing installation: sglang 0.0.0.dev0
+#14 17.89     Uninstalling sglang-0.0.0.dev0:
+#14 17.90       Successfully uninstalled sglang-0.0.0.dev0
+#14 17.91 Successfully installed sglang-0.0.0.dev0
+#14 17.92 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#14 DONE 18.3s
+
+#15 [stage-0 6/7] RUN python3 -c "import torch; import alpha_moe, alpha_moe_python, sglang; assert hasattr(torch.ops.alpha_moe, 'fused_moe_w8a8_up_down')"
+#15 6.727 /usr/local/lib/python3.12/dist-packages/torchao/quantization/quant_api.py:1731: SyntaxWarning: invalid escape sequence '\.'
+#15 6.727   """Configuration class for applying different quantization configs to modules or parameters based on their fully qualified names (FQNs).
+#15 DONE 9.8s
+
+#16 [stage-0 7/7] WORKDIR /opt/pinned/sglang
+#16 DONE 0.0s
+
+#17 exporting to image
+#17 exporting layers
+#17 exporting layers 2.0s done
+#17 writing image sha256:9f68a36bb81695e1d76b7082113e9ade41b5f08d266c380d567e051ec6d0cd7e done
+#17 naming to docker.io/library/alpha-moe-sglang:current-247b633 done
+#17 DONE 2.0s
+IMAGE_ID=sha256:9f68a36bb81695e1d76b7082113e9ade41b5f08d266c380d567e051ec6d0cd7e CREATED=2026-07-21T07:31:32.291480538Z LABELS={"ai.alpha-moe.campaign":"alpha_moe_sglang_h200_20260721T055924Z","ai.alpha-moe.commit":"0fbed62bdda3702fd5d4b8c497e68746f0304c3a","ai.sglang.base-image":"research/sglang-baseline:a1e33474bfad","ai.sglang.build.commit":"99f5a6f46b14e244d90fcbd751a5e238c1ba1290","ai.sglang.build.url":"https://github.com/sgl-project/sglang/actions/runs/29667107703","ai.sglang.image.tag":"lmsysorg/sglang:nightly-dev-20260719-99f5a6f4","com.nvidia.cudnn.version":"9.13.0.50-1","maintainer":"NVIDIA CORPORATION <cudatools@nvidia.com>","org.opencontainers.image.ref.name":"ubuntu","org.opencontainers.image.revision":"247b633718da744f6eb9769439a13124d113a72e","org.opencontainers.image.source":"https://github.com/Aleph-Alpha/Alpha-MoE","org.opencontainers.image.url":"https://github.com/sgl-project/sglang/actions/runs/29667107703","org.opencontainers.image.version":"lmsysorg/sglang:nightly-dev-20260719-99f5a6f4"}

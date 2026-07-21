@@ -1,0 +1,17 @@
+--- inputs/moe_jit_512_256_2048_original.json
++++ candidates/c05_m768_transfer.json
+@@ -252,10 +252,10 @@
+     "warp_n": 4
+   },
+   "768": {
+-    "block_m": 16,
+-    "block_n": 32,
+-    "stages": 4,
+-    "warp_n": 8
++    "block_m": 8,
++    "block_n": 64,
++    "stages": 3,
++    "warp_n": 4
+   },
+   "8": {
+     "block_m": 8,

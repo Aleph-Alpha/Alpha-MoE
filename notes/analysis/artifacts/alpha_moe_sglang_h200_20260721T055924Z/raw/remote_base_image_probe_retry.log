@@ -1,0 +1,46 @@
+WARNING: On May 21st 2025, any ssh commands connecting to ARC machines on versions <2.0.4 will no longer work. Please upgrade to az ssh version >=2.0.4
+Generated SSH certificate C:\Users\t-chendili\AppData\Local\Temp\h200_entra_ssh_2775b2429efd44408d9d97867b30255f\keys\id_rsa.pub-aadcert.pub is valid until 2026-07-21 01:22:52 AM in local time.
+WARNING: C:\Users\t-chendili\AppData\Local\Temp\h200_entra_ssh_2775b2429efd44408d9d97867b30255f\keys contains sensitive information (id_rsa, id_rsa.pub, id_rsa.pub-aadcert.pub). Please delete it once you no longer need this config file.
+Welcome to Microsoft Azure Linux 3.0 (x86_64)
+Warning: all data in the system drive will be lost. 
+If your program cannot find GPU, run 'nvidia-smi' to check if the GPUs are in normal state. If it says 'NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver', run 'sudo nvidia-smi' instead. 
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 13.0.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+Python 3.12.3
+/usr/local/lib/python3.12/dist-packages/torchao/quantization/quant_api.py:1731: SyntaxWarning: invalid escape sequence '\.'
+  """Configuration class for applying different quantization configs to modules or parameters based on their fully qualified names (FQNs).
+2.11.0+cu130 13.0 /sgl-workspace/sglang/python/sglang/__init__.py
+Name: sglang
+Version: 0.0.0.dev1+g99f5a6f46
+Summary: SGLang is a fast serving framework for large language models and vision language models.
+Home-page: https://github.com/sgl-project/sglang
+Author: 
+Author-email: 
+License: 
+Location: /usr/local/lib/python3.12/dist-packages
+Editable project location: /sgl-workspace/sglang/python
+Requires: aiohttp, anthropic, apache-tvm-ffi, blobfile, build, compressed-tensors, cuda-python, datasets, distro, easydict, einops, fastapi, flash-attn-4, flashinfer_python, gguf, humming-kernels, interegular, IPython, kernels, llguidance, mistral_common, modelscope, msgspec, ninja, numpy, nvidia-cutlass-dsl, nvidia-mathdx, nvidia-ml-py, openai, openai-harmony, orjson, outlines, packaging, partial_json_parser, pillow, prometheus-client, psutil, py-spy, pybase64, pydantic, python-multipart, pyzmq, quack-kernels, requests, scipy, sentencepiece, setproctitle, sgl-deep-gemm, sglang-kernel, smg-grpc-servicer, soundfile, tiktoken, tilelang, timm, tokenspeed_mla, torch, torch_memory_saver, torchao, torchaudio, torchcodec, torchvision, tqdm, transformers, uvicorn, uvloop, watchfiles, xgrammar, zstandard
+Required-by: 
+0, GPU-fea36592-5efe-1473-93d5-fb4234732d1c, NVIDIA H200
+1, GPU-4d59ba77-214f-8497-b3d5-633c2daec974, NVIDIA H200
+2, GPU-4ef95a9f-42e7-d269-9750-3a01ba92edb4, NVIDIA H200
+3, GPU-09be9e7c-fadf-d2d4-69de-f4815fcc22e3, NVIDIA H200
+/usr/local/cuda/bin/nvcc
+Build cuda_13.0.r13.0/compiler.36424714_0
+PRETTY_NAME="Ubuntu 24.04.3 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.3 LTS (Noble Numbat)"

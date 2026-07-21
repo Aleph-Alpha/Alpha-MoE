@@ -1,0 +1,11 @@
+--- inputs/moe_jit_512_256_2048_original.json
++++ candidates/c06_m2048_bm16.json
+@@ -90,7 +90,7 @@
+     "warp_n": 4
+   },
+   "2048": {
+-    "block_m": 8,
++    "block_m": 16,
+     "block_n": 64,
+     "stages": 3,
+     "warp_n": 4

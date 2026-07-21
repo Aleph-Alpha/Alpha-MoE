@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "status": "success",
+  "decision_at_utc": "2026-07-21T17:55:42Z",
+  "original_attempt_status": "failed",
+  "original_image": "sha256:1f5411bbeae47a22235b1509f198e338f4de666e45faa637c65b7f8d9b5c036a",
+  "repaired_image": "sha256:bc19cef2e9e971120219b81cb5a90b13b79480b9732bdc0bf97eb4364ac95f1e",
+  "original_failure": {
+    "error": "ModuleNotFoundError: No module named 'alpha_moe_python.alpha_moe_ops'",
+    "base_validated_repeats": 15,
+    "pr_validated_repeats": 0,
+    "campaign_status_path": "raw/pr_reproduction/tp4_serving/campaign_status.json",
+    "server_log_path": "raw/pr_reproduction/tp4_serving/pr_alpha_moe/server.log"
+  },
+  "repair": {
+    "description": "Add a site-package symlink from alpha_moe_python.alpha_moe_ops to the exact pinned root wrapper without changing either source tree.",
+    "dockerfile": "scripts/docker/pr_alpha_moe_packaging_shim.Dockerfile",
+    "build_status_path": "raw/pr_reproduction/packaging_shim/build_status.json",
+    "failed_build_status_path": "raw/pr_reproduction/packaging_shim/attempt01_bare_digest/build_status.json",
+    "wrapper_source_path": "/opt/pinned/alpha_moe/alpha_moe_ops.py",
+    "wrapper_sha256": "f7bc97b2b2f37778eb7d962640425ef4b73b699bb5335c70ef1965e300194afe",
+    "source_changes": false
+  },
+  "measured_retry_path": "raw/pr_reproduction/tp4_serving_attempt02_packaging_repair",
+  "unchanged_identities": {
+    "alpha_moe_commit": "0fbed62bdda3702fd5d4b8c497e68746f0304c3a",
+    "sglang_pr_commit": "883454397186d15dbca0931d7c42733f7facfc8d",
+    "torch_version": "2.9.1+cu129",
+    "torch_cuda": "12.9",
+    "model_revision": "1a28d48a94e799860201879be67616b9e21c4bd2"
+  }
+}

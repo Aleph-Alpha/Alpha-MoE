@@ -1,0 +1,23 @@
+{
+  "commands": [
+    {
+      "command": "python3 -m unittest discover -s scripts/tests -v",
+      "exit_code": 0,
+      "log": "raw/finalization/unittest.log"
+    },
+    {
+      "command": "python3 -m py_compile scripts/*.py scripts/tests/*.py",
+      "exit_code": 0,
+      "log": "raw/finalization/py_compile.log"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "log": "raw/finalization/git_diff_check.log"
+    }
+  ],
+  "completed_at_utc": "2026-07-21T18:52:29.944957Z",
+  "schema_version": 1,
+  "started_at_utc": "2026-07-21T18:52:29Z",
+  "status": "success"
+}

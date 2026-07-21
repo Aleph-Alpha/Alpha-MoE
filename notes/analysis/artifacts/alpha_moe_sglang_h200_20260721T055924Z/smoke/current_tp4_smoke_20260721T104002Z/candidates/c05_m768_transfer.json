@@ -1,0 +1,290 @@
+{
+  "1": {
+    "block_m": 16,
+    "block_n": 32,
+    "stages": 4,
+    "warp_n": 8
+  },
+  "10": {
+    "block_m": 8,
+    "block_n": 64,
+    "stages": 4,
+    "warp_n": 4
+  },
+  "1024": {
+    "block_m": 16,
+    "block_n": 32,
+    "stages": 4,
+    "warp_n": 8
+  },
+  "112": {
+    "block_m": 8,
+    "block_n": 64,
+    "stages": 4,
+    "warp_n": 4
+  },
+  "12": {
+    "block_m": 8,
+    "block_n": 64,
+    "stages": 4,
+    "warp_n": 4
+  },
+  "128": {
+    "block_m": 8,
+    "block_n": 32,
+    "stages": 4,
+    "warp_n": 8
+  },
+  "1280": {
+    "block_m": 8,
+    "block_n": 64,
+    "stages": 3,
+    "warp_n": 4
+  },
+  "14": {
+    "block_m": 8,
+    "block_n": 64,
+    "stages": 3,
+    "warp_n": 4
+  },
+  "1536": {
+    "block_m": 8,
+    "block_n": 64,
+    "stages": 3,
+    "warp_n": 4
+  },
+  "16": {
+    "block_m": 8,
+    "block_n": 64,
+    "stages": 4,
+    "warp_n": 4
+  },
+  "160": {
+    "block_m": 8,
+    "block_n": 32,
+    "stages": 4,
+    "warp_n": 8
+  },
+  "1792": {
+    "block_m": 8,
+    "block_n": 64,
+    "stages": 2,
+    "warp_n": 4
+  },
+  "192": {
+    "block_m": 8,
+    "block_n": 32,
+    "stages": 4,
+    "warp_n": 8
+  },
+  "2": {
+    "block_m": 16,
+    "block_n": 32,
+    "stages": 4,
+    "warp_n": 8
+  },
+  "20": {
+    "block_m": 8,
+    "block_n": 64,
+    "stages": 4,
+    "warp_n": 4
+  },
+  "2048": {
+    "block_m": 8,
+    "block_n": 64,
+    "stages": 3,
+    "warp_n": 4
+  },
+  "224": {
+    "block_m": 8,
+    "block_n": 32,
+    "stages": 4,
+    "warp_n": 8
+  },
+  "24": {
+    "block_m": 8,
+    "block_n": 32,
+    "stages": 3,
+    "warp_n": 8
+  },
+  "256": {
+    "block_m": 8,
+    "block_n": 32,
+    "stages": 4,
+    "warp_n": 8
+  },
+  "2560": {
+    "block_m": 40,
+    "block_n": 32,
+    "stages": 5,
+    "warp_n": 8
+  },
+  "28": {
+    "block_m": 8,
+    "block_n": 64,
+    "stages": 3,
+    "warp_n": 4
+  },
+  "3": {
+    "block_m": 16,
+    "block_n": 32,
+    "stages": 5,
+    "warp_n": 8
+  },
+  "3072": {
+    "block_m": 48,
+    "block_n": 32,
+    "stages": 5,
+    "warp_n": 8
+  },
+  "32": {
+    "block_m": 8,
+    "block_n": 32,
+    "stages": 3,
+    "warp_n": 8
+  },
+  "320": {
+    "block_m": 8,
+    "block_n": 64,
+    "stages": 4,
+    "warp_n": 4
+  },
+  "3584": {
+    "block_m": 16,
+    "block_n": 32,
+    "stages": 3,
+    "warp_n": 8
+  },
+  "384": {
+    "block_m": 8,
+    "block_n": 64,
+    "stages": 3,
+    "warp_n": 4
+  },
+  "4": {
+    "block_m": 16,
+    "block_n": 32,
+    "stages": 5,
+    "warp_n": 8
+  },
+  "40": {
+    "block_m": 8,
+    "block_n": 64,
+    "stages": 4,
+    "warp_n": 4
+  },
+  "4096": {
+    "block_m": 16,
+    "block_n": 32,
+    "stages": 3,
+    "warp_n": 8
+  },
+  "448": {
+    "block_m": 8,
+    "block_n": 32,
+    "stages": 4,
+    "warp_n": 8
+  },
+  "48": {
+    "block_m": 8,
+    "block_n": 64,
+    "stages": 4,
+    "warp_n": 4
+  },
+  "5": {
+    "block_m": 16,
+    "block_n": 64,
+    "stages": 5,
+    "warp_n": 4
+  },
+  "512": {
+    "block_m": 8,
+    "block_n": 32,
+    "stages": 4,
+    "warp_n": 8
+  },
+  "5120": {
+    "block_m": 16,
+    "block_n": 32,
+    "stages": 3,
+    "warp_n": 8
+  },
+  "56": {
+    "block_m": 8,
+    "block_n": 64,
+    "stages": 4,
+    "warp_n": 4
+  },
+  "6": {
+    "block_m": 16,
+    "block_n": 32,
+    "stages": 5,
+    "warp_n": 8
+  },
+  "6144": {
+    "block_m": 16,
+    "block_n": 32,
+    "stages": 3,
+    "warp_n": 8
+  },
+  "64": {
+    "block_m": 8,
+    "block_n": 32,
+    "stages": 4,
+    "warp_n": 8
+  },
+  "640": {
+    "block_m": 8,
+    "block_n": 32,
+    "stages": 2,
+    "warp_n": 8
+  },
+  "7": {
+    "block_m": 16,
+    "block_n": 32,
+    "stages": 5,
+    "warp_n": 8
+  },
+  "7168": {
+    "block_m": 16,
+    "block_n": 64,
+    "stages": 3,
+    "warp_n": 4
+  },
+  "768": {
+    "block_m": 8,
+    "block_n": 64,
+    "stages": 3,
+    "warp_n": 4
+  },
+  "8": {
+    "block_m": 8,
+    "block_n": 32,
+    "stages": 5,
+    "warp_n": 8
+  },
+  "80": {
+    "block_m": 8,
+    "block_n": 32,
+    "stages": 4,
+    "warp_n": 8
+  },
+  "8192": {
+    "block_m": 16,
+    "block_n": 32,
+    "stages": 3,
+    "warp_n": 8
+  },
+  "896": {
+    "block_m": 16,
+    "block_n": 32,
+    "stages": 5,
+    "warp_n": 8
+  },
+  "96": {
+    "block_m": 8,
+    "block_n": 32,
+    "stages": 5,
+    "warp_n": 8
+  }
+}

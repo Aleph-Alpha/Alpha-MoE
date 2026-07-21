@@ -1,0 +1,20 @@
+Welcome to Microsoft Azure Linux 3.0 (x86_64)
+Warning: all data in the system drive will be lost. 
+If your program cannot find GPU, run 'nvidia-smi' to check if the GPUs are in normal state. If it says 'NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver', run 'sudo nvidia-smi' instead. 
+038ef8001e8cded01c289fcb0db38f849068a7643e2856fa09984d6f13beab66  /home/t-chendili/git/Alpha-MoE-alpha-moe-sglang-h200-20260721T055924Z/notes/analysis/artifacts/alpha_moe_sglang_h200_20260721T055924Z/patches/sglang_alpha_moe_247b633.patch
+ M python/sglang/srt/layers/moe/fused_moe_triton/layer.py
+ M python/sglang/srt/layers/moe/moe_runner/base.py
+ M python/sglang/srt/layers/moe/moe_runner/runner.py
+ M python/sglang/srt/layers/moe/utils.py
+ M python/sglang/srt/layers/quantization/fp8.py
+ M python/sglang/srt/server_args.py
+?? python/sglang/srt/alpha_moe_config.py
+?? python/sglang/srt/layers/moe/moe_runner/alpha_moe.py
+?? test/registered/unit/layers/test_alpha_moe_backend.py
+ .../srt/layers/moe/fused_moe_triton/layer.py       |  3 +-
+ python/sglang/srt/layers/moe/moe_runner/base.py    |  1 +
+ python/sglang/srt/layers/moe/moe_runner/runner.py  | 10 +++
+ python/sglang/srt/layers/moe/utils.py              |  4 ++
+ python/sglang/srt/layers/quantization/fp8.py       | 51 ++++++++++++++-
+ python/sglang/srt/server_args.py                   | 74 +++++++++++++++++++++-
+ 6 files changed, 139 insertions(+), 4 deletions(-)

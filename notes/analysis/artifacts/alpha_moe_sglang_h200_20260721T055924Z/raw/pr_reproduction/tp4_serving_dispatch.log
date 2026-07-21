@@ -1,0 +1,140 @@
+{
+  "alpha_moe_commit": "0fbed62bdda3702fd5d4b8c497e68746f0304c3a",
+  "alpha_moe_config_sha256": "a435c53e64b3a7ba79b7de6a224a26ed56cc4d10db337acbcc0c84a27ed3e9cc",
+  "backends": [
+    {
+      "backend": "base_triton",
+      "cleanup": {
+        "container_id": "81f98ef8fa5754049b8ee78a8cbd668843cbb09b75b7ef2f6e3317689dbba12f",
+        "status": "success"
+      },
+      "container_id": "81f98ef8fa5754049b8ee78a8cbd668843cbb09b75b7ef2f6e3317689dbba12f",
+      "ended_at_utc": "2026-07-21T17:30:21.663929Z",
+      "phases": {
+        "identity": "success",
+        "serving": "success"
+      },
+      "schema_version": 1,
+      "serving_summary": {
+        "expected_repeats": 15,
+        "failed_repeats": [],
+        "validated_repeats": 15
+      },
+      "started_at_utc": "2026-07-21T17:13:51.284021Z",
+      "status": "success"
+    },
+    {
+      "backend": "pr_alpha_moe",
+      "cleanup": {
+        "container_id": "35de5a1d3099fa6b2515363d0ac940bc898effddc945cde29eb76fb4c0f059ef",
+        "status": "success"
+      },
+      "container_id": "35de5a1d3099fa6b2515363d0ac940bc898effddc945cde29eb76fb4c0f059ef",
+      "ended_at_utc": "2026-07-21T18:00:41.663209Z",
+      "error": "TimeoutError(\"server did not become ready: URLError(ConnectionRefusedError(111, 'Connection refused'))\")",
+      "phases": {},
+      "schema_version": 1,
+      "started_at_utc": "2026-07-21T17:30:21.664305Z",
+      "status": "failed"
+    }
+  ],
+  "created_at_utc": "2026-07-21T18:00:41.663413Z",
+  "expected_cells": 10,
+  "expected_measured_repeats": 30,
+  "model": "Qwen/Qwen3-Next-80B-A3B-Thinking-FP8",
+  "model_revision": "1a28d48a94e799860201879be67616b9e21c4bd2",
+  "pinning_note": "The replay uses the PR-body command's model, TP4 backend, and config with an offline full-revision snapshot plus identical non-MoE args.",
+  "pr_body_command": "ALPHA_MOE_CONFIG=ALPHA_MOE_DIR/configs/moe_jit_512_256_2048.json python -m sglang.launch_server --model Qwen/Qwen3-Next-80B-A3B-Thinking-FP8 --tp 4 --moe-runner-backend alpha_moe",
+  "preflight": {
+    "created_at_utc": "2026-07-21T17:13:51.283632Z",
+    "errors": [],
+    "gpu_indices": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "gpu_uuids": [
+      "GPU-fea36592-5efe-1473-93d5-fb4234732d1c",
+      "GPU-4d59ba77-214f-8497-b3d5-633c2daec974",
+      "GPU-4ef95a9f-42e7-d269-9750-3a01ba92edb4",
+      "GPU-09be9e7c-fadf-d2d4-69de-f4815fcc22e3"
+    ],
+    "inventory": [
+      {
+        "index": 0,
+        "memory_total_mib": 143771,
+        "memory_used_mib": 0,
+        "name": "NVIDIA H200",
+        "utilization_percent": 0,
+        "uuid": "GPU-fea36592-5efe-1473-93d5-fb4234732d1c"
+      },
+      {
+        "index": 1,
+        "memory_total_mib": 143771,
+        "memory_used_mib": 0,
+        "name": "NVIDIA H200",
+        "utilization_percent": 0,
+        "uuid": "GPU-4d59ba77-214f-8497-b3d5-633c2daec974"
+      },
+      {
+        "index": 2,
+        "memory_total_mib": 143771,
+        "memory_used_mib": 0,
+        "name": "NVIDIA H200",
+        "utilization_percent": 0,
+        "uuid": "GPU-4ef95a9f-42e7-d269-9750-3a01ba92edb4"
+      },
+      {
+        "index": 3,
+        "memory_total_mib": 143771,
+        "memory_used_mib": 0,
+        "name": "NVIDIA H200",
+        "utilization_percent": 0,
+        "uuid": "GPU-09be9e7c-fadf-d2d4-69de-f4815fcc22e3"
+      },
+      {
+        "index": 4,
+        "memory_total_mib": 143771,
+        "memory_used_mib": 0,
+        "name": "NVIDIA H200",
+        "utilization_percent": 0,
+        "uuid": "GPU-a46c4c44-1b58-f528-27a4-ab44078f0d76"
+      },
+      {
+        "index": 5,
+        "memory_total_mib": 143771,
+        "memory_used_mib": 0,
+        "name": "NVIDIA H200",
+        "utilization_percent": 0,
+        "uuid": "GPU-7208afae-db81-549d-ccad-1ffd396968e2"
+      },
+      {
+        "index": 6,
+        "memory_total_mib": 143771,
+        "memory_used_mib": 0,
+        "name": "NVIDIA H200",
+        "utilization_percent": 0,
+        "uuid": "GPU-983e66d8-6043-34f0-139c-b89330c69b7c"
+      },
+      {
+        "index": 7,
+        "memory_total_mib": 143771,
+        "memory_used_mib": 0,
+        "name": "NVIDIA H200",
+        "utilization_percent": 0,
+        "uuid": "GPU-1f94f783-9507-49f6-a42f-c08e5b331d5f"
+      }
+    ],
+    "lease_ids": [
+      "60de03be-8213-4ad3-bd1e-7b1527f255c1",
+      "a257e3ef-46fc-4da0-8a4e-31343b11e194",
+      "c19d68d5-5bb6-4e91-aa30-9b21d17d4263",
+      "9152110c-263b-4571-89ff-33c02284061d"
+    ],
+    "schema_version": 1,
+    "status": "success"
+  },
+  "schema_version": 1,
+  "status": "failed"
+}

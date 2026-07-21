@@ -1,0 +1,215 @@
+{
+  "candidates": [
+    {
+      "config_path": "candidates/c01_prefill_stage3.json",
+      "config_sha256": "fcf8c546edb1083db8d3dd35bae0cce53ac04653b35accb6801049a72f66a654",
+      "diff_path": "candidates/c01_prefill_stage3.diff",
+      "diff_sha256": "7af821e1b6021235f2f1c0dc298eb5a979ea2d247df2be117b3077bd2a912411",
+      "hypothesis": "Reduce pipeline stages for medium prefill.",
+      "id": "c01_prefill_stage3",
+      "mutations": {
+        "128": [
+          8,
+          32,
+          8,
+          3
+        ],
+        "256": [
+          8,
+          32,
+          8,
+          3
+        ],
+        "512": [
+          8,
+          32,
+          8,
+          3
+        ],
+        "64": [
+          8,
+          32,
+          8,
+          3
+        ]
+      }
+    },
+    {
+      "config_path": "candidates/c02_prefill_stage5.json",
+      "config_sha256": "afccba81629432d3bc218d9942910d7455f0389635aed15c0ff0450b032c8570",
+      "diff_path": "candidates/c02_prefill_stage5.diff",
+      "diff_sha256": "5f797b78165025339febaa722af8a56ed1d44514926bd3432cda85f855987e1f",
+      "hypothesis": "Increase pipeline stages for medium prefill.",
+      "id": "c02_prefill_stage5",
+      "mutations": {
+        "128": [
+          8,
+          32,
+          8,
+          5
+        ],
+        "256": [
+          8,
+          32,
+          8,
+          5
+        ],
+        "512": [
+          8,
+          32,
+          8,
+          5
+        ],
+        "64": [
+          8,
+          32,
+          8,
+          5
+        ]
+      }
+    },
+    {
+      "config_path": "candidates/c03_prefill_bn64_wn4.json",
+      "config_sha256": "ba6da23f5c34c1d20d153148f588f84aad86337cde26726e5f1de6aba792b1f9",
+      "diff_path": "candidates/c03_prefill_bn64_wn4.diff",
+      "diff_sha256": "4eba24fa1e9c4fe8181d9135e3176ca24421568a36348f5b90a7267473c169f6",
+      "hypothesis": "Transfer the wider N tile and four-warp geometry to medium prefill.",
+      "id": "c03_prefill_bn64_wn4",
+      "mutations": {
+        "128": [
+          8,
+          64,
+          4,
+          4
+        ],
+        "256": [
+          8,
+          64,
+          4,
+          4
+        ],
+        "512": [
+          8,
+          64,
+          4,
+          4
+        ],
+        "64": [
+          8,
+          64,
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "config_path": "candidates/c04_prefill_bm16.json",
+      "config_sha256": "c787f5a477aeecbc56633b28cfc505c2d96cc26824e3c018939b782890bad173",
+      "diff_path": "candidates/c04_prefill_bm16.diff",
+      "diff_sha256": "935f2516729437183b5aba7b3a488357b22bd8c0b08b649cdf1d279e35139e7c",
+      "hypothesis": "Increase the M tile for medium prefill.",
+      "id": "c04_prefill_bm16",
+      "mutations": {
+        "128": [
+          16,
+          32,
+          8,
+          4
+        ],
+        "256": [
+          16,
+          32,
+          8,
+          4
+        ],
+        "512": [
+          16,
+          32,
+          8,
+          4
+        ],
+        "64": [
+          16,
+          32,
+          8,
+          4
+        ]
+      }
+    },
+    {
+      "config_path": "candidates/c05_m768_transfer.json",
+      "config_sha256": "370df86ae141e08d9b875507588f70ae2f41529fc4a73a800347c1544aeb51f9",
+      "diff_path": "candidates/c05_m768_transfer.diff",
+      "diff_sha256": "18b38f649e53fb0b0085a7b8fbc405ec3045ba4563a47c8754f3c44fcdd24e85",
+      "hypothesis": "Transfer the original M2048 geometry to M768.",
+      "id": "c05_m768_transfer",
+      "mutations": {
+        "768": [
+          8,
+          64,
+          4,
+          3
+        ]
+      }
+    },
+    {
+      "config_path": "candidates/c06_m2048_bm16.json",
+      "config_sha256": "a524290a65a10ef0817e2e40aa896c2a74991e527add5421139771036a4df1a5",
+      "diff_path": "candidates/c06_m2048_bm16.diff",
+      "diff_sha256": "04f70ce967cdab3a70392a39fa7ebd1d2d1b5326010aa333b264658bc11ab665",
+      "hypothesis": "Increase the M tile at M2048.",
+      "id": "c06_m2048_bm16",
+      "mutations": {
+        "2048": [
+          16,
+          64,
+          4,
+          3
+        ]
+      }
+    },
+    {
+      "config_path": "candidates/c07_decode_unify.json",
+      "config_sha256": "52b215bf810aef3ad8031d3e330203657166be9be7bbab56e5a4003547a07c36",
+      "diff_path": "candidates/c07_decode_unify.diff",
+      "diff_sha256": "184b1adb63547b4f1bc08de1ffef105a9a5c093eba11f7b82eba96fc71c8edfe",
+      "hypothesis": "Transfer the original M8 geometry to M1 and M3.",
+      "id": "c07_decode_unify",
+      "mutations": {
+        "1": [
+          8,
+          32,
+          8,
+          5
+        ],
+        "3": [
+          8,
+          32,
+          8,
+          5
+        ]
+      }
+    },
+    {
+      "config_path": "candidates/c08_m4_bm8.json",
+      "config_sha256": "f5868ebf73bb3beb0b21e015f1d5b2e476358d859f85820bd814831ca8376ecc",
+      "diff_path": "candidates/c08_m4_bm8.diff",
+      "diff_sha256": "ab3871033047745fe2b8c405619fdb48ea899567b4a5cec7feddf229e69d9672",
+      "hypothesis": "Test whether the stable M4 balancedness-0.5 slowdown is M-tile sensitive.",
+      "id": "c08_m4_bm8",
+      "mutations": {
+        "4": [
+          8,
+          32,
+          8,
+          5
+        ]
+      }
+    }
+  ],
+  "schema_version": 1,
+  "search_plan": "search_plan.json",
+  "search_plan_sha256": "715e1de4097e87a57e33698decabc5f1e081b5a8d91c170a6e9b9f7629c6bd9d",
+  "source_config": "inputs/moe_jit_512_256_2048_original.json",
+  "source_config_sha256": "a435c53e64b3a7ba79b7de6a224a26ed56cc4d10db337acbcc0c84a27ed3e9cc"
+}

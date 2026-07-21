@@ -1,0 +1,5 @@
+started_at_utc=2026-07-21T13:11:13Z
+tmux_session=alpha-current-full-final
+command=python3 scripts/run_current_tp4_campaign.py
+exit_code=0
+completed_at_utc=2026-07-21T17:05:26Z

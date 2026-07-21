@@ -1,0 +1,50 @@
+benchmark_args=Namespace(backend='sglang', base_url='http://127.0.0.1:30200', host='0.0.0.0', port=None, dataset_name='random', dataset_path='', model='Qwen/Qwen3-Next-80B-A3B-Thinking-FP8', served_model_name='Qwen/Qwen3-Next-80B-A3B-Thinking-FP8', tokenizer='/data/hf/t-chendili/hub/models--Qwen--Qwen3-Next-80B-A3B-Thinking-FP8/snapshots/1a28d48a94e799860201879be67616b9e21c4bd2', num_prompts=3, sharegpt_output_len=None, sharegpt_context_len=None, random_input_len=2048, random_output_len=32, random_range_ratio=1.0, image_count=1, image_resolution='1080p', image_format='jpeg', image_content='random', request_rate=inf, use_trace_timestamps=False, max_concurrency=1, output_file='/home/t-chendili/git/Alpha-MoE-alpha-moe-sglang-h200-20260721T055924Z/notes/analysis/artifacts/alpha_moe_sglang_h200_20260721T055924Z/raw/pr_reproduction/tp4_serving_attempt02_packaging_repair/base_triton/long_prefill/repeat_03/bench.jsonl', output_details=True, disable_tqdm=True, disable_stream=False, return_logprob=False, seed=20260720, disable_ignore_eos=False, extra_request_body=None, apply_chat_template=False, profile=False, plot_throughput=False, profile_activities=['CPU', 'GPU'], profile_num_steps=None, profile_by_stage=False, profile_stages=None, lora_name=None, lora_request_distribution='uniform', lora_zipf_alpha=1.5, prompt_suffix='', pd_separated=False, profile_prefill_url=None, profile_decode_url=None, flush_cache=True, warmup_requests=1, tokenize_prompt=True, gsp_num_groups=64, gsp_prompts_per_group=16, gsp_system_prompt_len=2048, gsp_question_len=128, gsp_output_len=256, mooncake_slowdown_factor=1.0, mooncake_num_rounds=1, mooncake_workload='conversation', tag=None)
+Fail to load tokenizer config with error=We couldn't connect to 'https://huggingface.co' to load the files, and couldn't find them in the cached files.
+Check your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.
+
+WARNING It is recommended to use the `Chat` or `Instruct` model for benchmarking.
+Because when the tokenizer counts the output tokens, if there is gibberish, it might count incorrectly.
+
+Namespace(backend='sglang', base_url='http://127.0.0.1:30200', host='0.0.0.0', port=30000, dataset_name='random', dataset_path='', model='Qwen/Qwen3-Next-80B-A3B-Thinking-FP8', served_model_name='Qwen/Qwen3-Next-80B-A3B-Thinking-FP8', tokenizer='/data/hf/t-chendili/hub/models--Qwen--Qwen3-Next-80B-A3B-Thinking-FP8/snapshots/1a28d48a94e799860201879be67616b9e21c4bd2', num_prompts=3, sharegpt_output_len=None, sharegpt_context_len=None, random_input_len=2048, random_output_len=32, random_range_ratio=1.0, image_count=1, image_resolution='1080p', image_format='jpeg', image_content='random', request_rate=inf, use_trace_timestamps=False, max_concurrency=1, output_file='/home/t-chendili/git/Alpha-MoE-alpha-moe-sglang-h200-20260721T055924Z/notes/analysis/artifacts/alpha_moe_sglang_h200_20260721T055924Z/raw/pr_reproduction/tp4_serving_attempt02_packaging_repair/base_triton/long_prefill/repeat_03/bench.jsonl', output_details=True, disable_tqdm=True, disable_stream=False, return_logprob=False, seed=20260720, disable_ignore_eos=False, extra_request_body=None, apply_chat_template=False, profile=False, plot_throughput=False, profile_activities=['CPU', 'GPU'], profile_num_steps=None, profile_by_stage=False, profile_stages=None, lora_name=None, lora_request_distribution='uniform', lora_zipf_alpha=1.5, prompt_suffix='', pd_separated=False, profile_prefill_url=None, profile_decode_url=None, flush_cache=True, warmup_requests=1, tokenize_prompt=True, gsp_num_groups=64, gsp_prompts_per_group=16, gsp_system_prompt_len=2048, gsp_question_len=128, gsp_output_len=256, mooncake_slowdown_factor=1.0, mooncake_num_rounds=1, mooncake_workload='conversation', tag=None)
+
+#Input tokens: 6144
+#Output tokens: 96
+Starting warmup with 1 sequences...
+Warmup completed with 1 sequences. Starting main benchmark run...
+
+============ Serving Benchmark Result ============
+Backend:                                 sglang    
+Traffic request rate:                    inf       
+Max request concurrency:                 1         
+Successful requests:                     3         
+Benchmark duration (s):                  0.96      
+Total input tokens:                      6144      
+Total input text tokens:                 6144      
+Total input vision tokens:               0         
+Total generated tokens:                  96        
+Total generated tokens (retokenized):    96        
+Request throughput (req/s):              3.14      
+Input token throughput (tok/s):          6427.52   
+Output token throughput (tok/s):         100.43    
+Peak output token throughput (tok/s):    96.00     
+Peak concurrent requests:                3         
+Total token throughput (tok/s):          6527.95   
+Concurrency:                             0.99      
+----------------End-to-End Latency----------------
+Mean E2E Latency (ms):                   316.38    
+Median E2E Latency (ms):                 314.23    
+---------------Time to First Token----------------
+Mean TTFT (ms):                          123.38    
+Median TTFT (ms):                        121.09    
+P99 TTFT (ms):                           128.86    
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          6.23      
+Median TPOT (ms):                        6.23      
+P99 TPOT (ms):                           6.23      
+---------------Inter-Token Latency----------------
+Mean ITL (ms):                           6.23      
+Median ITL (ms):                         6.19      
+P95 ITL (ms):                            6.60      
+P99 ITL (ms):                            6.86      
+Max ITL (ms):                            6.95      
+==================================================

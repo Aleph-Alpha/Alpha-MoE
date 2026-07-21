@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "status": "success",
+  "started_at_utc": "2026-07-21T17:55:38Z",
+  "ended_at_utc": "2026-07-21T17:55:42Z",
+  "base_image": "sha256:1f5411bbeae47a22235b1509f198e338f4de666e45faa637c65b7f8d9b5c036a",
+  "base_build_reference": "alpha-moe-sglang:pr-8834543-original",
+  "image_id": "sha256:bc19cef2e9e971120219b81cb5a90b13b79480b9732bdc0bf97eb4364ac95f1e",
+  "image_tag": "alpha-moe-sglang:pr-8834543-packaging-shim",
+  "dockerfile": "scripts/docker/pr_alpha_moe_packaging_shim.Dockerfile",
+  "build_exit_code": 0,
+  "import_smoke_exit_code": 0,
+  "reason": "Original PR imports alpha_moe_python.alpha_moe_ops, while pinned Alpha-MoE installs the exact wrapper at repository root."
+}

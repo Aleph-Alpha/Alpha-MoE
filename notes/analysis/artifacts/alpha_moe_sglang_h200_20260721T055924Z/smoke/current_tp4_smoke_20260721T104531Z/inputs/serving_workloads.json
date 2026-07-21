@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "seed": 20260720,
+  "dataset_name": "random",
+  "warmup_repeats": 1,
+  "measured_repeats": 3,
+  "bench_serving": {
+    "backend": "sglang",
+    "flush_cache": true,
+    "disable_tqdm": true,
+    "output_details": true
+  },
+  "regimes": [
+    {
+      "name": "interactive",
+      "input_length": 64,
+      "output_length": 32,
+      "num_prompts": 4,
+      "max_concurrency": 1,
+      "request_rate": "inf",
+      "random_range_ratio": 1.0,
+      "primary_metric": "mean_ttft_ms",
+      "direction": "lower"
+    },
+    {
+      "name": "batched_decode",
+      "input_length": 128,
+      "output_length": 128,
+      "num_prompts": 8,
+      "max_concurrency": 4,
+      "request_rate": "inf",
+      "random_range_ratio": 1.0,
+      "primary_metric": "output_throughput",
+      "direction": "higher"
+    },
+    {
+      "name": "long_prefill",
+      "input_length": 2048,
+      "output_length": 32,
+      "num_prompts": 3,
+      "max_concurrency": 1,
+      "request_rate": "inf",
+      "random_range_ratio": 1.0,
+      "primary_metric": "mean_ttft_ms",
+      "direction": "lower"
+    },
+    {
+      "name": "high_concurrency",
+      "input_length": 64,
+      "output_length": 64,
+      "num_prompts": 8,
+      "max_concurrency": 8,
+      "request_rate": "inf",
+      "random_range_ratio": 1.0,
+      "primary_metric": "output_throughput",
+      "direction": "higher"
+    },
+    {
+      "name": "mixed_prefill",
+      "input_length": 512,
+      "output_length": 128,
+      "num_prompts": 6,
+      "max_concurrency": 3,
+      "request_rate": 4.0,
+      "random_range_ratio": 0.5,
+      "primary_metric": "mean_e2e_latency_ms",
+      "direction": "lower"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "consecutive_non_frontier": 3,
+  "evaluated_order": [
+    "alpha_moe_original",
+    "c01_prefill_stage3",
+    "c02_prefill_stage5",
+    "c03_prefill_bn64_wn4"
+  ],
+  "evidence_frontier": [
+    "alpha_moe_original"
+  ],
+  "final_selection": {
+    "alpha_moe_all_m": {
+      "candidate_id": "c01_prefill_stage3",
+      "slot": "all",
+      "status": "selected"
+    },
+    "alpha_moe_decode": {
+      "candidate_id": "c02_prefill_stage5",
+      "slot": "decode_small",
+      "status": "selected"
+    },
+    "alpha_moe_prefill": {
+      "candidate_id": "c03_prefill_bn64_wn4",
+      "slot": "prefill_large",
+      "status": "selected"
+    }
+  },
+  "optimized_candidate_ranking": {
+    "all": [
+      "c01_prefill_stage3",
+      "c02_prefill_stage5",
+      "c03_prefill_bn64_wn4"
+    ],
+    "decode_small": [
+      "c02_prefill_stage5",
+      "c03_prefill_bn64_wn4",
+      "c01_prefill_stage3"
+    ],
+    "prefill_large": [
+      "c01_prefill_stage3",
+      "c03_prefill_bn64_wn4",
+      "c02_prefill_stage5"
+    ]
+  },
+  "pure_metric_pareto_frontier": [
+    "alpha_moe_original",
+    "c01_prefill_stage3",
+    "c02_prefill_stage5",
+    "c03_prefill_bn64_wn4"
+  ],
+  "ranking": {
+    "all": [
+      "c01_prefill_stage3",
+      "c02_prefill_stage5",
+      "alpha_moe_original",
+      "c03_prefill_bn64_wn4"
+    ],
+    "decode_small": [
+      "c02_prefill_stage5",
+      "c03_prefill_bn64_wn4",
+      "alpha_moe_original",
+      "c01_prefill_stage3"
+    ],
+    "prefill_large": [
+      "c01_prefill_stage3",
+      "alpha_moe_original",
+      "c03_prefill_bn64_wn4",
+      "c02_prefill_stage5"
+    ]
+  },
+  "schema_version": 1,
+  "selection_warning": "Selection ranks complete correct candidates by raw slot geomean. No optimized candidate met the stricter evidence-frontier refresh gate.",
+  "stop_reason": "three_consecutive_non_frontier"
+}

@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/home/t-chendili/git/Alpha-MoE-alpha-moe-sglang-h200-20260721T055924Z/notes/analysis/artifacts/alpha_moe_sglang_h200_20260721T055924Z/smoke/current_tp4_smoke_20260721T100753Z/scripts/run_current_tp4_campaign.py", line 2075, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/t-chendili/git/Alpha-MoE-alpha-moe-sglang-h200-20260721T055924Z/notes/analysis/artifacts/alpha_moe_sglang_h200_20260721T055924Z/smoke/current_tp4_smoke_20260721T100753Z/scripts/run_current_tp4_campaign.py", line 2071, in main
+    return run_actual(args, artifact_root, campaign, workloads)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/t-chendili/git/Alpha-MoE-alpha-moe-sglang-h200-20260721T055924Z/notes/analysis/artifacts/alpha_moe_sglang_h200_20260721T055924Z/smoke/current_tp4_smoke_20260721T100753Z/scripts/run_current_tp4_campaign.py", line 1915, in run_actual
+    result = run_backend(
+             ^^^^^^^^^^^^
+  File "/home/t-chendili/git/Alpha-MoE-alpha-moe-sglang-h200-20260721T055924Z/notes/analysis/artifacts/alpha_moe_sglang_h200_20260721T055924Z/smoke/current_tp4_smoke_20260721T100753Z/scripts/run_current_tp4_campaign.py", line 1572, in run_backend
+    startup = wait_for_startup_log_marker(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/t-chendili/git/Alpha-MoE-alpha-moe-sglang-h200-20260721T055924Z/notes/analysis/artifacts/alpha_moe_sglang_h200_20260721T055924Z/smoke/current_tp4_smoke_20260721T100753Z/scripts/run_current_tp4_campaign.py", line 1469, in wait_for_startup_log_marker
+    time.sleep(10.0)
+KeyboardInterrupt

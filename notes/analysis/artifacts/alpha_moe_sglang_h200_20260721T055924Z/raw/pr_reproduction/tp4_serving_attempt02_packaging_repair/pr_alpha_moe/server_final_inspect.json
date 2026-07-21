@@ -1,0 +1,324 @@
+[
+    {
+        "Id": "1d1fa1f433e4925b46f3ce3e1db1c73c67a834f33a73b9892ec47a3398e780b3",
+        "Created": "2026-07-21T18:26:37.477333455Z",
+        "Path": "/opt/nvidia/nvidia_entrypoint.sh",
+        "Args": [
+            "bash",
+            "-lc",
+            "exec python3 -m sglang.launch_server --model-path /data/hf/t-chendili/hub/models--Qwen--Qwen3-Next-80B-A3B-Thinking-FP8/snapshots/1a28d48a94e799860201879be67616b9e21c4bd2 --revision 1a28d48a94e799860201879be67616b9e21c4bd2 --served-model-name Qwen/Qwen3-Next-80B-A3B-Thinking-FP8 --tp-size 4 --dtype bfloat16 --max-running-requests 32 --context-length 16384 --mem-fraction-static 0.85 --quantization fp8 --host 0.0.0.0 --port 30200 --cuda-graph-bs 1 2 4 8 --cuda-graph-max-bs 8 --disable-shared-experts-fusion --moe-runner-backend alpha_moe"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 2904114,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-07-21T18:26:56.199221218Z",
+            "FinishedAt": "0001-01-01T00:00:00Z"
+        },
+        "Image": "sha256:bc19cef2e9e971120219b81cb5a90b13b79480b9732bdc0bf97eb4364ac95f1e",
+        "ResolvConfPath": "/mnt/docker/containers/1d1fa1f433e4925b46f3ce3e1db1c73c67a834f33a73b9892ec47a3398e780b3/resolv.conf",
+        "HostnamePath": "/mnt/docker/containers/1d1fa1f433e4925b46f3ce3e1db1c73c67a834f33a73b9892ec47a3398e780b3/hostname",
+        "HostsPath": "/mnt/docker/containers/1d1fa1f433e4925b46f3ce3e1db1c73c67a834f33a73b9892ec47a3398e780b3/hosts",
+        "LogPath": "/mnt/docker/containers/1d1fa1f433e4925b46f3ce3e1db1c73c67a834f33a73b9892ec47a3398e780b3/1d1fa1f433e4925b46f3ce3e1db1c73c67a834f33a73b9892ec47a3398e780b3-json.log",
+        "Name": "/alpha-pr14238-pr_alpha_moe",
+        "RestartCount": 0,
+        "Driver": "overlay2",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "docker-default",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": [
+                "/data/hf:/data/hf:ro",
+                "/home/t-chendili/git/Alpha-MoE-alpha-moe-sglang-h200-20260721T055924Z/notes/analysis/artifacts/alpha_moe_sglang_h200_20260721T055924Z:/home/t-chendili/git/Alpha-MoE-alpha-moe-sglang-h200-20260721T055924Z/notes/analysis/artifacts/alpha_moe_sglang_h200_20260721T055924Z:rw"
+            ],
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "host",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": [],
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": null,
+            "GroupAdd": null,
+            "IpcMode": "host",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": [
+                "label=disable"
+            ],
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 34359738368,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": [],
+            "BlkioDeviceReadBps": [],
+            "BlkioDeviceWriteBps": [],
+            "BlkioDeviceReadIOps": [],
+            "BlkioDeviceWriteIOps": [],
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": [],
+            "DeviceCgroupRules": null,
+            "DeviceRequests": [
+                {
+                    "Driver": "",
+                    "Count": 0,
+                    "DeviceIDs": [
+                        "GPU-fea36592-5efe-1473-93d5-fb4234732d1c",
+                        "GPU-4d59ba77-214f-8497-b3d5-633c2daec974",
+                        "GPU-4ef95a9f-42e7-d269-9750-3a01ba92edb4",
+                        "GPU-09be9e7c-fadf-d2d4-69de-f4815fcc22e3"
+                    ],
+                    "Capabilities": [
+                        [
+                            "gpu"
+                        ]
+                    ],
+                    "Options": {}
+                }
+            ],
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": [
+                {
+                    "Name": "memlock",
+                    "Hard": -1,
+                    "Soft": -1
+                },
+                {
+                    "Name": "stack",
+                    "Hard": 67108864,
+                    "Soft": 67108864
+                }
+            ],
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/asound",
+                "/proc/acpi",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/sys/firmware",
+                "/sys/devices/virtual/powercap"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "GraphDriver": {
+            "Data": {
+                "LowerDir": "/mnt/docker/overlay2/040ad31bbe9abd9e8399b19e93fdfc1671e286e08f36c2bb0f4ddea877c6a931-init/diff:/mnt/docker/overlay2/50ay0co75nyzz9ortoby8v8uw/diff:/mnt/docker/overlay2/imeow7dk8klvbzjruq9qq2gp4/diff:/mnt/docker/overlay2/avwu915vmc0u4c2e1ck8z4ghf/diff:/mnt/docker/overlay2/j0me7b5ku4cfkrcw0sewkjng5/diff:/mnt/docker/overlay2/6kapvttd9abthpxzrsq4nfk3s/diff:/mnt/docker/overlay2/of0g0uhqlwboc1oloz7k9s4an/diff:/mnt/docker/overlay2/sohyx1mo16ofkoyjx4v6t637h/diff:/mnt/docker/overlay2/1816a885c2b9f1669e25188f7e430e77666319cbeb4c62ae2a009342baa0db2f/diff:/mnt/docker/overlay2/da1567fc354174f8490a5b575f31b39565f2c15d0e07511d573d3e6ca47b8c4b/diff:/mnt/docker/overlay2/13a8bc23d6bf46deb8859bd943c1c4ab0e349b63107ada03465bc11e284576d8/diff:/mnt/docker/overlay2/3bcb31a7c00faf6e75d231859953b1a7cb2f240199e3732ddf28cb3d2516f62c/diff:/mnt/docker/overlay2/c063e1cd83f0793fab3afdffd58d8d8de30af0e9933d42fd2e5aa482acda47c0/diff:/mnt/docker/overlay2/28547a7723de440116d9777e60996730c3775308af6b5f9ea2cdfdb39032e24b/diff:/mnt/docker/overlay2/a145a48210f0b1a94b4eaa4bdeab9fab4890e45f18d3d797af4a5a8f24cda8e2/diff:/mnt/docker/overlay2/72785a8cc2044bc7f364ab2c527fc215247a3a1440df2859dd90360851b3c71a/diff:/mnt/docker/overlay2/e96488f0a2070ea35c65be9764661438cee569f7bac88af21349725ac945a79f/diff:/mnt/docker/overlay2/365034ec71e0767fa4e8c85dcf3e5532819b886fc83d21f90df1fe80561f1583/diff:/mnt/docker/overlay2/ede4c8dcad4113a75aac8660aa8906268abf696e993e60f0f2889ec64d402e09/diff:/mnt/docker/overlay2/9a103fb595a12e123a3ed86efeba26cbc841a3a77df9da76606259431bce42a8/diff:/mnt/docker/overlay2/bc655632073605720ab380b2f62cd6699208ae04e3abdc71e29fa8a5d0cb6c3d/diff:/mnt/docker/overlay2/48e22c6efc1365f5a774ba6132c564095d3ee7adb2e5b7244608f0a42f191b6c/diff:/mnt/docker/overlay2/059de5dc2b7fd678f02f8d0d30725d1cf4b25d96bec08daf9e584e3a45e8fa39/diff:/mnt/docker/overlay2/ae0a3dbed11f684633ff5b9d6c6b5e17142e23f0b8e86fcec07795ba38fb4a6f/diff:/mnt/docker/overlay2/d95715548efb1b556c56ee2dc2e4fe87c125e0257c89133c497a0cecf7dda53c/diff:/mnt/docker/overlay2/19499c349f0c98a04cdd8ce8659481c440ec80960ddf00bace9d7c6d4f7e3b41/diff:/mnt/docker/overlay2/1d6c7b72e5ef8c2abc9d3743ad39fb8f6e898d3759a190de1125c81ec1001fbd/diff:/mnt/docker/overlay2/5a1cb97a7fccd0c1207f43dd77fd6e21866721e9cd03000cc74c5476db7f5840/diff:/mnt/docker/overlay2/d7ed791968530b3d33082f8fa9fa6cd752b2986efa21b73c80978046b47147be/diff:/mnt/docker/overlay2/36cdd003e1f072170a9df9b0bae24ff3fe34596f0111920391ac5fc50fc0256a/diff:/mnt/docker/overlay2/a7b10a4048f3f8e5bd8ec5f3c1050f09e6683b8b44899c719b8e53dce76ea3a2/diff:/mnt/docker/overlay2/d3b0907b580e081050e6e54071bbfbff7522af4adbeac4c84e83d350b2d7bd31/diff:/mnt/docker/overlay2/c9abb870f79abf58a99a0109e9e8887332e00a0725c538c117792043265a896e/diff:/mnt/docker/overlay2/50840c6d904ca8dbd5a6f6aeca146b434feaba5ac093d61977cc1f66f7e09a5d/diff:/mnt/docker/overlay2/eb1d5339faaaf97701dedf3a9522711e90bfc9a4c28f3066e8fe9e6123fd52a5/diff:/mnt/docker/overlay2/951562ebbf1bc156e31c1d0b95dc2717ed9494a8fa917275b758e47aba93dce9/diff:/mnt/docker/overlay2/cfd2f11c74b03ae699977d918ea68a1665707ea32cdcb19e8b91797cdfc7756c/diff:/mnt/docker/overlay2/5f98824456351c1d39434e9d08e90808c9a11b1924a625bef51e52d2178ee7ff/diff:/mnt/docker/overlay2/c01b902ea326eb4909adb570b0bd8e5e660eb9f33526608cf60f218baf381947/diff:/mnt/docker/overlay2/b9d6cfa8d6d19abe24a22ac31cf237efa1ac31b040b3cf6c4b5e30b2a8712064/diff:/mnt/docker/overlay2/26e9e7d6c6c391b91b38fd4dc3bc2e27bc877c8905629cae46e8795a6a7120d1/diff:/mnt/docker/overlay2/bc06ce2a9b79c3490069e8653030003c9974d4900e1fd16580f3f7b43c14ae00/diff:/mnt/docker/overlay2/5fccda7ac5845cd7dbf04b02ee7b6d2e620db1ee00e9c4cfa9efa9cd152bccdb/diff:/mnt/docker/overlay2/81c96832dd1d7b7a3432f9bb53ccb1cfe00ef97c2947c4755ed67d8db6a6e4cb/diff:/mnt/docker/overlay2/70fa268729f62b196cbbde7e7f8fadb7c03fb5dfbcaca80d6fcc7cdb779704a0/diff:/mnt/docker/overlay2/ca7e61a717b6ef26af3aa089db4e3ae4147428e6c4a943a2f7ed3dfb0430421d/diff:/mnt/docker/overlay2/349e20f1fce4957a67812b20ec5c479f0f64fb7e59331fb71e873c24d1acb44d/diff:/mnt/docker/overlay2/a7a780c38acf9f757f71c436348e25f72410ac62b04f0a49f6243ff3ccaec44e/diff:/mnt/docker/overlay2/6c1bc362618d417808e07573973f65bc9829201e8acae3ff420b7e2143f41ddc/diff:/mnt/docker/overlay2/5b9112409a342f88923908694611d26c14829cc3d93c26ed3294d1396e7e9994/diff:/mnt/docker/overlay2/004ab06fbec69614e2285e976c419ef237caf511f70ed09d0bbef6192ad01d7a/diff:/mnt/docker/overlay2/17ed5e2de729f785c1e7f43801f53958fca0ca1f59d48de33d3c73a5ea3af5af/diff:/mnt/docker/overlay2/2f611a27f98669180dda67a857453369e76c988ba03414ec0eaeddf1b1dfb34e/diff:/mnt/docker/overlay2/fa3d7e64d97054e44d012871d2e9e00eb6826122ecd7ad53c89027ed9562dd49/diff",
+                "MergedDir": "/mnt/docker/overlay2/040ad31bbe9abd9e8399b19e93fdfc1671e286e08f36c2bb0f4ddea877c6a931/merged",
+                "UpperDir": "/mnt/docker/overlay2/040ad31bbe9abd9e8399b19e93fdfc1671e286e08f36c2bb0f4ddea877c6a931/diff",
+                "WorkDir": "/mnt/docker/overlay2/040ad31bbe9abd9e8399b19e93fdfc1671e286e08f36c2bb0f4ddea877c6a931/work"
+            },
+            "Name": "overlay2"
+        },
+        "Mounts": [
+            {
+                "Type": "bind",
+                "Source": "/data/hf",
+                "Destination": "/data/hf",
+                "Mode": "ro",
+                "RW": false,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/home/t-chendili/git/Alpha-MoE-alpha-moe-sglang-h200-20260721T055924Z/notes/analysis/artifacts/alpha_moe_sglang_h200_20260721T055924Z",
+                "Destination": "/home/t-chendili/git/Alpha-MoE-alpha-moe-sglang-h200-20260721T055924Z/notes/analysis/artifacts/alpha_moe_sglang_h200_20260721T055924Z",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": "rprivate"
+            }
+        ],
+        "Config": {
+            "Hostname": "aifx-clou000002",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": false,
+            "AttachStderr": false,
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "ALPHA_MOE_CONFIG=/opt/pinned/alpha_moe/configs/moe_jit_512_256_2048.json",
+                "NVIDIA_VISIBLE_DEVICES=GPU-fea36592-5efe-1473-93d5-fb4234732d1c,GPU-4d59ba77-214f-8497-b3d5-633c2daec974,GPU-4ef95a9f-42e7-d269-9750-3a01ba92edb4,GPU-09be9e7c-fadf-d2d4-69de-f4815fcc22e3",
+                "CUDA_VISIBLE_DEVICES=0,1,2,3",
+                "HF_HOME=/data/hf/t-chendili",
+                "HF_HUB_CACHE=/data/hf/t-chendili/hub",
+                "HF_HUB_OFFLINE=1",
+                "TRANSFORMERS_OFFLINE=1",
+                "PATH=/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/local/nvidia/bin",
+                "NVARCH=x86_64",
+                "NVIDIA_REQUIRE_CUDA=cuda>=12.9 brand=unknown,driver>=535,driver<536 brand=grid,driver>=535,driver<536 brand=tesla,driver>=535,driver<536 brand=nvidia,driver>=535,driver<536 brand=quadro,driver>=535,driver<536 brand=quadrortx,driver>=535,driver<536 brand=nvidiartx,driver>=535,driver<536 brand=vapps,driver>=535,driver<536 brand=vpc,driver>=535,driver<536 brand=vcs,driver>=535,driver<536 brand=vws,driver>=535,driver<536 brand=cloudgaming,driver>=535,driver<536 brand=unknown,driver>=550,driver<551 brand=grid,driver>=550,driver<551 brand=tesla,driver>=550,driver<551 brand=nvidia,driver>=550,driver<551 brand=quadro,driver>=550,driver<551 brand=quadrortx,driver>=550,driver<551 brand=nvidiartx,driver>=550,driver<551 brand=vapps,driver>=550,driver<551 brand=vpc,driver>=550,driver<551 brand=vcs,driver>=550,driver<551 brand=vws,driver>=550,driver<551 brand=cloudgaming,driver>=550,driver<551 brand=unknown,driver>=560,driver<561 brand=grid,driver>=560,driver<561 brand=tesla,driver>=560,driver<561 brand=nvidia,driver>=560,driver<561 brand=quadro,driver>=560,driver<561 brand=quadrortx,driver>=560,driver<561 brand=nvidiartx,driver>=560,driver<561 brand=vapps,driver>=560,driver<561 brand=vpc,driver>=560,driver<561 brand=vcs,driver>=560,driver<561 brand=vws,driver>=560,driver<561 brand=cloudgaming,driver>=560,driver<561 brand=unknown,driver>=565,driver<566 brand=grid,driver>=565,driver<566 brand=tesla,driver>=565,driver<566 brand=nvidia,driver>=565,driver<566 brand=quadro,driver>=565,driver<566 brand=quadrortx,driver>=565,driver<566 brand=nvidiartx,driver>=565,driver<566 brand=vapps,driver>=565,driver<566 brand=vpc,driver>=565,driver<566 brand=vcs,driver>=565,driver<566 brand=vws,driver>=565,driver<566 brand=cloudgaming,driver>=565,driver<566 brand=unknown,driver>=570,driver<571 brand=grid,driver>=570,driver<571 brand=tesla,driver>=570,driver<571 brand=nvidia,driver>=570,driver<571 brand=quadro,driver>=570,driver<571 brand=quadrortx,driver>=570,driver<571 brand=nvidiartx,driver>=570,driver<571 brand=vapps,driver>=570,driver<571 brand=vpc,driver>=570,driver<571 brand=vcs,driver>=570,driver<571 brand=vws,driver>=570,driver<571 brand=cloudgaming,driver>=570,driver<571",
+                "NV_CUDA_CUDART_VERSION=12.9.79-1",
+                "CUDA_VERSION=12.9.1",
+                "LD_LIBRARY_PATH=/usr/local/cuda/lib64:/usr/local/nvidia/lib:/usr/local/nvidia/lib64",
+                "NVIDIA_DRIVER_CAPABILITIES=compute,utility",
+                "NV_CUDA_LIB_VERSION=12.9.1-1",
+                "NV_NVTX_VERSION=12.9.79-1",
+                "NV_LIBNPP_VERSION=12.4.1.87-1",
+                "NV_LIBNPP_PACKAGE=libnpp-12-9=12.4.1.87-1",
+                "NV_LIBCUSPARSE_VERSION=12.5.10.65-1",
+                "NV_LIBCUBLAS_PACKAGE_NAME=libcublas-12-9",
+                "NV_LIBCUBLAS_VERSION=12.9.1.4-1",
+                "NV_LIBCUBLAS_PACKAGE=libcublas-12-9=12.9.1.4-1",
+                "NV_LIBNCCL_PACKAGE_NAME=libnccl2",
+                "NV_LIBNCCL_PACKAGE_VERSION=2.27.3-1",
+                "NCCL_VERSION=2.27.3-1",
+                "NV_LIBNCCL_PACKAGE=libnccl2=2.27.3-1+cuda12.9",
+                "NVIDIA_PRODUCT_NAME=CUDA",
+                "NV_CUDA_CUDART_DEV_VERSION=12.9.79-1",
+                "NV_NVML_DEV_VERSION=12.9.79-1",
+                "NV_LIBCUSPARSE_DEV_VERSION=12.5.10.65-1",
+                "NV_LIBNPP_DEV_VERSION=12.4.1.87-1",
+                "NV_LIBNPP_DEV_PACKAGE=libnpp-dev-12-9=12.4.1.87-1",
+                "NV_LIBCUBLAS_DEV_VERSION=12.9.1.4-1",
+                "NV_LIBCUBLAS_DEV_PACKAGE_NAME=libcublas-dev-12-9",
+                "NV_LIBCUBLAS_DEV_PACKAGE=libcublas-dev-12-9=12.9.1.4-1",
+                "NV_CUDA_NSIGHT_COMPUTE_VERSION=12.9.1-1",
+                "NV_CUDA_NSIGHT_COMPUTE_DEV_PACKAGE=cuda-nsight-compute-12-9=12.9.1-1",
+                "NV_NVPROF_VERSION=12.9.79-1",
+                "NV_NVPROF_DEV_PACKAGE=cuda-nvprof-12-9=12.9.79-1",
+                "NV_LIBNCCL_DEV_PACKAGE_NAME=libnccl-dev",
+                "NV_LIBNCCL_DEV_PACKAGE_VERSION=2.27.3-1",
+                "NV_LIBNCCL_DEV_PACKAGE=libnccl-dev=2.27.3-1+cuda12.9",
+                "LIBRARY_PATH=/usr/local/cuda/lib64/stubs",
+                "NV_CUDNN_VERSION=9.10.2.21-1",
+                "NV_CUDNN_PACKAGE_NAME=libcudnn9-cuda-12",
+                "NV_CUDNN_PACKAGE=libcudnn9-cuda-12=9.10.2.21-1",
+                "NV_CUDNN_PACKAGE_DEV=libcudnn9-dev-cuda-12=9.10.2.21-1",
+                "NV_CUDNN_PACKAGE_DEV_HEADERS=libcudnn9-headers-cuda-12=9.10.2.21-1",
+                "DEBIAN_FRONTEND=noninteractive",
+                "CUDA_HOME=/usr/local/cuda",
+                "GDRCOPY_HOME=/usr/src/gdrdrv-2.5.1/",
+                "NVSHMEM_DIR=/sgl-workspace/nvshmem/install",
+                "FLASHINFER_VERSION=0.5.2",
+                "LANG=en_US.UTF-8",
+                "LANGUAGE=en_US:en",
+                "LC_ALL=en_US.UTF-8",
+                "MAX_JOBS=8",
+                "PYTHONPATH=/opt/pinned/sglang/python"
+            ],
+            "Cmd": [
+                "bash",
+                "-lc",
+                "exec python3 -m sglang.launch_server --model-path /data/hf/t-chendili/hub/models--Qwen--Qwen3-Next-80B-A3B-Thinking-FP8/snapshots/1a28d48a94e799860201879be67616b9e21c4bd2 --revision 1a28d48a94e799860201879be67616b9e21c4bd2 --served-model-name Qwen/Qwen3-Next-80B-A3B-Thinking-FP8 --tp-size 4 --dtype bfloat16 --max-running-requests 32 --context-length 16384 --mem-fraction-static 0.85 --quantization fp8 --host 0.0.0.0 --port 30200 --cuda-graph-bs 1 2 4 8 --cuda-graph-max-bs 8 --disable-shared-experts-fusion --moe-runner-backend alpha_moe"
+            ],
+            "Image": "sha256:bc19cef2e9e971120219b81cb5a90b13b79480b9732bdc0bf97eb4364ac95f1e",
+            "Volumes": null,
+            "WorkingDir": "/home/t-chendili/git/Alpha-MoE-alpha-moe-sglang-h200-20260721T055924Z/notes/analysis/artifacts/alpha_moe_sglang_h200_20260721T055924Z",
+            "Entrypoint": [
+                "/opt/nvidia/nvidia_entrypoint.sh"
+            ],
+            "OnBuild": null,
+            "Labels": {
+                "ai.alpha-moe.campaign": "alpha_moe_sglang_h200_20260721T055924Z",
+                "ai.alpha-moe.commit": "0fbed62bdda3702fd5d4b8c497e68746f0304c3a",
+                "ai.alpha-moe.packaging-shim": "site-package alpha_moe_python.alpha_moe_ops -> pinned root wrapper",
+                "ai.sglang.cuda-base": "lmsysorg/sglang@sha256:97fe3876fd7f0d27c72c79f612b024e08e9ac4ffdc52b5e4f81b7b53e1f3e819",
+                "alpha_moe_pr_backend": "pr_alpha_moe",
+                "alpha_moe_pr_reproduction": "pr14238",
+                "com.nvidia.cudnn.version": "9.10.2.21-1",
+                "maintainer": "NVIDIA CORPORATION <cudatools@nvidia.com>",
+                "org.opencontainers.image.ref.name": "ubuntu",
+                "org.opencontainers.image.revision": "883454397186d15dbca0931d7c42733f7facfc8d",
+                "org.opencontainers.image.source": "https://github.com/Aleph-Alpha/Alpha-MoE",
+                "org.opencontainers.image.version": "22.04"
+            }
+        },
+        "NetworkSettings": {
+            "Bridge": "",
+            "SandboxID": "7d86c6b5f3498446fc64ec0d61571ec862cf1f43d2bc939c38ef564eb94dfc94",
+            "SandboxKey": "/var/run/docker/netns/default",
+            "Ports": {},
+            "HairpinMode": false,
+            "LinkLocalIPv6Address": "",
+            "LinkLocalIPv6PrefixLen": 0,
+            "SecondaryIPAddresses": null,
+            "SecondaryIPv6Addresses": null,
+            "EndpointID": "",
+            "Gateway": "",
+            "GlobalIPv6Address": "",
+            "GlobalIPv6PrefixLen": 0,
+            "IPAddress": "",
+            "IPPrefixLen": 0,
+            "IPv6Gateway": "",
+            "MacAddress": "",
+            "Networks": {
+                "host": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": null,
+                    "MacAddress": "",
+                    "NetworkID": "6f6e52301ed83e08be864d83ed342066195ebfcdbe83ca45fd3eafed98d5f75a",
+                    "EndpointID": "ebbee766341db7ae43b957488529b30b8ecc141da15b56d65e40810042ec7849",
+                    "Gateway": "",
+                    "IPAddress": "",
+                    "IPPrefixLen": 0,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DriverOpts": null,
+                    "DNSNames": null
+                }
+            }
+        }
+    }
+]

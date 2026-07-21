@@ -1,0 +1,43 @@
+{
+  "allow_smoke_serving": true,
+  "backend_statuses": [
+    {
+      "backend": "triton",
+      "ended_at_utc": "2026-07-21T10:51:31.735824Z",
+      "error": "smoke limit used; result cannot satisfy full correctness or ranking audit",
+      "gsm8k_limit": 20,
+      "phases": {
+        "backend_resolution": "success",
+        "container_identity": "success",
+        "correctness_before_serving": "smoke_success",
+        "gsm8k": "success",
+        "server_startup": "success",
+        "serving": "success",
+        "token_alignment": "success"
+      },
+      "schema_version": 1,
+      "scope": "smoke",
+      "serving_summary": {
+        "expected_repeats": 1,
+        "failed_repeats": [],
+        "validated_repeats": 1
+      },
+      "started_at_utc": "2026-07-21T10:45:59.867991Z",
+      "status": "incomplete",
+      "token_alignment_limit": 1,
+      "warnings": [
+        "limited token/GSM8K correctness is diagnostic only; smoke serving cannot satisfy full correctness gates, be ranked, or mark the campaign complete"
+      ]
+    }
+  ],
+  "created_at_utc": "2026-07-21T10:51:31.736136Z",
+  "expected_serving_repeats_per_backend": 1,
+  "full_campaign": false,
+  "full_complete": false,
+  "gsm8k_limit": 20,
+  "preflight_status": "success",
+  "schema_version": 1,
+  "scope": "smoke",
+  "status": "incomplete",
+  "token_alignment_limit": 1
+}

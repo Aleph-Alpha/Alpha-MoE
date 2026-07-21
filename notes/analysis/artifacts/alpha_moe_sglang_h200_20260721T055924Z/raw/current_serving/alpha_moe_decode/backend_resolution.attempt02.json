@@ -1,0 +1,14 @@
+{
+  "backend": "alpha_moe_decode",
+  "errors": [],
+  "evidence": {
+    "alpha_moe_config_sha256": "afccba81629432d3bc218d9942910d7455f0389635aed15c0ff0450b032c8570",
+    "expected_alpha_moe_config": "/home/t-chendili/git/Alpha-MoE-alpha-moe-sglang-h200-20260721T055924Z/notes/analysis/artifacts/alpha_moe_sglang_h200_20260721T055924Z/candidates/c02_prefill_stage5.json",
+    "requested_moe_runner_backend": "alpha_moe",
+    "resolved_alpha_moe_config": "/home/t-chendili/git/Alpha-MoE-alpha-moe-sglang-h200-20260721T055924Z/notes/analysis/artifacts/alpha_moe_sglang_h200_20260721T055924Z/candidates/c02_prefill_stage5.json",
+    "resolved_moe_runner_backend": "alpha_moe"
+  },
+  "schema_version": 1,
+  "server_info_path": "/home/t-chendili/git/Alpha-MoE-alpha-moe-sglang-h200-20260721T055924Z/notes/analysis/artifacts/alpha_moe_sglang_h200_20260721T055924Z/raw/current_serving/alpha_moe_decode/server_info.attempt02.json",
+  "status": "success"
+}

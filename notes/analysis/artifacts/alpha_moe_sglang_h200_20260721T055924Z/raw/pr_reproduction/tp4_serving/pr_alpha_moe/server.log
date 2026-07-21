@@ -1,0 +1,802 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.9.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+[2026-07-21 17:31:11] WARNING server_args.py:1223: Disabling overlap schedule since MambaRadixCache is not compatible with overlap schedule currently, try to use --disable-radix-cache if overlap schedule is necessary
+[2026-07-21 17:31:11] WARNING server_args.py:1311: Attention backend not explicitly specified. Use flashinfer backend by default.
+[2026-07-21 17:31:11] server_args=ServerArgs(model_path='/data/hf/t-chendili/hub/models--Qwen--Qwen3-Next-80B-A3B-Thinking-FP8/snapshots/1a28d48a94e799860201879be67616b9e21c4bd2', tokenizer_path='/data/hf/t-chendili/hub/models--Qwen--Qwen3-Next-80B-A3B-Thinking-FP8/snapshots/1a28d48a94e799860201879be67616b9e21c4bd2', tokenizer_mode='auto', tokenizer_worker_num=1, skip_tokenizer_init=False, load_format='auto', model_loader_extra_config='{}', trust_remote_code=False, context_length=16384, is_embedding=False, enable_multimodal=None, revision='1a28d48a94e799860201879be67616b9e21c4bd2', model_impl='auto', host='0.0.0.0', port=30200, fastapi_root_path='', grpc_mode=False, skip_server_warmup=False, warmups=None, nccl_port=None, checkpoint_engine_wait_weights_before_ready=False, dtype='bfloat16', quantization='fp8', quantization_param_path=None, kv_cache_dtype='auto', enable_fp32_lm_head=False, modelopt_quant=None, modelopt_checkpoint_restore_path=None, modelopt_checkpoint_save_path=None, modelopt_export_path=None, quantize_and_serve=False, mem_fraction_static=0.85, max_running_requests=32, max_queued_requests=None, max_total_tokens=None, chunked_prefill_size=8192, max_prefill_tokens=16384, schedule_policy='fcfs', enable_priority_scheduling=False, abort_on_priority_when_disabled=False, schedule_low_priority_values_first=False, priority_scheduling_preemption_threshold=10, schedule_conservativeness=1.0, page_size=1, hybrid_kvcache_ratio=None, swa_full_tokens_ratio=0.8, disable_hybrid_swa_memory=False, radix_eviction_policy='lru', device='cuda', tp_size=4, pp_size=1, pp_max_micro_batch_size=None, stream_interval=1, stream_output=False, random_seed=1026357095, constrained_json_whitespace_pattern=None, constrained_json_disable_any_whitespace=False, watchdog_timeout=300, dist_timeout=None, download_dir=None, base_gpu_id=0, gpu_id_step=1, sleep_on_idle=False, mm_process_config={}, log_level='info', log_level_http=None, log_requests=False, log_requests_level=2, crash_dump_folder=None, show_time_cost=False, enable_metrics=False, enable_metrics_for_all_schedulers=False, tokenizer_metrics_custom_labels_header='x-custom-labels', tokenizer_metrics_allowed_custom_labels=None, bucket_time_to_first_token=None, bucket_inter_token_latency=None, bucket_e2e_request_latency=None, collect_tokens_histogram=False, prompt_tokens_buckets=None, generation_tokens_buckets=None, gc_warning_threshold_secs=0.0, decode_log_interval=40, enable_request_time_stats_logging=False, kv_events_config=None, enable_trace=False, otlp_traces_endpoint='localhost:4317', export_metrics_to_file=False, export_metrics_to_file_dir=None, api_key=None, served_model_name='Qwen/Qwen3-Next-80B-A3B-Thinking-FP8', weight_version='default', chat_template=None, completion_template=None, file_storage_path='sglang_storage', enable_cache_report=False, reasoning_parser=None, tool_call_parser=None, tool_server=None, sampling_defaults='model', dp_size=1, load_balance_method='round_robin', load_watch_interval=0.1, prefill_round_robin_balance=False, dist_init_addr=None, nnodes=1, node_rank=0, json_model_override_args='{}', preferred_sampling_params=None, enable_lora=None, max_lora_rank=None, lora_target_modules=None, lora_paths=None, max_loaded_loras=None, max_loras_per_batch=8, lora_eviction_policy='lru', lora_backend='csgmv', max_lora_chunk_size=16, attention_backend='flashinfer', decode_attention_backend=None, prefill_attention_backend=None, sampling_backend='flashinfer', grammar_backend='xgrammar', mm_attention_backend=None, nsa_prefill_backend='flashmla_sparse', nsa_decode_backend='fa3', enable_flashinfer_autotune=False, speculative_algorithm=None, speculative_draft_model_path=None, speculative_draft_model_revision=None, speculative_draft_load_format=None, speculative_num_steps=None, speculative_eagle_topk=None, speculative_num_draft_tokens=None, speculative_accept_threshold_single=1.0, speculative_accept_threshold_acc=1.0, speculative_token_map=None, speculative_attention_mode='prefill', speculative_moe_runner_backend=None, speculative_ngram_min_match_window_size=1, speculative_ngram_max_match_window_size=12, speculative_ngram_min_bfs_breadth=1, speculative_ngram_max_bfs_breadth=10, speculative_ngram_match_type='BFS', speculative_ngram_branch_length=18, speculative_ngram_capacity=10000000, ep_size=1, moe_a2a_backend='none', moe_runner_backend='alpha_moe', flashinfer_mxfp4_moe_precision='default', enable_flashinfer_allreduce_fusion=False, deepep_mode='auto', ep_num_redundant_experts=0, ep_dispatch_algorithm=None, init_expert_location='trivial', enable_eplb=False, eplb_algorithm='auto', eplb_rebalance_num_iterations=1000, eplb_rebalance_layers_per_chunk=None, eplb_min_rebalancing_utilization_threshold=1.0, expert_distribution_recorder_mode=None, expert_distribution_recorder_buffer_size=1000, enable_expert_distribution_metrics=False, deepep_config=None, moe_dense_tp_size=None, elastic_ep_backend=None, mooncake_ib_device=None, max_mamba_cache_size=None, mamba_ssm_dtype='float32', mamba_full_memory_ratio=0.9, enable_hierarchical_cache=False, hicache_ratio=2.0, hicache_size=0, hicache_write_policy='write_through', hicache_io_backend='kernel', hicache_mem_layout='layer_first', hicache_storage_backend=None, hicache_storage_prefetch_policy='best_effort', hicache_storage_backend_extra_config=None, enable_lmcache=False, kt_weight_path=None, kt_method='AMXINT4', kt_cpuinfer=None, kt_threadpool_count=2, kt_num_gpu_experts=None, kt_max_deferred_experts_per_token=None, dllm_algorithm=None, dllm_block_size=None, enable_double_sparsity=False, ds_channel_config_path=None, ds_heavy_channel_num=32, ds_heavy_token_num=256, ds_heavy_channel_type='qk', ds_sparse_decode_threshold=4096, cpu_offload_gb=0, offload_group_size=-1, offload_num_in_group=1, offload_prefetch_step=1, offload_mode='cpu', multi_item_scoring_delimiter=None, disable_radix_cache=False, cuda_graph_max_bs=8, cuda_graph_bs=[1, 2, 4, 8], disable_cuda_graph=False, disable_cuda_graph_padding=False, enable_profile_cuda_graph=False, enable_cudagraph_gc=False, enable_layerwise_nvtx_marker=False, enable_nccl_nvls=False, enable_symm_mem=False, disable_flashinfer_cutlass_moe_fp4_allgather=False, enable_tokenizer_batch_encode=False, disable_tokenizer_batch_decode=False, disable_outlines_disk_cache=False, disable_custom_all_reduce=False, enable_mscclpp=False, enable_torch_symm_mem=False, disable_overlap_schedule=True, enable_mixed_chunk=False, enable_dp_attention=False, enable_dp_lm_head=False, enable_two_batch_overlap=False, enable_single_batch_overlap=False, tbo_token_distribution_threshold=0.48, enable_torch_compile=False, enable_piecewise_cuda_graph=False, enable_torch_compile_debug_mode=False, torch_compile_max_bs=32, piecewise_cuda_graph_max_tokens=4096, piecewise_cuda_graph_tokens=[4, 8, 12, 16, 20, 24, 28, 32, 48, 64, 80, 96, 112, 128, 144, 160, 176, 192, 208, 224, 240, 256, 288, 320, 352, 384, 416, 448, 480, 512, 640, 768, 896, 1024, 1152, 1280, 1408, 1536, 1664, 1792, 1920, 2048, 2176, 2304, 2432, 2560, 2688, 2816, 2944, 3072, 3200, 3328, 3456, 3584, 3712, 3840, 3968, 4096], piecewise_cuda_graph_compiler='eager', torchao_config='', enable_nan_detection=False, enable_p2p_check=False, triton_attention_reduce_in_fp32=False, triton_attention_num_kv_splits=8, triton_attention_split_tile_size=None, num_continuous_decode_steps=1, delete_ckpt_after_loading=False, enable_memory_saver=False, enable_weights_cpu_backup=False, enable_draft_weights_cpu_backup=False, allow_auto_truncate=False, enable_custom_logit_processor=False, flashinfer_mla_disable_ragged=False, disable_shared_experts_fusion=True, disable_chunked_prefix_cache=False, disable_fast_image_processor=False, keep_mm_feature_on_device=False, enable_return_hidden_states=False, scheduler_recv_interval=1, numa_node=None, enable_deterministic_inference=False, rl_on_policy_target=None, enable_attn_tp_input_scattered=False, enable_nsa_prefill_context_parallel=False, enable_dynamic_batch_tokenizer=False, dynamic_batch_tokenizer_batch_size=32, dynamic_batch_tokenizer_batch_timeout=0.002, debug_tensor_dump_output_folder=None, debug_tensor_dump_layers=None, debug_tensor_dump_input_file=None, debug_tensor_dump_inject=False, disaggregation_mode='null', disaggregation_transfer_backend='mooncake', disaggregation_bootstrap_port=8998, disaggregation_decode_tp=None, disaggregation_decode_dp=None, disaggregation_prefill_pp=1, disaggregation_ib_device=None, disaggregation_decode_enable_offload_kvcache=False, num_reserved_decode_tokens=512, disaggregation_decode_polling_interval=1, custom_weight_loader=[], weight_loader_disable_mmap=False, remote_instance_weight_loader_seed_instance_ip=None, remote_instance_weight_loader_seed_instance_service_port=None, remote_instance_weight_loader_send_weights_group_ports=None, enable_pdmux=False, pdmux_config_path=None, sm_group_num=8, mm_max_concurrent_calls=32, mm_per_request_timeout=10.0, enable_broadcast_mm_inputs_process=False, decrypted_config_file=None, decrypted_draft_config_file=None, mm_enable_dp_encoder=False, forward_hooks=None)
+[2026-07-21 17:31:12] Using default HuggingFace chat template with detected content format: string
+[2026-07-21 17:31:12] Detected the force reasoning pattern in chat template.
+[2026-07-21 17:31:18 TP0] Init torch distributed begin.
+[2026-07-21 17:31:18 TP2] Init torch distributed begin.
+[2026-07-21 17:31:18 TP1] Init torch distributed begin.
+[2026-07-21 17:31:18 TP3] Init torch distributed begin.
+[Gloo] Rank 2 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 0 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 1 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 3 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 0 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 1 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 3 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 2 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[2026-07-21 17:31:18 TP0] sglang is using nccl==2.27.5
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 2 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 1 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 0 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[Gloo] Rank 3 is connected to 3 peer ranks. Expected number of connected peer ranks is : 3
+[2026-07-21 17:31:19 TP0] Init torch distributed ends. mem usage=1.24 GB
+[2026-07-21 17:31:19 TP3] Init torch distributed ends. mem usage=1.05 GB
+[2026-07-21 17:31:19 TP2] Init torch distributed ends. mem usage=1.29 GB
+[2026-07-21 17:31:19 TP1] Init torch distributed ends. mem usage=1.29 GB
+[2026-07-21 17:31:20 TP1] Ignore import error when loading sglang.srt.models.mindspore: name 'ms' is not defined
+[2026-07-21 17:31:20 TP3] Ignore import error when loading sglang.srt.models.mindspore: name 'ms' is not defined
+[2026-07-21 17:31:20 TP0] Ignore import error when loading sglang.srt.models.mindspore: name 'ms' is not defined
+[2026-07-21 17:31:20 TP2] Ignore import error when loading sglang.srt.models.mindspore: name 'ms' is not defined
+[2026-07-21 17:31:21 TP2] Load weight begin. avail mem=137.90 GB
+`torch_dtype` is deprecated! Use `dtype` instead!
+[2026-07-21 17:31:21 TP2] using attn output gate!
+[2026-07-21 17:31:21 TP1] Load weight begin. avail mem=137.90 GB
+`torch_dtype` is deprecated! Use `dtype` instead!
+[2026-07-21 17:31:21 TP1] using attn output gate!
+[2026-07-21 17:31:21 TP0] Load weight begin. avail mem=137.95 GB
+[2026-07-21 17:31:21 TP3] Load weight begin. avail mem=138.13 GB
+[2026-07-21 17:31:21 TP0] Detected fp8 checkpoint.
+`torch_dtype` is deprecated! Use `dtype` instead!
+`torch_dtype` is deprecated! Use `dtype` instead!
+[2026-07-21 17:31:21 TP3] using attn output gate!
+[2026-07-21 17:31:21 TP0] using attn output gate!
+
+Loading safetensors checkpoint shards:   0% Completed | 0/8 [00:00<?, ?it/s]
+
+Loading safetensors checkpoint shards:  12% Completed | 1/8 [00:02<00:19,  2.75s/it]
+
+Loading safetensors checkpoint shards:  25% Completed | 2/8 [00:05<00:17,  2.85s/it]
+
+Loading safetensors checkpoint shards:  38% Completed | 3/8 [00:08<00:15,  3.01s/it]
+
+Loading safetensors checkpoint shards:  50% Completed | 4/8 [00:11<00:11,  2.99s/it]
+
+Loading safetensors checkpoint shards:  62% Completed | 5/8 [00:15<00:09,  3.06s/it]
+
+Loading safetensors checkpoint shards:  75% Completed | 6/8 [00:18<00:06,  3.10s/it]
+
+Loading safetensors checkpoint shards:  88% Completed | 7/8 [00:19<00:02,  2.62s/it]
+[2026-07-21 17:31:43 TP1] Load weight end. type=Qwen3NextForCausalLM, dtype=torch.bfloat16, avail mem=119.04 GB, mem usage=18.86 GB.
+
+Loading safetensors checkpoint shards: 100% Completed | 8/8 [00:22<00:00,  2.77s/it]
+
+Loading safetensors checkpoint shards: 100% Completed | 8/8 [00:22<00:00,  2.86s/it]
+
+[2026-07-21 17:31:44 TP3] Load weight end. type=Qwen3NextForCausalLM, dtype=torch.bfloat16, avail mem=119.27 GB, mem usage=18.86 GB.
+[2026-07-21 17:31:44 TP2] Load weight end. type=Qwen3NextForCausalLM, dtype=torch.bfloat16, avail mem=119.04 GB, mem usage=18.86 GB.
+[2026-07-21 17:31:44 TP0] Load weight end. type=Qwen3NextForCausalLM, dtype=torch.bfloat16, avail mem=119.08 GB, mem usage=18.86 GB.
+[2026-07-21 17:31:44 TP0] Using KV cache dtype: torch.bfloat16
+[2026-07-21 17:31:44 TP2] Mamba Cache is allocated. max_mamba_cache_size: 2589, conv_state size: 1.07GB, ssm_state size: 45.53GB 
+[2026-07-21 17:31:44 TP0] Mamba Cache is allocated. max_mamba_cache_size: 2589, conv_state size: 1.07GB, ssm_state size: 45.53GB 
+[2026-07-21 17:31:44 TP3] Mamba Cache is allocated. max_mamba_cache_size: 2589, conv_state size: 1.07GB, ssm_state size: 45.53GB 
+[2026-07-21 17:31:44 TP1] Mamba Cache is allocated. max_mamba_cache_size: 2589, conv_state size: 1.07GB, ssm_state size: 45.53GB 
+[2026-07-21 17:31:44 TP2] KV Cache is allocated. #tokens: 4522853, K size: 25.88 GB, V size: 25.88 GB
+[2026-07-21 17:31:44 TP3] KV Cache is allocated. #tokens: 4522853, K size: 25.88 GB, V size: 25.88 GB
+[2026-07-21 17:31:44 TP2] Memory pool end. avail mem=20.61 GB
+[2026-07-21 17:31:44 TP3] Memory pool end. avail mem=20.84 GB
+[2026-07-21 17:31:44 TP0] KV Cache is allocated. #tokens: 4522853, K size: 25.88 GB, V size: 25.88 GB
+[2026-07-21 17:31:44 TP0] Memory pool end. avail mem=20.65 GB
+[2026-07-21 17:31:44 TP1] KV Cache is allocated. #tokens: 4522853, K size: 25.88 GB, V size: 25.88 GB
+[2026-07-21 17:31:44 TP1] Memory pool end. avail mem=20.61 GB
+[2026-07-21 17:31:44 TP2] Using hybrid linear attention backend for hybrid GDN models.
+[2026-07-21 17:31:44 TP2] Capture cuda graph begin. This can take up to several minutes. avail mem=20.04 GB
+[2026-07-21 17:31:44 TP3] Using hybrid linear attention backend for hybrid GDN models.
+[2026-07-21 17:31:44 TP0] Using hybrid linear attention backend for hybrid GDN models.
+[2026-07-21 17:31:44 TP1] Using hybrid linear attention backend for hybrid GDN models.
+[2026-07-21 17:31:44 TP3] Capture cuda graph begin. This can take up to several minutes. avail mem=20.27 GB
+[2026-07-21 17:31:44 TP0] Capture cuda graph begin. This can take up to several minutes. avail mem=20.08 GB
+[2026-07-21 17:31:44 TP1] Capture cuda graph begin. This can take up to several minutes. avail mem=20.04 GB
+[2026-07-21 17:31:44 TP0] Capture cuda graph bs [1, 2, 4, 8]
+
+  0%|          | 0/4 [00:00<?, ?it/s]
+Capturing batches (bs=8 avail_mem=20.08 GB):   0%|          | 0/4 [00:00<?, ?it/s][2026-07-21 17:32:03 TP0] Entering DeepGEMM JIT Pre-Compile session. It may take a long time (typically 10-20 mins) if you have not run `sglang.compile_deep_gemm`. It is recommended to run `sglang.compile_deep_gemm` with same args as `sglang.launch_server` for pre-compilation to reduce the overhead if you have not run it before. For example: `python3 -m sglang.compile_deep_gemm --model deepseek-ai/DeepSeek-V3 --tp 8 --trust-remote-code`
+[2026-07-21 17:32:03 TP0] Try DeepGEMM JIT Compiling for <GEMM_NT_F8F8BF16> N=3072, K=2048, num_groups=1 with all Ms. It only takes a little time (typically 1 sec) if you have run `python3 -m sglang.compile_deep_gemm`. 
+
+
+DeepGEMM warmup:   0%|          | 0/16384 [00:00<?, ?it/s][A
+
+DeepGEMM warmup:   0%|          | 1/16384 [00:02<12:24:55,  2.73s/it][A
+
+DeepGEMM warmup:   0%|          | 65/16384 [00:04<14:45, 18.43it/s]  [A
+
+DeepGEMM warmup:   1%|          | 129/16384 [00:05<10:00, 27.05it/s][A
+
+DeepGEMM warmup:   1%|          | 193/16384 [00:08<10:18, 26.19it/s][A
+
+DeepGEMM warmup:   2%|▏         | 257/16384 [00:10<09:01, 29.76it/s][A
+
+DeepGEMM warmup:   2%|▏         | 321/16384 [00:12<08:34, 31.21it/s][A
+
+DeepGEMM warmup:   2%|▏         | 385/16384 [00:14<09:09, 29.10it/s][A
+
+DeepGEMM warmup:   3%|▎         | 449/16384 [00:18<10:53, 24.37it/s][A
+
+DeepGEMM warmup:   3%|▎         | 512/16384 [00:21<12:03, 21.94it/s][A
+
+DeepGEMM warmup:   3%|▎         | 515/16384 [00:23<15:00, 17.63it/s][A
+
+DeepGEMM warmup:   4%|▍         | 641/16384 [00:25<08:44, 29.99it/s][A
+
+DeepGEMM warmup:   5%|▍         | 769/16384 [00:29<09:13, 28.21it/s][A
+
+DeepGEMM warmup:   5%|▌         | 897/16384 [00:33<08:20, 30.97it/s][A
+
+DeepGEMM warmup:   6%|▋         | 1025/16384 [00:35<07:03, 36.30it/s][A
+
+DeepGEMM warmup:   8%|▊         | 1281/16384 [00:37<04:17, 58.56it/s][A
+
+DeepGEMM warmup:   9%|▉         | 1537/16384 [00:41<04:11, 58.95it/s][A
+
+DeepGEMM warmup:  10%|█         | 1665/16384 [00:45<04:44, 51.67it/s][A
+
+DeepGEMM warmup:  13%|█▎        | 2049/16384 [00:47<03:02, 78.62it/s][A
+
+DeepGEMM warmup:  16%|█▌        | 2561/16384 [00:50<02:02, 113.00it/s][A
+
+DeepGEMM warmup:  19%|█▉        | 3073/16384 [00:52<01:34, 141.48it/s][A
+
+DeepGEMM warmup:  20%|██        | 3329/16384 [00:54<01:37, 133.46it/s][A
+
+DeepGEMM warmup:  23%|██▎       | 3841/16384 [00:57<01:20, 155.62it/s][A
+
+DeepGEMM warmup:  25%|██▌       | 4097/16384 [01:00<01:38, 124.61it/s][A
+
+DeepGEMM warmup:  26%|██▌       | 4225/16384 [01:03<01:53, 106.92it/s][A
+
+DeepGEMM warmup:  28%|██▊       | 4609/16384 [01:05<01:37, 120.98it/s][A
+
+DeepGEMM warmup:  31%|███▏      | 5121/16384 [01:07<01:16, 146.37it/s][A
+
+DeepGEMM warmup:  34%|███▍      | 5633/16384 [01:10<01:04, 167.52it/s][A
+
+DeepGEMM warmup:  36%|███▌      | 5889/16384 [01:12<01:10, 148.94it/s][A
+
+DeepGEMM warmup:  41%|████      | 6657/16384 [01:15<00:49, 198.13it/s][A
+
+DeepGEMM warmup:  47%|████▋     | 7681/16384 [01:17<00:33, 262.87it/s][A
+
+DeepGEMM warmup:  52%|█████▏    | 8449/16384 [01:20<00:28, 278.35it/s][A
+
+DeepGEMM warmup:  74%|███████▎  | 12073/16384 [01:20<00:04, 894.53it/s][A
+
+DeepGEMM warmup:  94%|█████████▍| 15361/16384 [01:22<00:00, 1052.22it/s][A
+DeepGEMM warmup: 100%|██████████| 16384/16384 [01:22<00:00, 198.12it/s] 
+[2026-07-21 17:33:27 TP0] Entering DeepGEMM JIT Pre-Compile session. It may take a long time (typically 10-20 mins) if you have not run `sglang.compile_deep_gemm`. It is recommended to run `sglang.compile_deep_gemm` with same args as `sglang.launch_server` for pre-compilation to reduce the overhead if you have not run it before. For example: `python3 -m sglang.compile_deep_gemm --model deepseek-ai/DeepSeek-V3 --tp 8 --trust-remote-code`
+[2026-07-21 17:33:27 TP0] Try DeepGEMM JIT Compiling for <GEMM_NT_F8F8BF16> N=2048, K=1024, num_groups=1 with all Ms. It only takes a little time (typically 1 sec) if you have run `python3 -m sglang.compile_deep_gemm`. 
+
+
+DeepGEMM warmup:   0%|          | 0/16384 [00:00<?, ?it/s][A
+
+DeepGEMM warmup:   0%|          | 1/16384 [00:00<4:20:02,  1.05it/s][A
+
+DeepGEMM warmup:   0%|          | 65/16384 [00:02<09:06, 29.88it/s] [A
+
+DeepGEMM warmup:   1%|          | 129/16384 [00:03<07:33, 35.84it/s][A
+
+DeepGEMM warmup:   1%|          | 193/16384 [00:05<07:06, 37.95it/s][A
+
+DeepGEMM warmup:   2%|▏         | 257/16384 [00:07<06:59, 38.46it/s][A
+
+DeepGEMM warmup:   2%|▏         | 321/16384 [00:09<08:06, 33.01it/s][A
+
+DeepGEMM warmup:   2%|▏         | 385/16384 [00:11<07:31, 35.45it/s][A
+
+DeepGEMM warmup:   3%|▎         | 449/16384 [00:12<07:23, 35.95it/s][A
+
+DeepGEMM warmup:   3%|▎         | 512/16384 [00:14<07:20, 36.02it/s][A
+
+DeepGEMM warmup:   3%|▎         | 516/16384 [00:16<10:08, 26.09it/s][A
+
+DeepGEMM warmup:   4%|▎         | 577/16384 [00:20<13:21, 19.73it/s][A
+
+DeepGEMM warmup:   4%|▍         | 641/16384 [00:23<12:08, 21.62it/s][A
+
+DeepGEMM warmup:   4%|▍         | 705/16384 [00:26<12:58, 20.15it/s][A
+
+DeepGEMM warmup:   5%|▍         | 769/16384 [00:28<11:06, 23.43it/s][A
+
+DeepGEMM warmup:   5%|▌         | 897/16384 [00:30<07:26, 34.72it/s][A
+
+DeepGEMM warmup:   6%|▋         | 1025/16384 [00:32<06:00, 42.60it/s][A
+
+DeepGEMM warmup:   7%|▋         | 1153/16384 [00:36<06:57, 36.50it/s][A
+
+DeepGEMM warmup:   8%|▊         | 1281/16384 [00:41<07:52, 32.00it/s][A
+
+DeepGEMM warmup:   9%|▊         | 1409/16384 [00:45<07:31, 33.20it/s][A
+
+DeepGEMM warmup:   9%|▉         | 1537/16384 [00:47<06:42, 36.86it/s][A
+
+DeepGEMM warmup:  11%|█         | 1793/16384 [00:50<04:38, 52.30it/s][A
+
+DeepGEMM warmup:  13%|█▎        | 2049/16384 [00:52<03:26, 69.49it/s][A
+
+DeepGEMM warmup:  13%|█▎        | 2177/16384 [00:56<04:26, 53.28it/s][A
+
+DeepGEMM warmup:  16%|█▌        | 2561/16384 [01:01<03:41, 62.51it/s][A
+
+DeepGEMM warmup:  16%|█▋        | 2689/16384 [01:05<04:09, 54.84it/s][A
+
+DeepGEMM warmup:  19%|█▉        | 3073/16384 [01:07<02:52, 76.99it/s][A
+
+DeepGEMM warmup:  22%|██▏       | 3585/16384 [01:10<02:00, 106.61it/s][A
+
+DeepGEMM warmup:  25%|██▌       | 4097/16384 [01:15<01:56, 105.22it/s][A
+
+DeepGEMM warmup:  26%|██▌       | 4225/16384 [01:18<02:23, 84.87it/s] [A
+
+DeepGEMM warmup:  28%|██▊       | 4609/16384 [01:21<01:57, 100.51it/s][A
+
+DeepGEMM warmup:  30%|██▉       | 4865/16384 [01:23<01:53, 101.10it/s][A
+
+DeepGEMM warmup:  33%|███▎      | 5377/16384 [01:26<01:27, 126.10it/s][A
+
+DeepGEMM warmup:  34%|███▍      | 5633/16384 [01:29<01:31, 117.97it/s][A
+
+DeepGEMM warmup:  38%|███▊      | 6145/16384 [01:31<01:12, 141.78it/s][A
+
+DeepGEMM warmup:  41%|████      | 6657/16384 [01:34<01:01, 158.33it/s][A
+
+DeepGEMM warmup:  44%|████▍     | 7169/16384 [01:36<00:54, 168.77it/s][A
+
+DeepGEMM warmup:  50%|█████     | 8193/16384 [01:39<00:35, 233.28it/s][A
+
+DeepGEMM warmup:  58%|█████▊    | 9473/16384 [01:42<00:22, 307.58it/s][A
+
+DeepGEMM warmup:  59%|█████▉    | 9729/16384 [01:44<00:27, 245.30it/s][A
+
+DeepGEMM warmup:  81%|████████▏ | 13333/16384 [01:44<00:03, 814.15it/s][A
+DeepGEMM warmup: 100%|██████████| 16384/16384 [01:45<00:00, 155.94it/s]
+[2026-07-21 17:35:12 TP0] Entering DeepGEMM JIT Pre-Compile session. It may take a long time (typically 10-20 mins) if you have not run `sglang.compile_deep_gemm`. It is recommended to run `sglang.compile_deep_gemm` with same args as `sglang.launch_server` for pre-compilation to reduce the overhead if you have not run it before. For example: `python3 -m sglang.compile_deep_gemm --model deepseek-ai/DeepSeek-V3 --tp 8 --trust-remote-code`
+[2026-07-21 17:35:12 TP0] Try DeepGEMM JIT Compiling for <GEMM_NT_F8F8BF16> N=256, K=2048, num_groups=1 with all Ms. It only takes a little time (typically 1 sec) if you have run `python3 -m sglang.compile_deep_gemm`. 
+
+
+DeepGEMM warmup:   0%|          | 0/16384 [00:00<?, ?it/s][A
+
+DeepGEMM warmup:   0%|          | 65/16384 [00:01<06:15, 43.41it/s][A
+
+DeepGEMM warmup:   1%|          | 129/16384 [00:03<06:18, 42.92it/s][A
+
+DeepGEMM warmup:   1%|          | 193/16384 [00:04<06:19, 42.71it/s][A
+
+DeepGEMM warmup:   2%|▏         | 257/16384 [00:06<06:19, 42.55it/s][A
+
+DeepGEMM warmup:   2%|▏         | 321/16384 [00:07<06:16, 42.62it/s][A
+
+DeepGEMM warmup:   2%|▏         | 385/16384 [00:09<06:17, 42.38it/s][A
+
+DeepGEMM warmup:   3%|▎         | 449/16384 [00:10<06:15, 42.42it/s][A
+
+DeepGEMM warmup:   3%|▎         | 512/16384 [00:12<06:14, 42.35it/s][A
+
+DeepGEMM warmup:   3%|▎         | 517/16384 [00:13<08:44, 30.25it/s][A
+
+DeepGEMM warmup:   4%|▎         | 577/16384 [00:15<07:57, 33.14it/s][A
+
+DeepGEMM warmup:   4%|▍         | 641/16384 [00:16<07:16, 36.04it/s][A
+
+DeepGEMM warmup:   4%|▍         | 705/16384 [00:18<06:54, 37.86it/s][A
+
+DeepGEMM warmup:   5%|▍         | 769/16384 [00:19<06:36, 39.37it/s][A
+
+DeepGEMM warmup:   5%|▌         | 833/16384 [00:21<06:26, 40.19it/s][A
+
+DeepGEMM warmup:   5%|▌         | 897/16384 [00:22<06:18, 40.92it/s][A
+
+DeepGEMM warmup:   6%|▌         | 961/16384 [00:24<06:13, 41.31it/s][A
+
+DeepGEMM warmup:   6%|▋         | 1025/16384 [00:25<06:13, 41.15it/s][A
+
+DeepGEMM warmup:   7%|▋         | 1089/16384 [00:27<06:11, 41.17it/s][A
+
+DeepGEMM warmup:   7%|▋         | 1153/16384 [00:28<06:09, 41.20it/s][A
+
+DeepGEMM warmup:   7%|▋         | 1217/16384 [00:30<06:08, 41.20it/s][A
+
+DeepGEMM warmup:   8%|▊         | 1281/16384 [00:31<06:07, 41.07it/s][A
+
+DeepGEMM warmup:   8%|▊         | 1345/16384 [00:33<06:06, 41.01it/s][A
+
+DeepGEMM warmup:   9%|▊         | 1409/16384 [00:34<06:02, 41.36it/s][A
+
+DeepGEMM warmup:   9%|▉         | 1473/16384 [00:36<06:03, 41.08it/s][A
+
+DeepGEMM warmup:   9%|▉         | 1537/16384 [00:38<05:58, 41.43it/s][A
+
+DeepGEMM warmup:  10%|█         | 1665/16384 [00:39<04:31, 54.12it/s][A
+
+DeepGEMM warmup:  11%|█         | 1729/16384 [00:41<04:53, 49.94it/s][A
+
+DeepGEMM warmup:  11%|█         | 1793/16384 [00:42<05:06, 47.54it/s][A
+
+DeepGEMM warmup:  12%|█▏        | 1921/16384 [00:44<04:07, 58.43it/s][A
+
+DeepGEMM warmup:  12%|█▏        | 1985/16384 [00:45<04:32, 52.91it/s][A
+
+DeepGEMM warmup:  13%|█▎        | 2049/16384 [00:47<04:51, 49.16it/s][A
+
+DeepGEMM warmup:  13%|█▎        | 2113/16384 [00:49<06:02, 39.40it/s][A
+
+DeepGEMM warmup:  13%|█▎        | 2177/16384 [00:51<05:56, 39.87it/s][A
+
+DeepGEMM warmup:  14%|█▎        | 2241/16384 [00:53<06:50, 34.49it/s][A
+
+DeepGEMM warmup:  14%|█▍        | 2305/16384 [00:55<06:29, 36.13it/s][A
+
+DeepGEMM warmup:  14%|█▍        | 2369/16384 [00:58<07:13, 32.33it/s][A
+
+DeepGEMM warmup:  15%|█▍        | 2433/16384 [00:59<06:43, 34.55it/s][A
+
+DeepGEMM warmup:  15%|█▌        | 2497/16384 [01:02<07:23, 31.29it/s][A
+
+DeepGEMM warmup:  16%|█▌        | 2561/16384 [01:03<06:50, 33.65it/s][A
+
+DeepGEMM warmup:  16%|█▌        | 2625/16384 [01:06<07:26, 30.79it/s][A
+
+DeepGEMM warmup:  16%|█▋        | 2689/16384 [01:07<06:50, 33.33it/s][A
+
+DeepGEMM warmup:  17%|█▋        | 2753/16384 [01:10<07:26, 30.54it/s][A
+
+DeepGEMM warmup:  17%|█▋        | 2817/16384 [01:11<06:51, 32.95it/s][A
+
+DeepGEMM warmup:  18%|█▊        | 2945/16384 [01:13<04:55, 45.41it/s][A
+
+DeepGEMM warmup:  18%|█▊        | 3009/16384 [01:15<05:11, 42.90it/s][A
+
+DeepGEMM warmup:  19%|█▉        | 3073/16384 [01:16<05:15, 42.16it/s][A
+
+DeepGEMM warmup:  20%|█▉        | 3201/16384 [01:18<04:07, 53.18it/s][A
+
+DeepGEMM warmup:  20%|█▉        | 3265/16384 [01:19<04:32, 48.23it/s][A
+
+DeepGEMM warmup:  20%|██        | 3329/16384 [01:21<04:44, 45.94it/s][A
+
+DeepGEMM warmup:  21%|██        | 3457/16384 [01:23<03:50, 56.10it/s][A
+
+DeepGEMM warmup:  21%|██▏       | 3521/16384 [01:24<04:17, 50.01it/s][A
+
+DeepGEMM warmup:  22%|██▏       | 3585/16384 [01:26<04:31, 47.12it/s][A
+
+DeepGEMM warmup:  23%|██▎       | 3713/16384 [01:28<03:42, 56.99it/s][A
+
+DeepGEMM warmup:  23%|██▎       | 3777/16384 [01:29<04:09, 50.63it/s][A
+
+DeepGEMM warmup:  23%|██▎       | 3841/16384 [01:31<04:23, 47.66it/s][A
+
+DeepGEMM warmup:  24%|██▍       | 3969/16384 [01:32<03:36, 57.44it/s][A
+
+DeepGEMM warmup:  25%|██▍       | 4033/16384 [01:34<04:02, 50.92it/s][A
+
+DeepGEMM warmup:  25%|██▌       | 4097/16384 [01:36<04:15, 48.07it/s][A
+
+DeepGEMM warmup:  25%|██▌       | 4161/16384 [01:38<04:34, 44.53it/s][A
+
+DeepGEMM warmup:  26%|██▌       | 4225/16384 [01:40<05:27, 37.12it/s][A
+
+DeepGEMM warmup:  27%|██▋       | 4353/16384 [01:42<04:12, 47.68it/s][A
+
+DeepGEMM warmup:  27%|██▋       | 4481/16384 [01:44<04:02, 48.99it/s][A
+
+DeepGEMM warmup:  28%|██▊       | 4609/16384 [01:46<03:30, 55.94it/s][A
+
+DeepGEMM warmup:  29%|██▉       | 4737/16384 [01:48<03:34, 54.20it/s][A
+
+DeepGEMM warmup:  30%|██▉       | 4865/16384 [01:50<03:12, 59.85it/s][A
+
+DeepGEMM warmup:  30%|███       | 4993/16384 [01:53<03:20, 56.70it/s][A
+
+DeepGEMM warmup:  31%|███▏      | 5121/16384 [01:54<03:03, 61.50it/s][A
+
+DeepGEMM warmup:  32%|███▏      | 5249/16384 [01:57<03:12, 57.74it/s][A
+
+DeepGEMM warmup:  33%|███▎      | 5377/16384 [01:58<02:56, 62.21it/s][A
+
+DeepGEMM warmup:  34%|███▎      | 5505/16384 [02:01<03:07, 58.17it/s][A
+
+DeepGEMM warmup:  34%|███▍      | 5633/16384 [02:03<02:54, 61.75it/s][A
+
+DeepGEMM warmup:  35%|███▌      | 5761/16384 [02:05<02:44, 64.75it/s][A
+
+DeepGEMM warmup:  36%|███▌      | 5889/16384 [02:06<02:37, 66.75it/s][A
+
+DeepGEMM warmup:  37%|███▋      | 6017/16384 [02:08<02:32, 68.08it/s][A
+
+DeepGEMM warmup:  38%|███▊      | 6145/16384 [02:10<02:27, 69.27it/s][A
+
+DeepGEMM warmup:  38%|███▊      | 6273/16384 [02:12<02:24, 70.12it/s][A
+
+DeepGEMM warmup:  39%|███▉      | 6401/16384 [02:13<02:20, 70.82it/s][A
+
+DeepGEMM warmup:  40%|███▉      | 6529/16384 [02:15<02:17, 71.51it/s][A
+
+DeepGEMM warmup:  41%|████      | 6657/16384 [02:17<02:15, 71.66it/s][A
+
+DeepGEMM warmup:  41%|████▏     | 6785/16384 [02:19<02:13, 72.07it/s][A
+
+DeepGEMM warmup:  42%|████▏     | 6913/16384 [02:20<02:11, 72.15it/s][A
+
+DeepGEMM warmup:  43%|████▎     | 7041/16384 [02:22<02:09, 72.41it/s][A
+
+DeepGEMM warmup:  44%|████▍     | 7169/16384 [02:24<02:07, 72.43it/s][A
+
+DeepGEMM warmup:  45%|████▍     | 7297/16384 [02:26<02:05, 72.51it/s][A
+
+DeepGEMM warmup:  45%|████▌     | 7425/16384 [02:28<02:03, 72.49it/s][A
+
+DeepGEMM warmup:  46%|████▌     | 7553/16384 [02:29<02:01, 72.73it/s][A
+
+DeepGEMM warmup:  47%|████▋     | 7681/16384 [02:31<01:59, 72.68it/s][A
+
+DeepGEMM warmup:  48%|████▊     | 7809/16384 [02:33<01:57, 72.81it/s][A
+
+DeepGEMM warmup:  48%|████▊     | 7937/16384 [02:35<01:56, 72.81it/s][A
+
+DeepGEMM warmup:  49%|████▉     | 8065/16384 [02:36<01:53, 72.98it/s][A
+
+DeepGEMM warmup:  50%|█████     | 8193/16384 [02:38<01:52, 72.85it/s][A
+
+DeepGEMM warmup:  51%|█████     | 8321/16384 [02:40<01:50, 72.94it/s][A
+
+DeepGEMM warmup:  52%|█████▏    | 8449/16384 [02:45<02:48, 47.17it/s][A
+
+DeepGEMM warmup:  53%|█████▎    | 8705/16384 [02:50<02:36, 48.99it/s][A
+
+DeepGEMM warmup:  55%|█████▍    | 8961/16384 [02:55<02:28, 50.03it/s][A
+
+DeepGEMM warmup:  56%|█████▋    | 9217/16384 [03:00<02:21, 50.74it/s][A
+
+DeepGEMM warmup:  58%|█████▊    | 9473/16384 [03:05<02:14, 51.24it/s][A
+
+DeepGEMM warmup:  59%|█████▉    | 9729/16384 [03:09<02:09, 51.37it/s][A
+
+DeepGEMM warmup:  61%|██████    | 9985/16384 [03:14<02:03, 51.62it/s][A
+
+DeepGEMM warmup:  63%|██████▎   | 10241/16384 [03:19<01:58, 51.82it/s][A
+
+DeepGEMM warmup:  64%|██████▍   | 10497/16384 [03:24<01:53, 51.78it/s][A
+
+DeepGEMM warmup:  66%|██████▌   | 10753/16384 [03:29<01:48, 51.84it/s][A
+
+DeepGEMM warmup:  67%|██████▋   | 11009/16384 [03:34<01:43, 51.95it/s][A
+
+DeepGEMM warmup:  69%|██████▉   | 11265/16384 [03:37<01:23, 61.32it/s][A
+
+DeepGEMM warmup:  70%|███████   | 11521/16384 [03:39<01:09, 70.11it/s][A
+
+DeepGEMM warmup:  72%|███████▏  | 11777/16384 [03:41<00:59, 77.95it/s][A
+
+DeepGEMM warmup:  73%|███████▎  | 12033/16384 [03:44<00:51, 84.40it/s][A
+
+DeepGEMM warmup:  75%|███████▌  | 12289/16384 [03:46<00:45, 89.57it/s][A
+
+DeepGEMM warmup:  77%|███████▋  | 12545/16384 [03:49<00:41, 93.57it/s][A
+
+DeepGEMM warmup:  78%|███████▊  | 12801/16384 [03:51<00:36, 96.99it/s][A
+
+DeepGEMM warmup:  80%|███████▉  | 13057/16384 [03:54<00:33, 99.33it/s][A
+
+DeepGEMM warmup:  81%|████████▏ | 13313/16384 [03:56<00:30, 100.93it/s][A
+
+DeepGEMM warmup:  83%|████████▎ | 13569/16384 [03:58<00:27, 102.19it/s][A
+
+DeepGEMM warmup:  84%|████████▍ | 13825/16384 [04:01<00:24, 103.05it/s][A
+
+DeepGEMM warmup:  86%|████████▌ | 14081/16384 [04:03<00:22, 103.67it/s][A
+
+DeepGEMM warmup:  88%|████████▊ | 14337/16384 [04:06<00:19, 104.04it/s][A
+
+DeepGEMM warmup:  89%|████████▉ | 14593/16384 [04:08<00:17, 103.81it/s][A
+
+DeepGEMM warmup:  91%|█████████ | 14849/16384 [04:11<00:14, 104.18it/s][A
+
+DeepGEMM warmup:  92%|█████████▏| 15105/16384 [04:13<00:12, 104.49it/s][A
+
+DeepGEMM warmup:  94%|█████████▍| 15361/16384 [04:16<00:09, 104.38it/s][A
+
+DeepGEMM warmup:  95%|█████████▌| 15617/16384 [04:18<00:07, 104.54it/s][A
+
+DeepGEMM warmup:  97%|█████████▋| 15873/16384 [04:20<00:04, 104.56it/s][A
+
+DeepGEMM warmup:  98%|█████████▊| 16129/16384 [04:23<00:02, 104.86it/s][A
+DeepGEMM warmup: 100%|██████████| 16384/16384 [04:23<00:00, 62.20it/s] 
+[2026-07-21 17:39:36 TP0] Entering DeepGEMM JIT Pre-Compile session. It may take a long time (typically 10-20 mins) if you have not run `sglang.compile_deep_gemm`. It is recommended to run `sglang.compile_deep_gemm` with same args as `sglang.launch_server` for pre-compilation to reduce the overhead if you have not run it before. For example: `python3 -m sglang.compile_deep_gemm --model deepseek-ai/DeepSeek-V3 --tp 8 --trust-remote-code`
+[2026-07-21 17:39:36 TP0] Try DeepGEMM JIT Compiling for <GEMM_NT_F8F8BF16> N=2048, K=128, num_groups=1 with all Ms. It only takes a little time (typically 1 sec) if you have run `python3 -m sglang.compile_deep_gemm`. 
+
+
+DeepGEMM warmup:   0%|          | 0/16384 [00:00<?, ?it/s][A
+
+DeepGEMM warmup:   0%|          | 1/16384 [00:00<4:18:05,  1.06it/s][A
+
+DeepGEMM warmup:   0%|          | 65/16384 [00:02<08:49, 30.79it/s] [A
+
+DeepGEMM warmup:   1%|          | 129/16384 [00:03<07:15, 37.32it/s][A
+
+DeepGEMM warmup:   1%|          | 193/16384 [00:05<06:42, 40.19it/s][A
+
+DeepGEMM warmup:   2%|▏         | 257/16384 [00:06<06:29, 41.44it/s][A
+
+DeepGEMM warmup:   2%|▏         | 321/16384 [00:08<06:30, 41.13it/s][A
+
+DeepGEMM warmup:   2%|▏         | 385/16384 [00:09<06:22, 41.84it/s][A
+
+DeepGEMM warmup:   3%|▎         | 449/16384 [00:11<06:16, 42.32it/s][A
+
+DeepGEMM warmup:   3%|▎         | 512/16384 [00:12<06:14, 42.37it/s][A
+
+DeepGEMM warmup:   3%|▎         | 517/16384 [00:14<08:43, 30.28it/s][A
+
+DeepGEMM warmup:   4%|▎         | 577/16384 [00:15<08:17, 31.74it/s][A
+
+DeepGEMM warmup:   4%|▍         | 641/16384 [00:17<07:36, 34.47it/s][A
+
+DeepGEMM warmup:   4%|▍         | 705/16384 [00:19<07:18, 35.79it/s][A
+
+DeepGEMM warmup:   5%|▍         | 769/16384 [00:20<06:50, 38.05it/s][A
+
+DeepGEMM warmup:   5%|▌         | 897/16384 [00:22<04:56, 52.21it/s][A
+
+DeepGEMM warmup:   6%|▋         | 1025/16384 [00:23<04:07, 61.99it/s][A
+
+DeepGEMM warmup:   7%|▋         | 1153/16384 [00:25<03:52, 65.50it/s][A
+
+DeepGEMM warmup:   8%|▊         | 1281/16384 [00:27<03:39, 68.69it/s][A
+
+DeepGEMM warmup:   9%|▊         | 1409/16384 [00:28<03:29, 71.45it/s][A
+
+DeepGEMM warmup:   9%|▉         | 1537/16384 [00:30<03:17, 75.21it/s][A
+
+DeepGEMM warmup:  11%|█         | 1793/16384 [00:31<02:23, 101.95it/s][A
+
+DeepGEMM warmup:  13%|█▎        | 2049/16384 [00:33<01:57, 121.54it/s][A
+
+DeepGEMM warmup:  13%|█▎        | 2177/16384 [00:35<02:13, 106.07it/s][A
+
+DeepGEMM warmup:  16%|█▌        | 2561/16384 [00:36<01:36, 143.10it/s][A
+
+DeepGEMM warmup:  16%|█▋        | 2689/16384 [00:38<01:51, 123.37it/s][A
+
+DeepGEMM warmup:  19%|█▉        | 3073/16384 [00:39<01:23, 159.65it/s][A
+
+DeepGEMM warmup:  22%|██▏       | 3585/16384 [00:41<01:00, 210.17it/s][A
+
+DeepGEMM warmup:  25%|██▌       | 4097/16384 [00:43<00:51, 238.38it/s][A
+
+DeepGEMM warmup:  26%|██▌       | 4225/16384 [00:44<01:04, 189.59it/s][A
+
+DeepGEMM warmup:  28%|██▊       | 4609/16384 [00:46<00:56, 207.17it/s][A
+
+DeepGEMM warmup:  30%|██▉       | 4865/16384 [00:47<00:58, 195.62it/s][A
+
+DeepGEMM warmup:  33%|███▎      | 5377/16384 [00:49<00:46, 236.66it/s][A
+
+DeepGEMM warmup:  34%|███▍      | 5633/16384 [00:50<00:49, 216.09it/s][A
+
+DeepGEMM warmup:  38%|███▊      | 6145/16384 [00:52<00:40, 251.25it/s][A
+
+DeepGEMM warmup:  41%|████      | 6657/16384 [00:54<00:35, 275.22it/s][A
+
+DeepGEMM warmup:  44%|████▍     | 7169/16384 [00:55<00:31, 293.00it/s][A
+
+DeepGEMM warmup:  50%|█████     | 8193/16384 [00:57<00:20, 403.32it/s][A
+
+DeepGEMM warmup:  58%|█████▊    | 9473/16384 [00:58<00:13, 528.75it/s][A
+
+DeepGEMM warmup:  59%|█████▉    | 9729/16384 [01:00<00:15, 421.46it/s][A
+
+DeepGEMM warmup:  82%|████████▏ | 13445/16384 [01:00<00:02, 1413.26it/s][A
+DeepGEMM warmup: 100%|██████████| 16384/16384 [01:00<00:00, 271.25it/s] 
+
+Capturing batches (bs=8 avail_mem=20.08 GB):   0%|          | 0/4 [08:51<?, ?it/s]
+[2026-07-21 17:40:36 TP0] Registering 0 cuda graph addresses
+[2026-07-21 17:40:37 TP2] Scheduler hit an exception: Traceback (most recent call last):
+  File "/opt/pinned/sglang/python/sglang/srt/managers/scheduler.py", line 2653, in run_scheduler_process
+    scheduler = Scheduler(
+                ^^^^^^^^^^
+  File "/opt/pinned/sglang/python/sglang/srt/managers/scheduler.py", line 316, in __init__
+    self.tp_worker = TpModelWorker(
+                     ^^^^^^^^^^^^^^
+  File "/opt/pinned/sglang/python/sglang/srt/managers/tp_worker.py", line 245, in __init__
+    self._model_runner = ModelRunner(
+                         ^^^^^^^^^^^^
+  File "/opt/pinned/sglang/python/sglang/srt/model_executor/model_runner.py", line 354, in __init__
+    self.initialize(min_per_gpu_memory)
+  File "/opt/pinned/sglang/python/sglang/srt/model_executor/model_runner.py", line 511, in initialize
+    self.init_device_graphs()
+  File "/opt/pinned/sglang/python/sglang/srt/model_executor/model_runner.py", line 2416, in init_device_graphs
+    self.graph_runner = graph_runners[self.device](self)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pinned/sglang/python/sglang/srt/model_executor/cuda_graph_runner.py", line 344, in __init__
+    self.capture()
+  File "/opt/pinned/sglang/python/sglang/srt/model_executor/cuda_graph_runner.py", line 502, in capture
+    _capture_one_stream()
+  File "/opt/pinned/sglang/python/sglang/srt/model_executor/cuda_graph_runner.py", line 486, in _capture_one_stream
+    ) = self.capture_one_batch_size(bs, forward, stream_idx)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pinned/sglang/python/sglang/srt/model_executor/cuda_graph_runner.py", line 693, in capture_one_batch_size
+    run_once()
+  File "/opt/pinned/sglang/python/sglang/srt/model_executor/cuda_graph_runner.py", line 680, in run_once
+    logits_output_or_pp_proxy_tensors = forward(
+                                        ^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pinned/sglang/python/sglang/srt/models/qwen3_next.py", line 915, in forward
+    hidden_states = self.model(input_ids, positions, forward_batch, inputs_embeds)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pinned/sglang/python/sglang/srt/models/qwen3_next.py", line 843, in forward
+    hidden_states, residual = layer(
+                              ^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pinned/sglang/python/sglang/srt/models/qwen3_next.py", line 555, in forward
+    hidden_states = self.mlp(hidden_states, forward_batch, use_reduce_scatter)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pinned/sglang/python/sglang/srt/models/qwen2_moe.py", line 285, in forward
+    final_hidden_states, shared_output = self.forward_normal_dual_stream(
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pinned/sglang/python/sglang/srt/models/qwen2_moe.py", line 260, in forward_normal_dual_stream
+    router_output = self._forward_router_experts(hidden_states)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pinned/sglang/python/sglang/srt/models/qwen2_moe.py", line 249, in _forward_router_experts
+    return self.experts(hidden_states, topk_output)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pinned/sglang/python/sglang/srt/layers/moe/fused_moe_triton/layer.py", line 894, in forward
+    combine_input = self.run_moe_core(
+                    ^^^^^^^^^^^^^^^^^^
+  File "/opt/pinned/sglang/python/sglang/srt/layers/moe/fused_moe_triton/layer.py", line 915, in run_moe_core
+    return self.quant_method.apply(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pinned/sglang/python/sglang/srt/layers/quantization/fp8.py", line 1184, in apply
+    return self.runner.run(dispatch_output, quant_info)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pinned/sglang/python/sglang/srt/layers/moe/moe_runner/runner.py", line 66, in run
+    return self.fused_func(dispatch_output, quant_info, self.config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pinned/sglang/python/sglang/srt/layers/moe/moe_runner/alpha_moe.py", line 181, in fused_experts_none_to_alpha_moe
+    output = alpha_moe_fused_moe(
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pinned/sglang/python/sglang/srt/layers/moe/moe_runner/alpha_moe.py", line 143, in alpha_moe_fused_moe
+    from alpha_moe_python.alpha_moe_ops import fused_moe_w8a8_up_down
+ModuleNotFoundError: No module named 'alpha_moe_python.alpha_moe_ops'
+
+[2026-07-21 17:40:37] Received sigquit from a child process. It usually means the child failed.
+[2026-07-21 17:40:37 TP1] Scheduler hit an exception: Traceback (most recent call last):
+  File "/opt/pinned/sglang/python/sglang/srt/managers/scheduler.py", line 2653, in run_scheduler_process
+    scheduler = Scheduler(
+                ^^^^^^^^^^
+  File "/opt/pinned/sglang/python/sglang/srt/managers/scheduler.py", line 316, in __init__
+    self.tp_worker = TpModelWorker(
+                     ^^^^^^^^^^^^^^
+  File "/opt/pinned/sglang/python/sglang/srt/managers/tp_worker.py", line 245, in __init__
+    self._model_runner = ModelRunner(
+                         ^^^^^^^^^^^^
+  File "/opt/pinned/sglang/python/sglang/srt/model_executor/model_runner.py", line 354, in __init__
+    self.initialize(min_per_gpu_memory)
+  File "/opt/pinned/sglang/python/sglang/srt/model_executor/model_runner.py", line 511, in initialize
+    self.init_device_graphs()
+  File "/opt/pinned/sglang/python/sglang/srt/model_executor/model_runner.py", line 2416, in init_device_graphs
+    self.graph_runner = graph_runners[self.device](self)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pinned/sglang/python/sglang/srt/model_executor/cuda_graph_runner.py", line 344, in __init__
+    self.capture()
+  File "/opt/pinned/sglang/python/sglang/srt/model_executor/cuda_graph_runner.py", line 502, in capture
+    _capture_one_stream()
+  File "/opt/pinned/sglang/python/sglang/srt/model_executor/cuda_graph_runner.py", line 486, in _capture_one_stream
+    ) = self.capture_one_batch_size(bs, forward, stream_idx)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pinned/sglang/python/sglang/srt/model_executor/cuda_graph_runner.py", line 693, in capture_one_batch_size
+    run_once()
+  File "/opt/pinned/sglang/python/sglang/srt/model_executor/cuda_graph_runner.py", line 680, in run_once
+    logits_output_or_pp_proxy_tensors = forward(
+                                        ^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pinned/sglang/python/sglang/srt/models/qwen3_next.py", line 915, in forward
+    hidden_states = self.model(input_ids, positions, forward_batch, inputs_embeds)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pinned/sglang/python/sglang/srt/models/qwen3_next.py", line 843, in forward
+    hidden_states, residual = layer(
+                              ^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pinned/sglang/python/sglang/srt/models/qwen3_next.py", line 555, in forward
+    hidden_states = self.mlp(hidden_states, forward_batch, use_reduce_scatter)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pinned/sglang/python/sglang/srt/models/qwen2_moe.py", line 285, in forward
+    final_hidden_states, shared_output = self.forward_normal_dual_stream(
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pinned/sglang/python/sglang/srt/models/qwen2_moe.py", line 260, in forward_normal_dual_stream
+    router_output = self._forward_router_experts(hidden_states)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pinned/sglang/python/sglang/srt/models/qwen2_moe.py", line 249, in _forward_router_experts
+    return self.experts(hidden_states, topk_output)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pinned/sglang/python/sglang/srt/layers/moe/fused_moe_triton/layer.py", line 894, in forward
+    combine_input = self.run_moe_core(
+                    ^^^^^^^^^^^^^^^^^^
+  File "/opt/pinned/sglang/python/sglang/srt/layers/moe/fused_moe_triton/layer.py", line 915, in run_moe_core
+    return self.quant_method.apply(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pinned/sglang/python/sglang/srt/layers/quantization/fp8.py", line 1184, in apply
+    return self.runner.run(dispatch_output, quant_info)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pinned/sglang/python/sglang/srt/layers/moe/moe_runner/runner.py", line 66, in run
+    return self.fused_func(dispatch_output, quant_info, self.config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pinned/sglang/python/sglang/srt/layers/moe/moe_runner/alpha_moe.py", line 181, in fused_experts_none_to_alpha_moe
+    output = alpha_moe_fused_moe(
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pinned/sglang/python/sglang/srt/layers/moe/moe_runner/alpha_moe.py", line 143, in alpha_moe_fused_moe
+    from alpha_moe_python.alpha_moe_ops import fused_moe_w8a8_up_down
+ModuleNotFoundError: No module named 'alpha_moe_python.alpha_moe_ops'
+
+[2026-07-21 17:40:37] Received sigquit from a child process. It usually means the child failed.

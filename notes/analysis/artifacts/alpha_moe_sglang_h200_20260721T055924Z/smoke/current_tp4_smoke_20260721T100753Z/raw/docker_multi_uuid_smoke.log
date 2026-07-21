@@ -1,0 +1,19 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 13.0.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+0, GPU-fea36592-5efe-1473-93d5-fb4234732d1c, NVIDIA H200
+1, GPU-4d59ba77-214f-8497-b3d5-633c2daec974, NVIDIA H200
+2, GPU-4ef95a9f-42e7-d269-9750-3a01ba92edb4, NVIDIA H200
+3, GPU-09be9e7c-fadf-d2d4-69de-f4815fcc22e3, NVIDIA H200

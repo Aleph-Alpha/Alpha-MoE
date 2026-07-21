@@ -1,0 +1,33 @@
+{
+  "accuracy": 0.9185692541856926,
+  "backend": "triton",
+  "chat_template_kwargs": {
+    "enable_thinking": true
+  },
+  "concurrency": 64,
+  "correct": 1207,
+  "created_at_utc": "2026-07-21T11:55:44.556136Z",
+  "dataset_path": "/home/t-chendili/git/Alpha-MoE-alpha-moe-sglang-h200-20260721T055924Z/notes/analysis/artifacts/alpha_moe_sglang_h200_20260721T055924Z/inputs/gsm8k_test.jsonl",
+  "dataset_sha256": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+  "expected_dataset_sha256": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+  "invalid": 0,
+  "limit": null,
+  "max_tokens": 2048,
+  "mode": "chat",
+  "model": "Qwen/Qwen3-Next-80B-A3B-Thinking-FP8",
+  "model_revision": "1a28d48a94e799860201879be67616b9e21c4bd2",
+  "num_shots": 5,
+  "output_jsonl": "/home/t-chendili/git/Alpha-MoE-alpha-moe-sglang-h200-20260721T055924Z/notes/analysis/artifacts/alpha_moe_sglang_h200_20260721T055924Z/raw/current_serving/triton/gsm8k.jsonl",
+  "parse_invalid": 0,
+  "record_type": "gsm8k_summary",
+  "request_failures": 0,
+  "requested_total": 1314,
+  "sampling_seed": 20260720,
+  "schema_version": 1,
+  "scope": "full",
+  "status": "success",
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "total": 1314,
+  "valid": 1314
+}

@@ -1,0 +1,12 @@
+TRACKED_DIFF 
+python/sglang/srt/layers/moe/fused_moe_triton/layer.py
+python/sglang/srt/layers/moe/moe_runner/base.py
+python/sglang/srt/layers/moe/moe_runner/runner.py
+python/sglang/srt/layers/moe/utils.py
+python/sglang/srt/layers/quantization/fp8.py
+python/sglang/srt/server_args.py
+UNTRACKED 
+python/sglang/srt/alpha_moe_config.py
+python/sglang/srt/layers/moe/moe_runner/alpha_moe.py
+test/registered/unit/layers/test_alpha_moe_backend.py
+EXIT_CODE=0

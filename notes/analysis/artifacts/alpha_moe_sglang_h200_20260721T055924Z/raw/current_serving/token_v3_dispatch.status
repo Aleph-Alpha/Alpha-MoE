@@ -1,0 +1,5 @@
+started_at_utc=2026-07-21T12:47:33Z
+tmux_session=alpha-current-token-v3
+command=python3 scripts/run_current_tp4_campaign.py --phases token_alignment
+exit_code=0
+completed_at_utc=2026-07-21T13:08:05Z

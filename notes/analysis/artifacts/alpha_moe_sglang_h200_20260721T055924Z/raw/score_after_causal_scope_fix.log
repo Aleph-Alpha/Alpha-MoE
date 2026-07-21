@@ -1,0 +1,35 @@
+{
+  "consecutive_non_frontier": 2,
+  "evaluated_order": [
+    "alpha_moe_original",
+    "c01_prefill_stage3",
+    "c02_prefill_stage5"
+  ],
+  "evidence_frontier": [
+    "alpha_moe_original"
+  ],
+  "pure_metric_pareto_frontier": [
+    "alpha_moe_original",
+    "c01_prefill_stage3",
+    "c02_prefill_stage5"
+  ],
+  "ranking": {
+    "all": [
+      "c01_prefill_stage3",
+      "c02_prefill_stage5",
+      "alpha_moe_original"
+    ],
+    "decode_small": [
+      "c02_prefill_stage5",
+      "alpha_moe_original",
+      "c01_prefill_stage3"
+    ],
+    "prefill_large": [
+      "c01_prefill_stage3",
+      "alpha_moe_original",
+      "c02_prefill_stage5"
+    ]
+  },
+  "schema_version": 1,
+  "stop_reason": null
+}

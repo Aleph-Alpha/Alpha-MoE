@@ -1,0 +1,38 @@
+{
+  "backend": "triton",
+  "container_gpu_uuids": [
+    "GPU-fea36592-5efe-1473-93d5-fb4234732d1c",
+    "GPU-4d59ba77-214f-8497-b3d5-633c2daec974",
+    "GPU-4ef95a9f-42e7-d269-9750-3a01ba92edb4",
+    "GPU-09be9e7c-fadf-d2d4-69de-f4815fcc22e3"
+  ],
+  "container_image": "sha256:d7d640d02c9dec9f47d8a353c17c6f8db55c74d5c567150f8f0ba06eda585c70",
+  "container_labels": {
+    "ai.alpha-moe.campaign": "alpha_moe_sglang_h200_20260721T055924Z",
+    "ai.alpha-moe.commit": "0fbed62bdda3702fd5d4b8c497e68746f0304c3a",
+    "ai.sglang.base-image": "research/sglang-baseline:a1e33474bfad",
+    "ai.sglang.build.commit": "99f5a6f46b14e244d90fcbd751a5e238c1ba1290",
+    "ai.sglang.build.url": "https://github.com/sgl-project/sglang/actions/runs/29667107703",
+    "ai.sglang.image.tag": "lmsysorg/sglang:nightly-dev-20260719-99f5a6f4",
+    "alpha_moe_campaign": "alpha_moe_sglang_h200_20260721T055924Z",
+    "com.nvidia.cudnn.version": "9.13.0.50-1",
+    "maintainer": "NVIDIA CORPORATION <cudatools@nvidia.com>",
+    "org.opencontainers.image.ref.name": "ubuntu",
+    "org.opencontainers.image.revision": "247b633718da744f6eb9769439a13124d113a72e",
+    "org.opencontainers.image.source": "https://github.com/Aleph-Alpha/Alpha-MoE",
+    "org.opencontainers.image.url": "https://github.com/sgl-project/sglang/actions/runs/29667107703",
+    "org.opencontainers.image.version": "lmsysorg/sglang:nightly-dev-20260719-99f5a6f4"
+  },
+  "created_at_utc": "2026-07-21T13:15:40.076092Z",
+  "errors": [],
+  "runtime_identity": {
+    "alpha_moe_dependency_commit": "0fbed62bdda3702fd5d4b8c497e68746f0304c3a",
+    "sglang_file": "/opt/pinned/sglang/python/sglang/__init__.py",
+    "sglang_version": "0.0.0.dev0",
+    "stale_env_sglang_build_commit": "99f5a6f46b14e244d90fcbd751a5e238c1ba1290",
+    "torch_cuda": "13.0",
+    "torch_version": "2.11.0+cu130"
+  },
+  "schema_version": 1,
+  "status": "success"
+}

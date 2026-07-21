@@ -1,0 +1,138 @@
+{
+  "artifact_paths": [
+    "aggregates/serving/current_repeats.csv",
+    "aggregates/serving/current_cells.csv",
+    "aggregates/serving/current_summary.json",
+    "aggregates/serving/pr_reproduction_repeats.csv",
+    "aggregates/serving/pr_reproduction_cells.csv",
+    "aggregates/serving/pr_reproduction_summary.json",
+    "aggregates/pr_reproduction/performance_cells.csv",
+    "aggregates/pr_reproduction/performance_summary.json",
+    "aggregates/correctness.json",
+    "aggregates/runtime_identity.json",
+    "aggregates/microbench_summary.csv",
+    "aggregates/microbench_summary.json",
+    "aggregates/results.jsonl",
+    "reports/summary.json",
+    "reports/report.md",
+    "reports/report.html",
+    "research_state.json"
+  ],
+  "baseline": {
+    "alpha_moe_original": "raw/current_serving/alpha_moe_original",
+    "triton": "raw/current_serving/triton"
+  },
+  "hypotheses_tried": [
+    "alpha_moe_original",
+    "c01_prefill_stage3",
+    "c02_prefill_stage5",
+    "c03_prefill_bn64_wn4"
+  ],
+  "metrics": {
+    "current_serving": {
+      "cells": 25,
+      "repeats": 75
+    },
+    "pr_serving": {
+      "cells": 10,
+      "repeats": 30
+    }
+  },
+  "objective": "Reproduce SGLang PR #14238, port Alpha-MoE to current SGLang, and evaluate exact H200 TP4 candidates without requiring a speedup.",
+  "open_risks": [],
+  "patches_or_config_changes": [
+    "patches/sglang_alpha_moe_247b633.patch",
+    "c01_prefill_stage3",
+    "c02_prefill_stage5",
+    "c03_prefill_bn64_wn4"
+  ],
+  "rounds": [
+    {
+      "all_m_geomean_latency_us": 108.51544172065942,
+      "candidate_id": "alpha_moe_original",
+      "cell_count": 40,
+      "correctness_passed": 40,
+      "correctness_total": 40,
+      "decode_geomean_latency_us": 76.09698956314946,
+      "evidence_frontier": true,
+      "prefill_geomean_latency_us": 137.4804421411997,
+      "raw_correctness_rows": 40,
+      "raw_environment_rows": 1,
+      "raw_microbenchmark_rows": 240,
+      "raw_path": "raw/alpha_moe_original_microbench.jsonl",
+      "raw_to_aggregate_match": true,
+      "raw_validation_errors": [],
+      "refresh": true,
+      "repeats_per_cell": 3,
+      "selected_slots": "",
+      "status": "success"
+    },
+    {
+      "all_m_geomean_latency_us": 107.44156676654349,
+      "candidate_id": "c01_prefill_stage3",
+      "cell_count": 40,
+      "correctness_passed": 40,
+      "correctness_total": 40,
+      "decode_geomean_latency_us": 76.73414699142894,
+      "evidence_frontier": false,
+      "prefill_geomean_latency_us": 134.47083703556385,
+      "raw_correctness_rows": 40,
+      "raw_environment_rows": 1,
+      "raw_microbenchmark_rows": 240,
+      "raw_path": "raw/c01_prefill_stage3_microbench.jsonl",
+      "raw_to_aggregate_match": true,
+      "raw_validation_errors": [],
+      "refresh": false,
+      "repeats_per_cell": 3,
+      "selected_slots": "alpha_moe_all_m",
+      "status": "success"
+    },
+    {
+      "all_m_geomean_latency_us": 108.0601155037448,
+      "candidate_id": "c02_prefill_stage5",
+      "cell_count": 40,
+      "correctness_passed": 40,
+      "correctness_total": 40,
+      "decode_geomean_latency_us": 74.7701084220613,
+      "evidence_frontier": false,
+      "prefill_geomean_latency_us": 138.13075070163092,
+      "raw_correctness_rows": 40,
+      "raw_environment_rows": 1,
+      "raw_microbenchmark_rows": 240,
+      "raw_path": "raw/c02_prefill_stage5_microbench.jsonl",
+      "raw_to_aggregate_match": true,
+      "raw_validation_errors": [],
+      "refresh": false,
+      "repeats_per_cell": 3,
+      "selected_slots": "alpha_moe_decode",
+      "status": "success"
+    },
+    {
+      "all_m_geomean_latency_us": 108.53972631451025,
+      "candidate_id": "c03_prefill_bn64_wn4",
+      "cell_count": 40,
+      "correctness_passed": 40,
+      "correctness_total": 40,
+      "decode_geomean_latency_us": 75.74228370043785,
+      "evidence_frontier": false,
+      "prefill_geomean_latency_us": 137.9607690669553,
+      "raw_correctness_rows": 40,
+      "raw_environment_rows": 1,
+      "raw_microbenchmark_rows": 240,
+      "raw_path": "raw/c03_prefill_bn64_wn4_microbench.jsonl",
+      "raw_to_aggregate_match": true,
+      "raw_validation_errors": [],
+      "refresh": false,
+      "repeats_per_cell": 3,
+      "selected_slots": "alpha_moe_prefill",
+      "status": "success"
+    }
+  ],
+  "schema_version": 1,
+  "status": "complete",
+  "stop_decision": {
+    "consecutive_non_frontier": 3,
+    "performance_claim": "No optimized-kernel speedup claim; original Alpha-MoE remained the evidence frontier.",
+    "reason": "three_consecutive_non_frontier"
+  }
+}

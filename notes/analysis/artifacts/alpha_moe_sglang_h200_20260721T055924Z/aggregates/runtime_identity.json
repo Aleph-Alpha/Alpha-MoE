@@ -1,0 +1,104 @@
+{
+  "current": {
+    "backends": [
+      {
+        "backend": "triton",
+        "backend_status_path": "raw/current_serving/triton/backend_status.attempt04.json",
+        "errors": [],
+        "identity_path": "raw/current_serving/triton/identity_status.json",
+        "resolution_path": "raw/current_serving/triton/backend_resolution.json",
+        "status": "success"
+      },
+      {
+        "backend": "alpha_moe_original",
+        "backend_status_path": "raw/current_serving/alpha_moe_original/backend_status.attempt04.json",
+        "errors": [],
+        "identity_path": "raw/current_serving/alpha_moe_original/identity_status.json",
+        "resolution_path": "raw/current_serving/alpha_moe_original/backend_resolution.json",
+        "status": "success"
+      },
+      {
+        "backend": "alpha_moe_all_m",
+        "backend_status_path": "raw/current_serving/alpha_moe_all_m/backend_status.attempt04.json",
+        "errors": [],
+        "identity_path": "raw/current_serving/alpha_moe_all_m/identity_status.json",
+        "resolution_path": "raw/current_serving/alpha_moe_all_m/backend_resolution.json",
+        "status": "success"
+      },
+      {
+        "backend": "alpha_moe_decode",
+        "backend_status_path": "raw/current_serving/alpha_moe_decode/backend_status.attempt04.json",
+        "errors": [],
+        "identity_path": "raw/current_serving/alpha_moe_decode/identity_status.json",
+        "resolution_path": "raw/current_serving/alpha_moe_decode/backend_resolution.json",
+        "status": "success"
+      },
+      {
+        "backend": "alpha_moe_prefill",
+        "backend_status_path": "raw/current_serving/alpha_moe_prefill/backend_status.attempt04.json",
+        "errors": [],
+        "identity_path": "raw/current_serving/alpha_moe_prefill/identity_status.json",
+        "resolution_path": "raw/current_serving/alpha_moe_prefill/backend_resolution.json",
+        "status": "success"
+      }
+    ],
+    "campaign_status_path": "raw/current_serving/campaign_status.attempt04.json",
+    "preflight_status_path": "raw/current_serving/preflight_status.json",
+    "status": "success"
+  },
+  "pr_reproduction": {
+    "backends": [
+      {
+        "backend": "base_triton",
+        "backend_status_path": "raw/pr_reproduction/tp4_serving_attempt02_packaging_repair/base_triton/backend_status.json",
+        "errors": [],
+        "identity_path": "raw/pr_reproduction/tp4_serving_attempt02_packaging_repair/base_triton/identity_status.json",
+        "status": "success"
+      },
+      {
+        "backend": "pr_alpha_moe",
+        "backend_status_path": "raw/pr_reproduction/tp4_serving_attempt02_packaging_repair/pr_alpha_moe/backend_status.json",
+        "errors": [],
+        "identity_path": "raw/pr_reproduction/tp4_serving_attempt02_packaging_repair/pr_alpha_moe/identity_status.json",
+        "status": "success"
+      }
+    ],
+    "campaign_status_path": "raw/pr_reproduction/tp4_serving_attempt02_packaging_repair/campaign_status.json",
+    "packaging_recovery": {
+      "decision_at_utc": "2026-07-21T17:55:42Z",
+      "measured_retry_path": "raw/pr_reproduction/tp4_serving_attempt02_packaging_repair",
+      "original_attempt_status": "failed",
+      "original_failure": {
+        "base_validated_repeats": 15,
+        "campaign_status_path": "raw/pr_reproduction/tp4_serving/campaign_status.json",
+        "error": "ModuleNotFoundError: No module named 'alpha_moe_python.alpha_moe_ops'",
+        "pr_validated_repeats": 0,
+        "server_log_path": "raw/pr_reproduction/tp4_serving/pr_alpha_moe/server.log"
+      },
+      "original_image": "sha256:1f5411bbeae47a22235b1509f198e338f4de666e45faa637c65b7f8d9b5c036a",
+      "repair": {
+        "build_status_path": "raw/pr_reproduction/packaging_shim/build_status.json",
+        "description": "Add a site-package symlink from alpha_moe_python.alpha_moe_ops to the exact pinned root wrapper without changing either source tree.",
+        "dockerfile": "scripts/docker/pr_alpha_moe_packaging_shim.Dockerfile",
+        "failed_build_status_path": "raw/pr_reproduction/packaging_shim/attempt01_bare_digest/build_status.json",
+        "source_changes": false,
+        "wrapper_sha256": "f7bc97b2b2f37778eb7d962640425ef4b73b699bb5335c70ef1965e300194afe",
+        "wrapper_source_path": "/opt/pinned/alpha_moe/alpha_moe_ops.py"
+      },
+      "repaired_image": "sha256:bc19cef2e9e971120219b81cb5a90b13b79480b9732bdc0bf97eb4364ac95f1e",
+      "schema_version": 1,
+      "status": "success",
+      "unchanged_identities": {
+        "alpha_moe_commit": "0fbed62bdda3702fd5d4b8c497e68746f0304c3a",
+        "model_revision": "1a28d48a94e799860201879be67616b9e21c4bd2",
+        "sglang_pr_commit": "883454397186d15dbca0931d7c42733f7facfc8d",
+        "torch_cuda": "12.9",
+        "torch_version": "2.9.1+cu129"
+      }
+    },
+    "preflight_status_path": "raw/pr_reproduction/tp4_serving_attempt02_packaging_repair/preflight_status.json",
+    "status": "success"
+  },
+  "schema_version": 1,
+  "status": "success"
+}

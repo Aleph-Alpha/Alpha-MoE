@@ -1,0 +1,107 @@
+{
+  "allow_smoke_serving": false,
+  "backend_statuses": [
+    {
+      "backend": "triton",
+      "ended_at_utc": "2026-07-21T11:59:02.077710Z",
+      "gsm8k_limit": null,
+      "phases": {
+        "backend_resolution": "success",
+        "container_identity": "success",
+        "correctness_before_serving": "success",
+        "gsm8k": "success",
+        "server_startup": "success",
+        "serving": "success",
+        "token_alignment": "success"
+      },
+      "schema_version": 1,
+      "scope": "full",
+      "serving_summary": {
+        "expected_repeats": 15,
+        "failed_repeats": [],
+        "validated_repeats": 15
+      },
+      "started_at_utc": "2026-07-21T10:53:51.510780Z",
+      "status": "success",
+      "token_alignment_limit": null
+    },
+    {
+      "backend": "alpha_moe_original",
+      "ended_at_utc": "2026-07-21T12:03:07.121442Z",
+      "gsm8k_limit": null,
+      "phases": {
+        "backend_resolution": "success",
+        "container_identity": "success",
+        "server_startup": "success",
+        "token_alignment": "success",
+        "token_alignment_compare": "failed"
+      },
+      "schema_version": 1,
+      "scope": "full",
+      "started_at_utc": "2026-07-21T11:59:02.078125Z",
+      "status": "failed",
+      "token_alignment_limit": null
+    },
+    {
+      "backend": "alpha_moe_all_m",
+      "ended_at_utc": "2026-07-21T12:07:11.856134Z",
+      "gsm8k_limit": null,
+      "phases": {
+        "backend_resolution": "success",
+        "container_identity": "success",
+        "server_startup": "success",
+        "token_alignment": "success",
+        "token_alignment_compare": "failed"
+      },
+      "schema_version": 1,
+      "scope": "full",
+      "started_at_utc": "2026-07-21T12:03:07.121786Z",
+      "status": "failed",
+      "token_alignment_limit": null
+    },
+    {
+      "backend": "alpha_moe_decode",
+      "ended_at_utc": "2026-07-21T12:11:27.224296Z",
+      "gsm8k_limit": null,
+      "phases": {
+        "backend_resolution": "success",
+        "container_identity": "success",
+        "server_startup": "success",
+        "token_alignment": "success",
+        "token_alignment_compare": "failed"
+      },
+      "schema_version": 1,
+      "scope": "full",
+      "started_at_utc": "2026-07-21T12:07:11.856487Z",
+      "status": "failed",
+      "token_alignment_limit": null
+    },
+    {
+      "backend": "alpha_moe_prefill",
+      "ended_at_utc": "2026-07-21T12:15:30.410865Z",
+      "gsm8k_limit": null,
+      "phases": {
+        "backend_resolution": "success",
+        "container_identity": "success",
+        "server_startup": "success",
+        "token_alignment": "success",
+        "token_alignment_compare": "failed"
+      },
+      "schema_version": 1,
+      "scope": "full",
+      "started_at_utc": "2026-07-21T12:11:27.224539Z",
+      "status": "failed",
+      "token_alignment_limit": null
+    }
+  ],
+  "created_at_utc": "2026-07-21T12:15:30.411183Z",
+  "expected_serving_repeats_per_backend": 15,
+  "full_campaign": true,
+  "full_complete": false,
+  "gsm8k_limit": null,
+  "preflight_status": "success",
+  "schema_version": 1,
+  "scope": "full",
+  "status": "incomplete",
+  "token_alignment_limit": null
+}

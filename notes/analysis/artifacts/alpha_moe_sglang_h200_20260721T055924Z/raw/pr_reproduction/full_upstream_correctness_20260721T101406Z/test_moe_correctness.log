@@ -1,0 +1,25 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.9.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+[2026-07-21 10:14:47] WARNING fused_moe_triton_config.py:111: Config file not found at /opt/pinned/sglang/python/sglang/srt/layers/moe/fused_moe_triton/configs/triton_3_5_1/E=257,N=128,device_name=NVIDIA_H200,dtype=fp8_w8a8,block_shape=[128, 128].json. Fallback to triton version 3.3.1 and use MoE kernel config from /opt/pinned/sglang/python/sglang/srt/layers/moe/fused_moe_triton/configs/triton_3_3_1/E=257,N=128,device_name=NVIDIA_H200,dtype=fp8_w8a8,block_shape=[128, 128].json. Performance might be sub-optimal!
+[2026-07-21 10:14:58] WARNING fused_moe_triton_config.py:111: Config file not found at /opt/pinned/sglang/python/sglang/srt/layers/moe/fused_moe_triton/configs/triton_3_5_1/E=257,N=256,device_name=NVIDIA_H200,dtype=fp8_w8a8,block_shape=[128, 128].json. Fallback to triton version 3.3.1 and use MoE kernel config from /opt/pinned/sglang/python/sglang/srt/layers/moe/fused_moe_triton/configs/triton_3_3_1/E=257,N=256,device_name=NVIDIA_H200,dtype=fp8_w8a8,block_shape=[128, 128].json. Performance might be sub-optimal!
+[2026-07-21 10:15:08] WARNING fused_moe_triton_config.py:128: Using default MoE kernel config. Performance might be sub-optimal! Config file not found at /opt/pinned/sglang/python/sglang/srt/layers/moe/fused_moe_triton/configs/triton_3_5_1/E=8,N=128,device_name=NVIDIA_H200,dtype=fp8_w8a8,block_shape=[128, 128].json, you can create them with https://github.com/sgl-project/sglang/tree/main/benchmark/kernels/fused_moe_triton
+[2026-07-21 10:15:11] WARNING fused_moe_triton_config.py:128: Using default MoE kernel config. Performance might be sub-optimal! Config file not found at /opt/pinned/sglang/python/sglang/srt/layers/moe/fused_moe_triton/configs/triton_3_5_1/E=8,N=256,device_name=NVIDIA_H200,dtype=fp8_w8a8,block_shape=[128, 128].json, you can create them with https://github.com/sgl-project/sglang/tree/main/benchmark/kernels/fused_moe_triton
+[2026-07-21 10:15:13] WARNING fused_moe_triton_config.py:128: Using default MoE kernel config. Performance might be sub-optimal! Config file not found at /opt/pinned/sglang/python/sglang/srt/layers/moe/fused_moe_triton/configs/triton_3_5_1/E=37,N=128,device_name=NVIDIA_H200,dtype=fp8_w8a8,block_shape=[128, 128].json, you can create them with https://github.com/sgl-project/sglang/tree/main/benchmark/kernels/fused_moe_triton
+[2026-07-21 10:15:15] WARNING fused_moe_triton_config.py:128: Using default MoE kernel config. Performance might be sub-optimal! Config file not found at /opt/pinned/sglang/python/sglang/srt/layers/moe/fused_moe_triton/configs/triton_3_5_1/E=37,N=256,device_name=NVIDIA_H200,dtype=fp8_w8a8,block_shape=[128, 128].json, you can create them with https://github.com/sgl-project/sglang/tree/main/benchmark/kernels/fused_moe_triton
+FAIL: E=37, N=512, K=7168, tokens=128, block_m=8, bn=32, wn=8, stages=1 (mean_diff=5.00e-04, max_diff=2.54e-02)
+
+================================================================================
+Summary: 4367/4368 tests passed

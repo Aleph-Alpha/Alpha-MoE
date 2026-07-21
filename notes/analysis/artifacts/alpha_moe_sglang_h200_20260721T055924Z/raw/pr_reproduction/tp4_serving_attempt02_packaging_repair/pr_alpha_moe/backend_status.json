@@ -1,0 +1,21 @@
+{
+  "backend": "pr_alpha_moe",
+  "cleanup": {
+    "container_id": "1d1fa1f433e4925b46f3ce3e1db1c73c67a834f33a73b9892ec47a3398e780b3",
+    "status": "success"
+  },
+  "container_id": "1d1fa1f433e4925b46f3ce3e1db1c73c67a834f33a73b9892ec47a3398e780b3",
+  "ended_at_utc": "2026-07-21T18:42:53.159768Z",
+  "phases": {
+    "identity": "success",
+    "serving": "success"
+  },
+  "schema_version": 1,
+  "serving_summary": {
+    "expected_repeats": 15,
+    "failed_repeats": [],
+    "validated_repeats": 15
+  },
+  "started_at_utc": "2026-07-21T18:26:37.431071Z",
+  "status": "success"
+}

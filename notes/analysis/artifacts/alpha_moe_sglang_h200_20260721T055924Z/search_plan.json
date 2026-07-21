@@ -1,0 +1,262 @@
+{
+  "schema_version": 1,
+  "sealed_before_first_candidate": true,
+  "created_at_utc": "2026-07-21T06:04:00Z",
+  "model_shape": {
+    "experts": 512,
+    "hidden_size": 2048,
+    "tp4_local_w13_n": 256,
+    "top_k": 10,
+    "fp8_block_shape": [
+      128,
+      128
+    ]
+  },
+  "routing_balancedness": [
+    0.8,
+    0.7,
+    0.6,
+    0.5
+  ],
+  "m_values": {
+    "decode_small": [
+      1,
+      3,
+      4,
+      8
+    ],
+    "prefill_large": [
+      64,
+      128,
+      256,
+      512,
+      768,
+      2048
+    ],
+    "all": [
+      1,
+      3,
+      4,
+      8,
+      64,
+      128,
+      256,
+      512,
+      768,
+      2048
+    ]
+  },
+  "phase_boundaries": {
+    "decode_max_m_inclusive": 8,
+    "prefill_min_m_inclusive": 64,
+    "derivation": "Unique steady-state decode concurrency and fixed/randomized prefill lengths from inputs/workloads.json."
+  },
+  "measurement": {
+    "warmups_per_repeat": 3,
+    "timed_iterations_per_repeat": 25,
+    "measured_repeats": 3,
+    "seed": 20260720,
+    "unstable_cv_threshold": 0.15
+  },
+  "candidate_limit": 12,
+  "stop_rule": {
+    "max_candidates": 12,
+    "consecutive_non_frontier_limit": 3,
+    "counter_semantics": "Reset to zero whenever the newest correct and stable candidate is on the recomputed frontier; otherwise increment by one."
+  },
+  "pareto": {
+    "objectives": [
+      "decode_small_geomean_latency_us",
+      "prefill_large_geomean_latency_us",
+      "all_m_routing_geomean_latency_us"
+    ],
+    "direction": "lower",
+    "definition": "A candidate is on the frontier iff no other correct, stable candidate is no worse on every objective and strictly better on at least one."
+  },
+  "selection": {
+    "slots": [
+      "all_m_routing_geomean",
+      "decode_small_m",
+      "prefill_large_m"
+    ],
+    "duplicate_backfill": "Rank each slot independently. If its winner already fills an earlier slot, choose the next unused candidate in that slot's ranking."
+  },
+  "optimization_review": {
+    "sealed_before_first_optimized_candidate": true,
+    "sealed_at_utc": "2026-07-21T08:29:00Z",
+    "baseline_raw": "raw/alpha_moe_original_microbench.jsonl",
+    "model_routes": [
+      {
+        "model": "gpt-5.5",
+        "role": "candidate search owner",
+        "verdict": "PASS"
+      },
+      {
+        "model": "claude-opus-4.7",
+        "role": "scientific critic and stop-rule reviewer",
+        "verdict": "PASS_WITH_BINDING_GATES"
+      }
+    ],
+    "hard_constraint_resolution": {
+      "measured_repeats": 3,
+      "additional_measured_repeats_allowed": false,
+      "reason": "The campaign requires exactly three measured repeats per microbenchmark point.",
+      "report_per_cell_statistics": [
+        "three_raw_repeats",
+        "mean",
+        "sample_std",
+        "cv"
+      ]
+    },
+    "baseline_silent_cells": [
+      {
+        "m": 1,
+        "balancedness": 0.7,
+        "reason": "alpha_moe baseline CV exceeded 5 percent"
+      },
+      {
+        "m": 4,
+        "balancedness": 0.6,
+        "reason": "alpha_moe baseline CV exceeded 5 percent"
+      }
+    ],
+    "refresh_evidence_policy": {
+      "silent_cell_cv_threshold": 0.05,
+      "minimum_mean_improvement": 0.005,
+      "minimum_slot_geomean_improvement": 0.01,
+      "minimum_effect_for_single_cell_refresh": 0.05,
+      "minimum_effect_for_repeat_overlap_path": 0.02,
+      "effect_to_cv_multiplier": 3.0,
+      "slot_regression_threshold": 0.01,
+      "cell_regression_threshold": 0.02,
+      "per_cell_support": "Both baseline/frontier and candidate CV must be at most 5 percent, candidate mean must improve by at least 0.5 percent, and either max(candidate repeats) is below min(frontier repeats), or improvement is at least 2 percent and at least three times the larger CV.",
+      "per_cell_regression": "Both CVs must be at most 5 percent, candidate mean must regress by at least 2 percent, and either min(candidate repeats) exceeds max(frontier repeats), or regression is at least three times the larger CV.",
+      "per_slot_refresh": "Slot geomean over active cells must improve by at least 1 percent; at least half of active cells must support refresh, unless a single cell improves by at least 5 percent; and the slot must have zero regression-flagging cells.",
+      "overall_refresh": "Correctness must pass at all 40 points, at least one slot must refresh, no other slot may contain a regression-flagging cell, and no other slot geomean may regress by 1 percent or more.",
+      "silent_cell_semantics": "A cell with CV above 5 percent in either compared run contributes to neither refresh nor regression evidence. It remains in raw data and final aggregate metrics.",
+      "causal_scope_gate": "Only cells whose M value is explicitly mutated by the candidate may support or cell-flag a slot refresh. An unmodified slot cannot refresh. Unmodified cells remain in full-slot geomeans and drift checks."
+    },
+    "scoring_corrections": [
+      {
+        "applied_after_candidate": "c02_prefill_stage5",
+        "reason": "The first scorer revision allowed an unchanged decode cell to support a decode refresh for a prefill-only candidate. That is a causal attribution error.",
+        "effect": "Recompute all candidates from unchanged raw data with the mutation-scope gate. The correction can only remove unsupported refreshes; it cannot create one from an unmodified domain."
+      }
+    ],
+    "budget_semantics": {
+      "original_baseline_counts_as_optimized_candidate": false,
+      "optimized_candidate_limit": 12,
+      "correctness_invalid_counts_toward_candidate_limit": true,
+      "crash_or_timeout_counts_toward_candidate_limit": true,
+      "correctness_invalid_counts_as_non_frontier": true,
+      "reason_for_invalid_non_frontier_semantics": "The user-defined stop rule says any consecutive candidate that does not refresh the frontier increments the counter.",
+      "duplicate_map_counts": false,
+      "duplicate_map_action": "Skip and advance to the next preregistered candidate."
+    },
+    "candidate_schedule": [
+      {
+        "id": "c01_prefill_stage3",
+        "mutations": {
+          "64": [8, 32, 8, 3],
+          "128": [8, 32, 8, 3],
+          "256": [8, 32, 8, 3],
+          "512": [8, 32, 8, 3]
+        },
+        "hypothesis": "Reduce pipeline stages for medium prefill."
+      },
+      {
+        "id": "c02_prefill_stage5",
+        "mutations": {
+          "64": [8, 32, 8, 5],
+          "128": [8, 32, 8, 5],
+          "256": [8, 32, 8, 5],
+          "512": [8, 32, 8, 5]
+        },
+        "hypothesis": "Increase pipeline stages for medium prefill."
+      },
+      {
+        "id": "c03_prefill_bn64_wn4",
+        "mutations": {
+          "64": [8, 64, 4, 4],
+          "128": [8, 64, 4, 4],
+          "256": [8, 64, 4, 4],
+          "512": [8, 64, 4, 4]
+        },
+        "hypothesis": "Transfer the wider N tile and four-warp geometry to medium prefill."
+      },
+      {
+        "id": "c04_prefill_bm16",
+        "mutations": {
+          "64": [16, 32, 8, 4],
+          "128": [16, 32, 8, 4],
+          "256": [16, 32, 8, 4],
+          "512": [16, 32, 8, 4]
+        },
+        "hypothesis": "Increase the M tile for medium prefill."
+      },
+      {
+        "id": "c05_m768_transfer",
+        "mutations": {
+          "768": [8, 64, 4, 3]
+        },
+        "hypothesis": "Transfer the original M2048 geometry to M768."
+      },
+      {
+        "id": "c06_m2048_bm16",
+        "mutations": {
+          "2048": [16, 64, 4, 3]
+        },
+        "hypothesis": "Increase the M tile at M2048."
+      },
+      {
+        "id": "c07_decode_unify",
+        "mutations": {
+          "1": [8, 32, 8, 5],
+          "3": [8, 32, 8, 5]
+        },
+        "hypothesis": "Transfer the original M8 geometry to M1 and M3."
+      },
+      {
+        "id": "c08_m4_bm8",
+        "mutations": {
+          "4": [8, 32, 8, 5]
+        },
+        "hypothesis": "Test whether the stable M4 balancedness-0.5 slowdown is M-tile sensitive."
+      }
+    ],
+    "c09_contingency": [
+      {
+        "condition": "c01_prefill_stage3 refreshes",
+        "candidate": "Use stages=2 at M 64, 128, 256, and 512."
+      },
+      {
+        "condition": "c02_prefill_stage5 refreshes",
+        "candidate": "Use the nearest legal deeper-stage probe only where stages=5 is not already the maximum; otherwise skip as duplicate/out of range."
+      },
+      {
+        "condition": "c04_prefill_bm16 refreshes",
+        "candidate": "Use block_m=24 at M 64, 128, 256, and 512."
+      },
+      {
+        "condition": "c03_prefill_bn64_wn4 refreshes",
+        "candidate": "Use block_m=16 with block_n=64, warp_n=4, stages=4 at M 64, 128, 256, and 512."
+      },
+      {
+        "condition": "none of c01 through c04 refreshes",
+        "candidate": "Skip c09."
+      }
+    ],
+    "reserved_candidates": [
+      {
+        "id": "c10_consolidation",
+        "condition": "At least two non-overlapping preregistered candidates refresh the frontier.",
+        "action": "Create and measure one full map containing only their already-measured refresh-supporting overrides."
+      },
+      {
+        "id": "c11_original_drift_replay",
+        "condition": "Run as a validation replay unless the three-consecutive-non-frontier stop condition ends the optimization search first.",
+        "action": "Replay the immutable original map; do not rank the duplicate as an optimization candidate."
+      }
+    ]
+  }
+}

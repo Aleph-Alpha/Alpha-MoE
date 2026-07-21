@@ -1,0 +1,19 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from pr_alpha_moe_packaging_shim.Dockerfile
+#1 transferring dockerfile: 735B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/sha256:1f5411bbeae47a22235b1509f198e338f4de666e45faa637c65b7f8d9b5c036a
+#2 ERROR: pull access denied, repository does not exist or may require authorization: server message: insufficient_scope: authorization failed
+------
+ > [internal] load metadata for docker.io/library/sha256:1f5411bbeae47a22235b1509f198e338f4de666e45faa637c65b7f8d9b5c036a:
+------
+pr_alpha_moe_packaging_shim.Dockerfile:2
+--------------------
+   1 |     ARG BASE_IMAGE
+   2 | >>> FROM ${BASE_IMAGE}
+   3 |     
+   4 |     RUN set -eux; \
+--------------------
+ERROR: failed to solve: sha256:1f5411bbeae47a22235b1509f198e338f4de666e45faa637c65b7f8d9b5c036a: pull access denied, repository does not exist or may require authorization: server message: insufficient_scope: authorization failed

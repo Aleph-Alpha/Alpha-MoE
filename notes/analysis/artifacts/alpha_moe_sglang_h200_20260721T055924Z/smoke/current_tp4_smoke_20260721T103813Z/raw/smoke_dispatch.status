@@ -1,0 +1,4 @@
+status=failed
+phase=prepare_smoke_root
+error=missing_source_directory_configs
+completed_at_utc=2026-07-21T10:40:02Z

@@ -1,0 +1,210 @@
+v0.5.5.post3: Pulling from lmsysorg/sglang
+1d387567261e: Pulling fs layer
+f29b1d4013a9: Pulling fs layer
+340d44d2921c: Pulling fs layer
+59a4bcbddda3: Pulling fs layer
+6e8af4fd0a07: Pulling fs layer
+8ea5fd421fac: Pulling fs layer
+5de956dea272: Pulling fs layer
+fe0519e81d20: Pulling fs layer
+4a20f2253cd0: Pulling fs layer
+cf7979b2359a: Pulling fs layer
+7eb010f4bfa0: Pulling fs layer
+528be669b3e6: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+cba508a08dea: Pulling fs layer
+e05546bca657: Pulling fs layer
+59a4bcbddda3: Waiting
+6e8af4fd0a07: Waiting
+f841ba516299: Pulling fs layer
+8ea5fd421fac: Waiting
+af0e7879801a: Pulling fs layer
+03edaef6782b: Pulling fs layer
+f6bfb6b1568e: Pulling fs layer
+5de956dea272: Waiting
+be9d0619ba0e: Pulling fs layer
+f6ae791e1191: Pulling fs layer
+fe0519e81d20: Waiting
+37825749b00d: Pulling fs layer
+1f8803935e19: Pulling fs layer
+3c4033271d89: Pulling fs layer
+528be669b3e6: Waiting
+dc0faaeae15c: Pulling fs layer
+4a20f2253cd0: Waiting
+4f4fb700ef54: Waiting
+cf7979b2359a: Waiting
+7eb010f4bfa0: Waiting
+cba508a08dea: Waiting
+522505a53aa3: Pulling fs layer
+e05546bca657: Waiting
+be9d0619ba0e: Waiting
+af0e7879801a: Waiting
+d72d29e1ace9: Pulling fs layer
+f6ae791e1191: Waiting
+5324fceab39b: Pulling fs layer
+03edaef6782b: Waiting
+f841ba516299: Waiting
+f6bfb6b1568e: Waiting
+37825749b00d: Waiting
+9a4609b6b3bf: Pulling fs layer
+3c4033271d89: Waiting
+0756a5b01991: Pulling fs layer
+f1b6bd2a94c9: Pulling fs layer
+1f8803935e19: Waiting
+852bdd45c914: Pulling fs layer
+dc0faaeae15c: Waiting
+8380e1e16bcd: Pulling fs layer
+6047145987ac: Pulling fs layer
+9a4609b6b3bf: Waiting
+d72d29e1ace9: Waiting
+5324fceab39b: Waiting
+a10f73bfe2b5: Pulling fs layer
+852bdd45c914: Waiting
+ec9c834ae8b1: Pulling fs layer
+8380e1e16bcd: Waiting
+f138cc94bef9: Pulling fs layer
+5b4dab13a4c7: Pulling fs layer
+3d5dab48224a: Pulling fs layer
+39babfddb671: Pulling fs layer
+ba4f95fac8af: Pulling fs layer
+5bdb122fb995: Pulling fs layer
+384b2e7485d8: Pulling fs layer
+522505a53aa3: Waiting
+ba4f95fac8af: Waiting
+5bdb122fb995: Waiting
+384b2e7485d8: Waiting
+a10f73bfe2b5: Waiting
+ec9c834ae8b1: Waiting
+39babfddb671: Waiting
+f1b6bd2a94c9: Waiting
+3d5dab48224a: Waiting
+5b4dab13a4c7: Waiting
+f138cc94bef9: Waiting
+0756a5b01991: Waiting
+6047145987ac: Waiting
+f29b1d4013a9: Verifying Checksum
+f29b1d4013a9: Download complete
+1d387567261e: Verifying Checksum
+1d387567261e: Download complete
+59a4bcbddda3: Verifying Checksum
+59a4bcbddda3: Download complete
+6e8af4fd0a07: Verifying Checksum
+6e8af4fd0a07: Download complete
+340d44d2921c: Verifying Checksum
+340d44d2921c: Download complete
+5de956dea272: Verifying Checksum
+5de956dea272: Download complete
+1d387567261e: Pull complete
+fe0519e81d20: Verifying Checksum
+fe0519e81d20: Download complete
+f29b1d4013a9: Pull complete
+4a20f2253cd0: Verifying Checksum
+4a20f2253cd0: Download complete
+7eb010f4bfa0: Verifying Checksum
+7eb010f4bfa0: Download complete
+340d44d2921c: Pull complete
+59a4bcbddda3: Pull complete
+6e8af4fd0a07: Pull complete
+528be669b3e6: Verifying Checksum
+528be669b3e6: Download complete
+4f4fb700ef54: Verifying Checksum
+4f4fb700ef54: Download complete
+cba508a08dea: Verifying Checksum
+cba508a08dea: Download complete
+e05546bca657: Verifying Checksum
+e05546bca657: Download complete
+f841ba516299: Download complete
+af0e7879801a: Verifying Checksum
+af0e7879801a: Download complete
+03edaef6782b: Download complete
+f6bfb6b1568e: Verifying Checksum
+f6bfb6b1568e: Download complete
+be9d0619ba0e: Verifying Checksum
+be9d0619ba0e: Download complete
+8ea5fd421fac: Verifying Checksum
+8ea5fd421fac: Download complete
+37825749b00d: Verifying Checksum
+37825749b00d: Download complete
+1f8803935e19: Verifying Checksum
+1f8803935e19: Download complete
+cf7979b2359a: Verifying Checksum
+cf7979b2359a: Download complete
+3c4033271d89: Verifying Checksum
+3c4033271d89: Download complete
+dc0faaeae15c: Verifying Checksum
+dc0faaeae15c: Download complete
+d72d29e1ace9: Verifying Checksum
+d72d29e1ace9: Download complete
+522505a53aa3: Verifying Checksum
+522505a53aa3: Download complete
+5324fceab39b: Verifying Checksum
+5324fceab39b: Download complete
+9a4609b6b3bf: Verifying Checksum
+9a4609b6b3bf: Download complete
+f1b6bd2a94c9: Download complete
+0756a5b01991: Verifying Checksum
+0756a5b01991: Download complete
+852bdd45c914: Verifying Checksum
+852bdd45c914: Download complete
+8380e1e16bcd: Verifying Checksum
+8380e1e16bcd: Download complete
+6047145987ac: Verifying Checksum
+6047145987ac: Download complete
+ec9c834ae8b1: Download complete
+a10f73bfe2b5: Verifying Checksum
+a10f73bfe2b5: Download complete
+f138cc94bef9: Verifying Checksum
+f138cc94bef9: Download complete
+5b4dab13a4c7: Verifying Checksum
+5b4dab13a4c7: Download complete
+39babfddb671: Verifying Checksum
+39babfddb671: Download complete
+3d5dab48224a: Verifying Checksum
+3d5dab48224a: Download complete
+ba4f95fac8af: Verifying Checksum
+ba4f95fac8af: Download complete
+5bdb122fb995: Download complete
+384b2e7485d8: Download complete
+8ea5fd421fac: Pull complete
+5de956dea272: Pull complete
+fe0519e81d20: Pull complete
+4a20f2253cd0: Pull complete
+f6ae791e1191: Verifying Checksum
+f6ae791e1191: Download complete
+cf7979b2359a: Pull complete
+7eb010f4bfa0: Pull complete
+528be669b3e6: Pull complete
+4f4fb700ef54: Pull complete
+cba508a08dea: Pull complete
+e05546bca657: Pull complete
+f841ba516299: Pull complete
+af0e7879801a: Pull complete
+03edaef6782b: Pull complete
+f6bfb6b1568e: Pull complete
+be9d0619ba0e: Pull complete
+f6ae791e1191: Pull complete
+37825749b00d: Pull complete
+1f8803935e19: Pull complete
+3c4033271d89: Pull complete
+dc0faaeae15c: Pull complete
+522505a53aa3: Pull complete
+d72d29e1ace9: Pull complete
+5324fceab39b: Pull complete
+9a4609b6b3bf: Pull complete
+0756a5b01991: Pull complete
+f1b6bd2a94c9: Pull complete
+852bdd45c914: Pull complete
+8380e1e16bcd: Pull complete
+6047145987ac: Pull complete
+a10f73bfe2b5: Pull complete
+ec9c834ae8b1: Pull complete
+f138cc94bef9: Pull complete
+5b4dab13a4c7: Pull complete
+3d5dab48224a: Pull complete
+39babfddb671: Pull complete
+ba4f95fac8af: Pull complete
+5bdb122fb995: Pull complete
+384b2e7485d8: Pull complete
+Digest: sha256:97fe3876fd7f0d27c72c79f612b024e08e9ac4ffdc52b5e4f81b7b53e1f3e819
+Status: Downloaded newer image for lmsysorg/sglang:v0.5.5.post3
+docker.io/lmsysorg/sglang:v0.5.5.post3

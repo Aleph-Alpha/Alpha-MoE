@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "status": "success",
+  "command": "python3 -m unittest discover -s scripts/tests -p test_*.py -v && python3 -m py_compile scripts/*.py && python3 scripts/run_pr_tp4_serving.py --dry-run --attempt-name tp4_serving_attempt02_packaging_repair",
+  "exit_code": 0,
+  "log_path": "raw/pr_reproduction/packaging_shim/harness_validation.log"
+}

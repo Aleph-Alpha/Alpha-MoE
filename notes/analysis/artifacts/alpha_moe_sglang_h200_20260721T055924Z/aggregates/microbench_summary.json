@@ -1,0 +1,116 @@
+{
+  "consecutive_non_frontier": 3,
+  "evaluated_order": [
+    "alpha_moe_original",
+    "c01_prefill_stage3",
+    "c02_prefill_stage5",
+    "c03_prefill_bn64_wn4"
+  ],
+  "evidence_frontier": [
+    "alpha_moe_original"
+  ],
+  "final_selection": {
+    "alpha_moe_all_m": {
+      "candidate_id": "c01_prefill_stage3",
+      "slot": "all",
+      "status": "selected"
+    },
+    "alpha_moe_decode": {
+      "candidate_id": "c02_prefill_stage5",
+      "slot": "decode_small",
+      "status": "selected"
+    },
+    "alpha_moe_prefill": {
+      "candidate_id": "c03_prefill_bn64_wn4",
+      "slot": "prefill_large",
+      "status": "selected"
+    }
+  },
+  "optimized_candidates_evaluated": 3,
+  "rows": [
+    {
+      "all_m_geomean_latency_us": 108.51544172065942,
+      "candidate_id": "alpha_moe_original",
+      "cell_count": 40,
+      "correctness_passed": 40,
+      "correctness_total": 40,
+      "decode_geomean_latency_us": 76.09698956314946,
+      "evidence_frontier": true,
+      "prefill_geomean_latency_us": 137.4804421411997,
+      "raw_correctness_rows": 40,
+      "raw_environment_rows": 1,
+      "raw_microbenchmark_rows": 240,
+      "raw_path": "raw/alpha_moe_original_microbench.jsonl",
+      "raw_to_aggregate_match": true,
+      "raw_validation_errors": [],
+      "refresh": true,
+      "repeats_per_cell": 3,
+      "selected_slots": "",
+      "status": "success"
+    },
+    {
+      "all_m_geomean_latency_us": 107.44156676654349,
+      "candidate_id": "c01_prefill_stage3",
+      "cell_count": 40,
+      "correctness_passed": 40,
+      "correctness_total": 40,
+      "decode_geomean_latency_us": 76.73414699142894,
+      "evidence_frontier": false,
+      "prefill_geomean_latency_us": 134.47083703556385,
+      "raw_correctness_rows": 40,
+      "raw_environment_rows": 1,
+      "raw_microbenchmark_rows": 240,
+      "raw_path": "raw/c01_prefill_stage3_microbench.jsonl",
+      "raw_to_aggregate_match": true,
+      "raw_validation_errors": [],
+      "refresh": false,
+      "repeats_per_cell": 3,
+      "selected_slots": "alpha_moe_all_m",
+      "status": "success"
+    },
+    {
+      "all_m_geomean_latency_us": 108.0601155037448,
+      "candidate_id": "c02_prefill_stage5",
+      "cell_count": 40,
+      "correctness_passed": 40,
+      "correctness_total": 40,
+      "decode_geomean_latency_us": 74.7701084220613,
+      "evidence_frontier": false,
+      "prefill_geomean_latency_us": 138.13075070163092,
+      "raw_correctness_rows": 40,
+      "raw_environment_rows": 1,
+      "raw_microbenchmark_rows": 240,
+      "raw_path": "raw/c02_prefill_stage5_microbench.jsonl",
+      "raw_to_aggregate_match": true,
+      "raw_validation_errors": [],
+      "refresh": false,
+      "repeats_per_cell": 3,
+      "selected_slots": "alpha_moe_decode",
+      "status": "success"
+    },
+    {
+      "all_m_geomean_latency_us": 108.53972631451025,
+      "candidate_id": "c03_prefill_bn64_wn4",
+      "cell_count": 40,
+      "correctness_passed": 40,
+      "correctness_total": 40,
+      "decode_geomean_latency_us": 75.74228370043785,
+      "evidence_frontier": false,
+      "prefill_geomean_latency_us": 137.9607690669553,
+      "raw_correctness_rows": 40,
+      "raw_environment_rows": 1,
+      "raw_microbenchmark_rows": 240,
+      "raw_path": "raw/c03_prefill_bn64_wn4_microbench.jsonl",
+      "raw_to_aggregate_match": true,
+      "raw_validation_errors": [],
+      "refresh": false,
+      "repeats_per_cell": 3,
+      "selected_slots": "alpha_moe_prefill",
+      "status": "success"
+    }
+  ],
+  "schema_version": 1,
+  "selection_warning": "Selection ranks complete correct candidates by raw slot geomean. No optimized candidate met the stricter evidence-frontier refresh gate.",
+  "status": "success",
+  "stop_reason": "three_consecutive_non_frontier"
+}

@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "source": "gpu-fleet-gpu_fleet_snapshot",
+  "generated_at_utc": "2026-07-21T18:49:13.3411541Z",
+  "machine": "mexico2",
+  "hostname": "aifx-clou000002",
+  "thresholds": {
+    "max_memory_used_mib": 2048,
+    "max_utilization_percent": 10,
+    "require_no_compute_process": true
+  },
+  "status": "success",
+  "processes": [],
+  "tmux_windows": [],
+  "gpus": [
+    {
+      "index": 0,
+      "uuid": "GPU-fea36592-5efe-1473-93d5-fb4234732d1c",
+      "state": "idle",
+      "allocation_state": "idle",
+      "utilization_percent": 0,
+      "memory_used_mib": 0,
+      "has_compute_process": false,
+      "lease": null
+    },
+    {
+      "index": 1,
+      "uuid": "GPU-4d59ba77-214f-8497-b3d5-633c2daec974",
+      "state": "idle",
+      "allocation_state": "idle",
+      "utilization_percent": 0,
+      "memory_used_mib": 0,
+      "has_compute_process": false,
+      "lease": null
+    },
+    {
+      "index": 2,
+      "uuid": "GPU-4ef95a9f-42e7-d269-9750-3a01ba92edb4",
+      "state": "idle",
+      "allocation_state": "idle",
+      "utilization_percent": 0,
+      "memory_used_mib": 0,
+      "has_compute_process": false,
+      "lease": null
+    },
+    {
+      "index": 3,
+      "uuid": "GPU-09be9e7c-fadf-d2d4-69de-f4815fcc22e3",
+      "state": "idle",
+      "allocation_state": "idle",
+      "utilization_percent": 0,
+      "memory_used_mib": 0,
+      "has_compute_process": false,
+      "lease": null
+    }
+  ]
+}

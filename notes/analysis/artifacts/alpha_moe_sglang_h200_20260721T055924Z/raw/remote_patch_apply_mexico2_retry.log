@@ -1,0 +1,16 @@
+Welcome to Microsoft Azure Linux 3.0 (x86_64)
+Warning: all data in the system drive will be lost. 
+If your program cannot find GPU, run 'nvidia-smi' to check if the GPUs are in normal state. If it says 'NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver', run 'sudo nvidia-smi' instead. 
+9186cf3448bccac62126290632f7c2b34bfbbcec41f4d18486bc80c4f1781e5a  /home/t-chendili/git/Alpha-MoE-alpha-moe-sglang-h200-20260721T055924Z/notes/analysis/artifacts/alpha_moe_sglang_h200_20260721T055924Z/patches/sglang_alpha_moe_247b633.patch
+error: patch failed: python/sglang/srt/layers/moe/fused_moe_triton/layer.py:246
+error: python/sglang/srt/layers/moe/fused_moe_triton/layer.py: patch does not apply
+error: patch failed: python/sglang/srt/layers/moe/moe_runner/base.py:65
+error: python/sglang/srt/layers/moe/moe_runner/base.py: patch does not apply
+error: patch failed: python/sglang/srt/layers/moe/moe_runner/runner.py:43
+error: python/sglang/srt/layers/moe/moe_runner/runner.py: patch does not apply
+error: patch failed: python/sglang/srt/layers/moe/utils.py:98
+error: python/sglang/srt/layers/moe/utils.py: patch does not apply
+error: patch failed: python/sglang/srt/layers/quantization/fp8.py:871
+error: python/sglang/srt/layers/quantization/fp8.py: patch does not apply
+error: patch failed: python/sglang/srt/server_args.py:30
+error: python/sglang/srt/server_args.py: patch does not apply

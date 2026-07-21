@@ -1,0 +1,25 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.9.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+{"E": 256, "K": 7168, "N": 256, "alpha_moe_commit": "0fbed62bdda3702fd5d4b8c497e68746f0304c3a", "atol": 0.02, "balancedness": [0.8], "batch_sizes": [8], "config_path": "/opt/pinned/alpha_moe/configs/moe_jit_257_256_7168.json", "config_sha256": "b86b8a01492bdeda8a50eb14fd6b4f98e87f8676bf2b78d5d177ba024ff4eaf0", "gpu_name": "NVIDIA H200", "gpu_uuid": "a46c4c44-1b58-f528-27a4-ab44078f0d76", "iterations": 25, "measurement": "cuda_events", "profiler_used": false, "record_type": "environment", "repeats": 3, "rtol": 0.1, "seed": 42, "sglang_commit": "883454397186d15dbca0931d7c42733f7facfc8d", "shared_expert": true, "timestamp_ns": 1784629695309034223, "top_k": 8, "torch_cuda_version": "12.9", "torch_version": "2.9.1+cu129", "warmups": 3}
+[2026-07-21 10:28:15] WARNING fused_moe_triton_config.py:111: Config file not found at /opt/pinned/sglang/python/sglang/srt/layers/moe/fused_moe_triton/configs/triton_3_5_1/E=257,N=128,device_name=NVIDIA_H200,dtype=fp8_w8a8,block_shape=[128, 128].json. Fallback to triton version 3.3.1 and use MoE kernel config from /opt/pinned/sglang/python/sglang/srt/layers/moe/fused_moe_triton/configs/triton_3_3_1/E=257,N=128,device_name=NVIDIA_H200,dtype=fp8_w8a8,block_shape=[128, 128].json. Performance might be sub-optimal!
+{"alpha_config": {"block_m": 8, "block_n": 32, "stages": 4, "warp_n": 8}, "balancedness": 0.8, "m": 8, "max_abs_diff": 3.814697265625e-05, "mean_abs_diff": 2.294778823852539e-06, "passed": true, "record_type": "correctness", "timestamp_ns": 1784629697960868922, "triton_config": {"BLOCK_SIZE_K": 128, "BLOCK_SIZE_M": 16, "BLOCK_SIZE_N": 128, "GROUP_SIZE_M": 32, "num_stages": 4, "num_warps": 4}}
+{"alpha_config": {"block_m": 8, "block_n": 32, "stages": 4, "warp_n": 8}, "backend": "triton", "balancedness": 0.8, "latency_us": 318.56767654418945, "m": 8, "order": ["triton", "alpha_moe"], "record_type": "microbenchmark", "repeat": 1, "timestamp_ns": 1784629697970548444}
+{"alpha_config": {"block_m": 8, "block_n": 32, "stages": 4, "warp_n": 8}, "backend": "alpha_moe", "balancedness": 0.8, "latency_us": 51.67488098144531, "m": 8, "order": ["triton", "alpha_moe"], "record_type": "microbenchmark", "repeat": 1, "timestamp_ns": 1784629697972120061}
+{"alpha_config": {"block_m": 8, "block_n": 32, "stages": 4, "warp_n": 8}, "backend": "alpha_moe", "balancedness": 0.8, "latency_us": 52.04480171203613, "m": 8, "order": ["alpha_moe", "triton"], "record_type": "microbenchmark", "repeat": 2, "timestamp_ns": 1784629697973650345}
+{"alpha_config": {"block_m": 8, "block_n": 32, "stages": 4, "warp_n": 8}, "backend": "triton", "balancedness": 0.8, "latency_us": 306.7366409301758, "m": 8, "order": ["alpha_moe", "triton"], "record_type": "microbenchmark", "repeat": 2, "timestamp_ns": 1784629697982444209}
+{"alpha_config": {"block_m": 8, "block_n": 32, "stages": 4, "warp_n": 8}, "backend": "triton", "balancedness": 0.8, "latency_us": 301.8841552734375, "m": 8, "order": ["triton", "alpha_moe"], "record_type": "microbenchmark", "repeat": 3, "timestamp_ns": 1784629697991100974}
+{"alpha_config": {"block_m": 8, "block_n": 32, "stages": 4, "warp_n": 8}, "backend": "alpha_moe", "balancedness": 0.8, "latency_us": 50.753278732299805, "m": 8, "order": ["triton", "alpha_moe"], "record_type": "microbenchmark", "repeat": 3, "timestamp_ns": 1784629697992612861}
+{"record_type": "summary", "status": "passed", "timestamp_ns": 1784629697992637440}

@@ -1,0 +1,1383 @@
+diff --git a/python/sglang/srt/alpha_moe_config.py b/python/sglang/srt/alpha_moe_config.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..5d46605b8dff27366ac0c4015a54c5102a022257
+--- /dev/null
++++ b/python/sglang/srt/alpha_moe_config.py
+@@ -0,0 +1,72 @@
++from __future__ import annotations
++
++import json
++from functools import lru_cache
++from pathlib import Path
++from typing import Any, Dict
++
++ALPHA_MOE_DEPENDENCY_COMMIT = "0fbed62bdda3702fd5d4b8c497e68746f0304c3a"
++ALPHA_MOE_REQUIRED_CONFIG_KEYS = ("block_m", "block_n", "warp_n", "stages")
++
++
++@lru_cache(maxsize=16)
++def load_alpha_moe_config(config_path: str | None) -> Dict[int, Dict[str, int]]:
++    if not config_path:
++        raise ValueError(
++            "The alpha_moe backend requires --alpha-moe-config pointing to a "
++            "readable Alpha-MoE JSON tuning config."
++        )
++
++    path = Path(config_path)
++    if not path.is_file():
++        raise FileNotFoundError(
++            f"Alpha-MoE config path is not a readable file: {config_path!r}"
++        )
++
++    try:
++        raw_config = json.loads(path.read_text(encoding="utf-8"))
++    except json.JSONDecodeError as exc:
++        raise ValueError(
++            f"Alpha-MoE config must be valid JSON: {config_path!r}"
++        ) from exc
++
++    if not isinstance(raw_config, dict) or not raw_config:
++        raise ValueError("Alpha-MoE config must be a non-empty JSON object.")
++
++    config: Dict[int, Dict[str, int]] = {}
++    for token_count, entry in raw_config.items():
++        try:
++            normalized_token_count = int(token_count)
++        except (TypeError, ValueError) as exc:
++            raise ValueError(
++                f"Alpha-MoE config token-count key must be an integer, got {token_count!r}."
++            ) from exc
++        if normalized_token_count <= 0:
++            raise ValueError(
++                f"Alpha-MoE config token-count key must be positive, got {token_count!r}."
++            )
++        if not isinstance(entry, dict):
++            raise ValueError(
++                f"Alpha-MoE config entry for {token_count!r} must be an object."
++            )
++
++        normalized_entry: Dict[str, int] = {}
++        for key in ALPHA_MOE_REQUIRED_CONFIG_KEYS:
++            value: Any = entry.get(key)
++            if not isinstance(value, int) or value <= 0:
++                raise ValueError(
++                    f"Alpha-MoE config entry for {token_count!r} requires positive "
++                    f"integer {key!r}, got {value!r}."
++                )
++            normalized_entry[key] = value
++        config[normalized_token_count] = normalized_entry
++
++    return config
++
++
++def select_alpha_moe_config(
++    config: Dict[int, Dict[str, int]], num_tokens: int
++) -> Dict[str, int]:
++    if num_tokens <= 0:
++        raise ValueError(f"Alpha-MoE requires a positive token count, got {num_tokens}.")
++    return config[min(config, key=lambda token_count: abs(token_count - num_tokens))]
+diff --git a/python/sglang/srt/layers/moe/fused_moe_triton/layer.py b/python/sglang/srt/layers/moe/fused_moe_triton/layer.py
+index 59ca3f9cce61ce71ccd0df02ee14f22018b8e78e..74bcfdb21bd15066e7ac7a10382a54f5c0f51228 100644
+--- a/python/sglang/srt/layers/moe/fused_moe_triton/layer.py
++++ b/python/sglang/srt/layers/moe/fused_moe_triton/layer.py
+@@ -246,6 +246,7 @@ class FusedMoE(torch.nn.Module):
+             hidden_size = round_up(hidden_size, 256)
+         self.hidden_size = hidden_size
+ 
++        server_args = get_global_server_args()
+         self.moe_runner_config = MoeRunnerConfig(
+             num_experts=num_experts,
+             num_local_experts=self.num_local_experts,
+@@ -265,10 +266,10 @@ class FusedMoE(torch.nn.Module):
+             swiglu_limit=swiglu_limit,
+             is_gated=is_gated,
+             routing_method_type=routing_method_type,
++            alpha_moe_config_path=getattr(server_args, "alpha_moe_config", None),
+         )
+ 
+         self.quant_method: Optional[FusedMoEMethodBase] = None
+-        server_args = get_global_server_args()
+         kt_config = create_kt_config_from_server_args(server_args, layer_id)
+         if kt_config is not None:
+             if quant_config is not None:
+diff --git a/python/sglang/srt/layers/moe/moe_runner/alpha_moe.py b/python/sglang/srt/layers/moe/moe_runner/alpha_moe.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..7b8af40ba848aac1fc1312d3bc4494d0f6248be9
+--- /dev/null
++++ b/python/sglang/srt/layers/moe/moe_runner/alpha_moe.py
+@@ -0,0 +1,576 @@
++from __future__ import annotations
++
++import importlib
++from typing import TYPE_CHECKING, Any, Callable, Optional
++
++import torch
++
++from sglang.srt.alpha_moe_config import (
++    ALPHA_MOE_DEPENDENCY_COMMIT,
++    load_alpha_moe_config,
++    select_alpha_moe_config,
++)
++from sglang.srt.layers.moe.moe_runner.base import (
++    MoeRunnerConfig,
++    MoeRunnerCore,
++    register_fused_func,
++)
++from sglang.srt.layers.moe.moe_runner.triton import (
++    TritonMoeQuantInfo,
++    TritonRunnerInput,
++    TritonRunnerOutput,
++)
++from sglang.srt.layers.moe.utils import MoeRunnerBackend
++
++if TYPE_CHECKING:
++    from sglang.srt.layers.moe.token_dispatcher.standard import (
++        StandardCombineInput,
++        StandardDispatchOutput,
++    )
++    from sglang.srt.layers.moe.topk import StandardTopKOutput
++
++ALPHA_MOE_INSTALL_HINT = (
++    "Install Alpha-MoE from https://github.com/Aleph-Alpha/Alpha-MoE at commit "
++    f"{ALPHA_MOE_DEPENDENCY_COMMIT} with `pip install -e . --no-build-isolation`."
++)
++_ALPHA_MOE_INTERLEAVE_MARKER = "_sglang_alpha_moe_interleave_marker"
++
++
++def _require_alpha_moe_dependency() -> Any:
++    try:
++        utils_module = importlib.import_module("alpha_moe_python.utils")
++        importlib.import_module("alpha_moe")
++    except ImportError as exc:
++        raise RuntimeError(
++            "The alpha_moe backend was explicitly selected, but the external "
++            f"Alpha-MoE dependency is unavailable. {ALPHA_MOE_INSTALL_HINT}"
++        ) from exc
++
++    if not hasattr(utils_module, "interleave_tensor"):
++        raise RuntimeError(
++            "The installed Alpha-MoE dependency does not expose "
++            f"`alpha_moe_python.utils.interleave_tensor`. {ALPHA_MOE_INSTALL_HINT}"
++        )
++
++    if not hasattr(torch.ops, "alpha_moe") or not hasattr(
++        torch.ops.alpha_moe, "fused_moe_w8a8_up_down"
++    ):
++        raise RuntimeError(
++            "The installed Alpha-MoE dependency did not register "
++            f"`torch.ops.alpha_moe.fused_moe_w8a8_up_down`. {ALPHA_MOE_INSTALL_HINT}"
++        )
++
++    return utils_module
++
++
++def _validate_interleave_tensor_shape(
++    tensor: torch.Tensor, rep: int, tensor_name: str
++) -> None:
++    if tensor.ndim != 3:
++        raise ValueError(
++            f"Alpha-MoE expects {tensor_name} to be rank-3, got shape {tuple(tensor.shape)}."
++        )
++    if tensor.shape[1] % (2 * rep) != 0:
++        raise ValueError(
++            f"Alpha-MoE requires {tensor_name}.shape[1] to be divisible by "
++            f"{2 * rep} for rep={rep}, got shape {tuple(tensor.shape)}."
++        )
++
++
++def _tensor_data_ptr(tensor: torch.Tensor) -> int | None:
++    try:
++        return tensor.untyped_storage().data_ptr()
++    except RuntimeError:
++        return None
++
++
++def _make_interleave_marker(param: torch.nn.Parameter) -> dict[str, Any]:
++    return {
++        "param_id": id(param),
++        "data_ptr": _tensor_data_ptr(param),
++        "version": getattr(param, "_version", None),
++        "shape": tuple(param.shape),
++        "dtype": str(param.dtype),
++        "device": str(param.device),
++    }
++
++
++def _validate_interleave_marker(param: torch.Tensor, tensor_name: str) -> None:
++    marker = getattr(param, _ALPHA_MOE_INTERLEAVE_MARKER, None)
++    if marker is None:
++        raise RuntimeError(
++            f"Alpha-MoE requires {tensor_name} to be interleaved during MoE weight "
++            "post-load processing before the first forward."
++        )
++    current = _make_interleave_marker(param)  # type: ignore[arg-type]
++    for key in ("param_id", "data_ptr", "version", "shape", "dtype", "device"):
++        if marker.get(key) != current.get(key):
++            raise RuntimeError(
++                f"Alpha-MoE detected an in-place/runtime update of interleaved "
++                f"{tensor_name}. Runtime weight updates are not supported for "
++                "alpha_moe because re-interleaving an already-mutated tensor cannot "
++                "be proven safe. Reload weights into fresh Parameters instead."
++            )
++
++
++def validate_alpha_moe_interleaved_weights(quant_info: TritonMoeQuantInfo) -> None:
++    _validate_interleave_marker(quant_info.w13_weight, "w13_weight")
++    _validate_interleave_marker(quant_info.w13_scale, "w13_scale")
++
++
++def interleave_alpha_moe_weights(
++    layer: torch.nn.Module,
++    block_shape: Optional[list[int]],
++    interleave_tensor: Optional[Callable[[torch.Tensor, int], torch.Tensor]] = None,
++) -> bool:
++    if list(block_shape or []) != [128, 128]:
++        raise ValueError(
++            "Alpha-MoE requires FP8 block quantization with block_shape [128, 128], "
++            f"got {block_shape!r}."
++        )
++
++    if not hasattr(layer, "w13_weight") or not hasattr(
++        layer, "w13_weight_scale_inv"
++    ):
++        raise ValueError(
++            "Alpha-MoE requires FP8 block-quantized w13_weight and "
++            "w13_weight_scale_inv parameters."
++        )
++
++    w13_weight = layer.w13_weight
++    w13_scale = layer.w13_weight_scale_inv
++    weight_marker = getattr(w13_weight, _ALPHA_MOE_INTERLEAVE_MARKER, None)
++    scale_marker = getattr(w13_scale, _ALPHA_MOE_INTERLEAVE_MARKER, None)
++    if weight_marker is not None or scale_marker is not None:
++        if weight_marker is None or scale_marker is None:
++            raise RuntimeError(
++                "Alpha-MoE found partially marked interleaved weights; refusing to "
++                "continue because the layout state is ambiguous."
++            )
++        _validate_interleave_marker(w13_weight, "w13_weight")
++        _validate_interleave_marker(w13_scale, "w13_weight_scale_inv")
++        return False
++
++    _validate_interleave_tensor_shape(w13_weight, 8, "w13_weight")
++    _validate_interleave_tensor_shape(w13_scale, 1, "w13_weight_scale_inv")
++
++    if interleave_tensor is None:
++        interleave_tensor = _require_alpha_moe_dependency().interleave_tensor
++
++    interleaved_weight = interleave_tensor(w13_weight, 8)
++    interleaved_scale = interleave_tensor(w13_scale, 1)
++
++    layer.w13_weight = torch.nn.Parameter(interleaved_weight, requires_grad=False)
++    layer.w13_weight_scale_inv = torch.nn.Parameter(
++        interleaved_scale, requires_grad=False
++    )
++    if hasattr(w13_scale, "format_ue8m0"):
++        layer.w13_weight_scale_inv.format_ue8m0 = w13_scale.format_ue8m0
++    setattr(
++        layer.w13_weight,
++        _ALPHA_MOE_INTERLEAVE_MARKER,
++        _make_interleave_marker(layer.w13_weight),
++    )
++    setattr(
++        layer.w13_weight_scale_inv,
++        _ALPHA_MOE_INTERLEAVE_MARKER,
++        _make_interleave_marker(layer.w13_weight_scale_inv),
++    )
++    return True
++
++
++def validate_alpha_moe_runner_config(config: MoeRunnerConfig) -> None:
++    if config.params_dtype != torch.bfloat16:
++        raise ValueError(
++            f"Alpha-MoE supports only bfloat16 runner params_dtype, got {config.params_dtype!r}."
++        )
++    if config.activation != "silu":
++        raise ValueError(
++            f"Alpha-MoE supports only silu activation, got {config.activation!r}."
++        )
++    if not config.is_gated:
++        raise ValueError("Alpha-MoE supports only gated MoE layers.")
++    if config.no_combine:
++        raise ValueError("Alpha-MoE does not support no_combine=True.")
++    if config.apply_router_weight_on_input:
++        raise ValueError("Alpha-MoE does not support apply_router_weight_on_input=True.")
++    if config.gemm1_alpha is not None or config.gemm1_clamp_limit is not None:
++        raise ValueError("Alpha-MoE does not support gemm1 alpha/clamp modifiers.")
++    if config.swiglu_limit is not None:
++        raise ValueError("Alpha-MoE does not support swiglu_limit.")
++    if config.num_fused_shared_experts not in (None, 0):
++        raise ValueError("Alpha-MoE does not support fused shared experts.")
++    if (
++        config.num_experts is not None
++        and config.num_local_experts is not None
++        and config.num_experts != config.num_local_experts
++    ):
++        raise ValueError(
++            "Alpha-MoE currently requires expert parallelism size 1 "
++            f"(num_experts == num_local_experts), got {config.num_experts} and "
++            f"{config.num_local_experts}."
++        )
++
++
++def validate_alpha_moe_quant_info(
++    quant_info: TritonMoeQuantInfo,
++    runner_config: MoeRunnerConfig,
++    hidden_states: torch.Tensor,
++    topk_weights: torch.Tensor,
++    topk_ids: torch.Tensor,
++) -> None:
++    validate_alpha_moe_runner_config(runner_config)
++
++    if list(quant_info.block_shape or []) != [128, 128]:
++        raise ValueError(
++            "Alpha-MoE requires FP8 block quantization with block_shape [128, 128], "
++            f"got {quant_info.block_shape!r}."
++        )
++    if not quant_info.use_fp8_w8a8:
++        raise ValueError("Alpha-MoE requires use_fp8_w8a8=True.")
++    if (
++        quant_info.use_int8_w8a8
++        or quant_info.use_int8_w8a16
++        or quant_info.use_int4_w4a16
++    ):
++        raise ValueError("Alpha-MoE does not support INT8/INT4 MoE quantization modes.")
++    if quant_info.per_channel_quant:
++        raise ValueError("Alpha-MoE does not support per-channel MoE quantization.")
++    if quant_info.b13 is not None or quant_info.b2 is not None:
++        raise ValueError("Alpha-MoE does not support MoE expert bias tensors.")
++    if quant_info.w13_scale is None or quant_info.w2_scale is None:
++        raise ValueError("Alpha-MoE requires w13 and w2 FP8 scale tensors.")
++
++    w13 = quant_info.w13_weight
++    w2 = quant_info.w2_weight
++    if hidden_states.ndim != 2:
++        raise ValueError(
++            f"Alpha-MoE expects hidden_states to be rank-2, got {tuple(hidden_states.shape)}."
++        )
++    if hidden_states.dtype != torch.bfloat16:
++        raise ValueError(
++            f"Alpha-MoE supports only bfloat16 hidden_states, got {hidden_states.dtype}."
++        )
++    if not hidden_states.is_cuda:
++        raise RuntimeError("Alpha-MoE requires CUDA hidden_states tensors.")
++    if not hidden_states.is_contiguous():
++        raise ValueError("Alpha-MoE requires contiguous hidden_states.")
++    if hidden_states.shape[1] % 128 != 0:
++        raise ValueError(
++            "Alpha-MoE requires hidden_states.shape[1] to be divisible by 128, "
++            f"got {hidden_states.shape[1]}."
++        )
++    if topk_ids.ndim != 2 or topk_weights.shape != topk_ids.shape:
++        raise ValueError(
++            "Alpha-MoE requires topk_weights and topk_ids to have matching rank-2 "
++            f"shapes, got {tuple(topk_weights.shape)} and {tuple(topk_ids.shape)}."
++        )
++    if topk_weights.dtype != torch.float32:
++        raise ValueError(
++            f"Alpha-MoE requires topk_weights dtype torch.float32, got {topk_weights.dtype}."
++        )
++    if topk_ids.dtype not in (torch.int32, torch.int64):
++        raise ValueError(
++            f"Alpha-MoE requires integer topk_ids dtype int32/int64, got {topk_ids.dtype}."
++        )
++    for tensor_name, tensor in (
++        ("topk_weights", topk_weights),
++        ("topk_ids", topk_ids),
++    ):
++        if not tensor.is_cuda:
++            raise RuntimeError(f"Alpha-MoE requires CUDA {tensor_name} tensors.")
++        if not tensor.is_contiguous():
++            raise ValueError(f"Alpha-MoE requires contiguous {tensor_name}.")
++    if topk_ids.shape[1] <= 0:
++        raise ValueError("Alpha-MoE requires top_k > 0.")
++    if runner_config.top_k is not None and topk_ids.shape[1] != runner_config.top_k:
++        raise ValueError(
++            f"Alpha-MoE top_k mismatch: runner config has {runner_config.top_k}, "
++            f"but topk_ids.shape[1] is {topk_ids.shape[1]}."
++        )
++    if w13.ndim != 3 or w2.ndim != 3:
++        raise ValueError(
++            f"Alpha-MoE expects rank-3 expert weights, got {tuple(w13.shape)} and {tuple(w2.shape)}."
++        )
++    if w13.dtype != torch.float8_e4m3fn or w2.dtype != torch.float8_e4m3fn:
++        raise ValueError(
++            "Alpha-MoE supports only torch.float8_e4m3fn expert weights; "
++            f"got {w13.dtype} and {w2.dtype}."
++        )
++    for tensor_name, tensor in (
++        ("w13_weight", w13),
++        ("w2_weight", w2),
++        ("w13_scale", quant_info.w13_scale),
++        ("w2_scale", quant_info.w2_scale),
++    ):
++        if not tensor.is_cuda:
++            raise RuntimeError(f"Alpha-MoE requires CUDA {tensor_name} tensors.")
++        if not tensor.is_contiguous():
++            raise ValueError(f"Alpha-MoE requires contiguous {tensor_name}.")
++    if quant_info.w13_scale.dtype != torch.float32:
++        raise ValueError(
++            f"Alpha-MoE requires w13_scale dtype torch.float32, got {quant_info.w13_scale.dtype}."
++        )
++    if quant_info.w2_scale.dtype != torch.float32:
++        raise ValueError(
++            f"Alpha-MoE requires w2_scale dtype torch.float32, got {quant_info.w2_scale.dtype}."
++        )
++    if quant_info.a13_scale is not None or quant_info.a2_scale is not None:
++        raise ValueError(
++            "Alpha-MoE does not support precomputed/static MoE activation scales; "
++            "it dynamically quantizes bfloat16 hidden_states each forward."
++        )
++    if runner_config.num_local_experts is not None and w13.shape[0] != int(
++        runner_config.num_local_experts
++    ):
++        raise ValueError(
++            f"Alpha-MoE num_local_experts mismatch: config has "
++            f"{runner_config.num_local_experts}, but w13 has {w13.shape[0]} experts."
++        )
++    if w13.shape[0] != w2.shape[0]:
++        raise ValueError(
++            f"Alpha-MoE requires w13 and w2 to have the same expert count, got "
++            f"{w13.shape[0]} and {w2.shape[0]}."
++        )
++    if w13.shape[2] != hidden_states.shape[1] or w2.shape[1] != hidden_states.shape[1]:
++        raise ValueError(
++            "Alpha-MoE weight dimensions do not match hidden size: "
++            f"hidden={hidden_states.shape[1]}, w13={tuple(w13.shape)}, w2={tuple(w2.shape)}."
++        )
++    if w13.shape[1] != 2 * w2.shape[2]:
++        raise ValueError(
++            f"Alpha-MoE requires combined gate/up dimension to equal 2 * down K, "
++            f"got w13.shape[1]={w13.shape[1]} and w2.shape[2]={w2.shape[2]}."
++        )
++    if w13.shape[1] % 16 != 0:
++        raise ValueError(
++            f"Alpha-MoE requires w13.shape[1] divisible by 16 for gate/up "
++            f"interleave rep=8, got {w13.shape[1]}."
++        )
++    expected_w13_scale_shape = (
++        w13.shape[0],
++        (w13.shape[1] + 127) // 128,
++        (w13.shape[2] + 127) // 128,
++    )
++    expected_w2_scale_shape = (
++        w2.shape[0],
++        (w2.shape[1] + 127) // 128,
++        (w2.shape[2] + 127) // 128,
++    )
++    if tuple(quant_info.w13_scale.shape) != expected_w13_scale_shape:
++        raise ValueError(
++            f"Alpha-MoE w13_scale shape must be {expected_w13_scale_shape}, "
++            f"got {tuple(quant_info.w13_scale.shape)}."
++        )
++    if tuple(quant_info.w2_scale.shape) != expected_w2_scale_shape:
++        raise ValueError(
++            f"Alpha-MoE w2_scale shape must be {expected_w2_scale_shape}, "
++            f"got {tuple(quant_info.w2_scale.shape)}."
++        )
++    validate_alpha_moe_interleaved_weights(quant_info)
++
++
++def _validate_alpha_moe_device(hidden_states: torch.Tensor) -> None:
++    if not hidden_states.is_cuda:
++        raise RuntimeError("Alpha-MoE requires CUDA hidden_states tensors.")
++
++    from sglang.srt.utils import is_sm90_supported
++
++    if not is_sm90_supported():
++        raise RuntimeError("Alpha-MoE currently supports CUDA SM90/Hopper GPUs only.")
++
++
++class AlphaMoeRunnerCore(MoeRunnerCore):
++    def __init__(self, config: MoeRunnerConfig):
++        super().__init__(config)
++        validate_alpha_moe_runner_config(config)
++        load_alpha_moe_config(config.alpha_moe_config_path)
++
++    def run(
++        self,
++        runner_input: TritonRunnerInput,
++        quant_info: TritonMoeQuantInfo,
++        running_state: dict,
++        hooks: Optional[Any] = None,
++    ) -> TritonRunnerOutput:
++        if hooks is not None:
++            raise NotImplementedError("Alpha-MoE does not support LoRA hooks.")
++
++        from sglang.srt.layers.moe.topk import StandardTopKOutput
++
++        validate_alpha_moe_quant_info(
++            quant_info,
++            self.config,
++            runner_input.hidden_states,
++            runner_input.topk_weights,
++            runner_input.topk_ids,
++        )
++        out_hidden_states = alpha_moe_fused_moe(
++            runner_input.hidden_states,
++            quant_info.w13_weight,
++            quant_info.w2_weight,
++            StandardTopKOutput(runner_input.topk_weights, runner_input.topk_ids, None),
++            self.config,
++            quant_info.w13_scale,
++            quant_info.w2_scale,
++            inplace=self.config.inplace,
++        )
++        return TritonRunnerOutput(hidden_states=out_hidden_states)
++
++    def run_from_dispatch(
++        self,
++        dispatch_output: StandardDispatchOutput,
++        quant_info: TritonMoeQuantInfo,
++        runner_config: MoeRunnerConfig,
++        hooks: Optional[Any] = None,
++    ) -> StandardCombineInput:
++        if hooks is not None:
++            raise NotImplementedError("Alpha-MoE does not support LoRA hooks.")
++
++        from sglang.srt.layers.moe.token_dispatcher.standard import StandardCombineInput
++        from sglang.srt.layers.moe.topk import TopKOutputChecker
++
++        if not TopKOutputChecker.format_is_standard(dispatch_output.topk_output):
++            raise ValueError("Alpha-MoE requires standard top-k output format.")
++
++        validate_alpha_moe_quant_info(
++            quant_info,
++            runner_config,
++            dispatch_output.hidden_states,
++            dispatch_output.topk_output.topk_weights,
++            dispatch_output.topk_output.topk_ids,
++        )
++        output = alpha_moe_fused_moe(
++            hidden_states=dispatch_output.hidden_states,
++            w1=quant_info.w13_weight,
++            w2=quant_info.w2_weight,
++            topk_output=dispatch_output.topk_output,
++            moe_runner_config=runner_config,
++            w1_scale=quant_info.w13_scale,
++            w2_scale=quant_info.w2_scale,
++            inplace=runner_config.inplace,
++        )
++        return StandardCombineInput(hidden_states=output)
++
++    @property
++    def runner_backend(self) -> MoeRunnerBackend:
++        return MoeRunnerBackend.ALPHA_MOE
++
++
++def alpha_moe_fused_moe(
++    hidden_states: torch.Tensor,
++    w1: torch.Tensor,
++    w2: torch.Tensor,
++    topk_output: StandardTopKOutput,
++    moe_runner_config: MoeRunnerConfig,
++    w1_scale: Optional[torch.Tensor] = None,
++    w2_scale: Optional[torch.Tensor] = None,
++    inplace: bool = False,
++) -> torch.Tensor:
++    _validate_alpha_moe_device(hidden_states)
++    _require_alpha_moe_dependency()
++
++    from sglang.srt.layers.moe.moe_runner.triton_utils import moe_align_block_size
++    from sglang.srt.layers.quantization.fp8_kernel import (
++        sglang_per_token_group_quant_fp8,
++    )
++
++    topk_weights, topk_ids, _ = topk_output
++    num_tokens = hidden_states.shape[0]
++    num_experts = w1.shape[0]
++    topk = topk_ids.shape[1]
++
++    alpha_config = load_alpha_moe_config(moe_runner_config.alpha_moe_config_path)
++    local_conf = select_alpha_moe_config(alpha_config, num_tokens)
++    block_m = local_conf["block_m"]
++    block_n = local_conf["block_n"]
++    warp_n = local_conf["warp_n"]
++    stages = local_conf["stages"]
++
++    quantized_hidden_states, hidden_states_scale = sglang_per_token_group_quant_fp8(
++        hidden_states, 128
++    )
++    if hidden_states_scale.dtype != torch.float32:
++        raise ValueError(
++            f"Alpha-MoE activation scale must be torch.float32, got {hidden_states_scale.dtype}."
++        )
++    if not hidden_states_scale.is_cuda:
++        raise RuntimeError("Alpha-MoE requires CUDA activation scale tensors.")
++    if not hidden_states_scale.is_contiguous():
++        raise ValueError("Alpha-MoE requires contiguous activation scale tensors.")
++    out = hidden_states.zero_() if inplace else torch.zeros_like(hidden_states)
++    sorted_token_ids, expert_ids, num_tokens_post_padded = moe_align_block_size(
++        topk_ids, block_m, num_experts
++    )
++    for tensor_name, tensor in (
++        ("sorted_token_ids", sorted_token_ids),
++        ("expert_ids", expert_ids),
++        ("num_tokens_post_padded", num_tokens_post_padded),
++        ("out", out),
++    ):
++        if not tensor.is_cuda:
++            raise RuntimeError(f"Alpha-MoE requires CUDA {tensor_name} tensors.")
++        if not tensor.is_contiguous():
++            raise ValueError(f"Alpha-MoE requires contiguous {tensor_name}.")
++    if (
++        sorted_token_ids.dtype != torch.int32
++        or expert_ids.dtype != torch.int32
++        or num_tokens_post_padded.dtype != torch.int32
++    ):
++        raise ValueError("Alpha-MoE aligned routing tensors must use torch.int32.")
++    if out.dtype != torch.bfloat16:
++        raise ValueError(f"Alpha-MoE output tensor must be bfloat16, got {out.dtype}.")
++    routed_scaling_factor = moe_runner_config.routed_scaling_factor or 1.0
++
++    torch.ops.alpha_moe.fused_moe_w8a8_up_down(
++        quantized_hidden_states,
++        hidden_states_scale,
++        w1,
++        w1_scale,
++        w2,
++        w2_scale,
++        sorted_token_ids,
++        expert_ids,
++        num_tokens_post_padded,
++        topk_weights,
++        out,
++        topk,
++        block_m,
++        block_n,
++        warp_n,
++        stages,
++        routed_scaling_factor,
++    )
++    return out
++
++
++@register_fused_func("none", "alpha_moe")
++def fused_experts_none_to_alpha_moe(
++    dispatch_output: StandardDispatchOutput,
++    quant_info: TritonMoeQuantInfo,
++    runner_config: MoeRunnerConfig,
++) -> StandardCombineInput:
++    from sglang.srt.layers.moe.token_dispatcher.standard import StandardCombineInput
++    from sglang.srt.layers.moe.topk import TopKOutputChecker
++
++    if not TopKOutputChecker.format_is_standard(dispatch_output.topk_output):
++        raise ValueError("Alpha-MoE requires standard top-k output format.")
++
++    validate_alpha_moe_quant_info(
++        quant_info,
++        runner_config,
++        dispatch_output.hidden_states,
++        dispatch_output.topk_output.topk_weights,
++        dispatch_output.topk_output.topk_ids,
++    )
++    output = alpha_moe_fused_moe(
++        hidden_states=dispatch_output.hidden_states,
++        w1=quant_info.w13_weight,
++        w2=quant_info.w2_weight,
++        topk_output=dispatch_output.topk_output,
++        moe_runner_config=runner_config,
++        w1_scale=quant_info.w13_scale,
++        w2_scale=quant_info.w2_scale,
++        inplace=runner_config.inplace,
++    )
++    return StandardCombineInput(hidden_states=output)
+diff --git a/python/sglang/srt/layers/moe/moe_runner/base.py b/python/sglang/srt/layers/moe/moe_runner/base.py
+index 6363a4de81e40d6dd05e7f5baf948e6f7c88fcf2..f0854a7d2f7ab2f3ebaaac25ed7f8008f7db6ddf 100644
+--- a/python/sglang/srt/layers/moe/moe_runner/base.py
++++ b/python/sglang/srt/layers/moe/moe_runner/base.py
+@@ -65,6 +65,7 @@ class MoeRunnerConfig:
+     gemm1_alpha: Optional[float] = None
+     gemm1_clamp_limit: Optional[float] = None
+     swiglu_limit: Optional[float] = None
++    alpha_moe_config_path: Optional[str] = None
+ 
+ 
+ @dataclass
+diff --git a/python/sglang/srt/layers/moe/moe_runner/runner.py b/python/sglang/srt/layers/moe/moe_runner/runner.py
+index 1e4aa56d3d7ed92b65fd960c92ece92cc0eba5fd..dd0941ecb2efbfb53018c891eea865a68d2d0e73 100644
+--- a/python/sglang/srt/layers/moe/moe_runner/runner.py
++++ b/python/sglang/srt/layers/moe/moe_runner/runner.py
+@@ -43,6 +43,16 @@ class MoeRunner:
+             self.runner_core = TritonKernelsRunnerCore(config)
+         elif runner_backend.is_deep_gemm():
+             self.runner_core = DeepGemmRunnerCore(config)
++        elif runner_backend.is_alpha_moe():
++            if lora_enabled:
++                raise NotImplementedError("Alpha-MoE does not support LoRA MoE runners.")
++            if not get_moe_a2a_backend().is_none():
++                raise NotImplementedError(
++                    "Alpha-MoE supports only --moe-a2a-backend none."
++                )
++            from sglang.srt.layers.moe.moe_runner.alpha_moe import AlphaMoeRunnerCore
++
++            self.runner_core = AlphaMoeRunnerCore(config)
+         elif runner_backend.is_aiter():
+             from sglang.srt.layers.moe.moe_runner.aiter import AiterRunnerCore
+ 
+diff --git a/python/sglang/srt/layers/moe/utils.py b/python/sglang/srt/layers/moe/utils.py
+index c6ac46ee8c9d17f980d7516957b7468299098656..b08f2e80211e0e7e6f44665381c4c26baff7eb91 100644
+--- a/python/sglang/srt/layers/moe/utils.py
++++ b/python/sglang/srt/layers/moe/utils.py
+@@ -98,6 +98,7 @@ class MoeRunnerBackend(Enum):
+     CUTLASS = "cutlass"
+     MARLIN = "marlin"
+     AITER = "aiter"
++    ALPHA_MOE = "alpha_moe"
+ 
+     def is_auto(self):
+         return self == MoeRunnerBackend.AUTO
+@@ -135,6 +136,9 @@ class MoeRunnerBackend(Enum):
+     def is_aiter(self):
+         return self == MoeRunnerBackend.AITER
+ 
++    def is_alpha_moe(self):
++        return self == MoeRunnerBackend.ALPHA_MOE
++
+ 
+ class DeepEPMode(Enum):
+ 
+diff --git a/python/sglang/srt/layers/quantization/fp8.py b/python/sglang/srt/layers/quantization/fp8.py
+index 6903104ac5fe87f146939effef4273110b3e7553..ab6d82acc288b5593fad73ced4004c7b13c34c7f 100644
+--- a/python/sglang/srt/layers/quantization/fp8.py
++++ b/python/sglang/srt/layers/quantization/fp8.py
+@@ -871,6 +871,37 @@ class Fp8MoEMethod(FusedMoEMethodBase):
+             )
+         return False
+ 
++    def is_alpha_moe_runner_backend_enabled(self) -> bool:
++        runner = getattr(self, "runner", None)
++        return runner is not None and runner.runner_backend.is_alpha_moe()
++
++    def _validate_alpha_moe_fp8_path(self) -> None:
++        if _is_hip or _is_fp8_fnuz or _use_aiter or _use_hip_int4:
++            raise RuntimeError(
++                "Alpha-MoE supports only CUDA e4m3fn FP8 block quantization; "
++                "HIP/FNUZ/AITER/INT4 paths are not supported."
++            )
++        if not _is_cuda:
++            raise RuntimeError("Alpha-MoE requires CUDA FP8 MoE weights.")
++        if self.is_fp4_expert:
++            raise ValueError("Alpha-MoE does not support FP4 expert weights.")
++        if self.use_mxfp8:
++            raise ValueError("Alpha-MoE does not support MXFP8 quantization.")
++        if not self.block_quant:
++            raise ValueError("Alpha-MoE requires FP8 block quantization.")
++        if self.quant_config.weight_block_size is None:
++            raise ValueError(
++                "Alpha-MoE requires FP8 block quantization with weight_block_size "
++                "[128, 128]."
++            )
++        if list(self.quant_config.weight_block_size or []) != [128, 128]:
++            raise ValueError(
++                "Alpha-MoE requires FP8 block quantization with block_shape "
++                f"[128, 128], got {self.quant_config.weight_block_size!r}."
++            )
++        if not is_sm90_supported():
++            raise RuntimeError("Alpha-MoE currently supports CUDA SM90/Hopper GPUs only.")
++
+     def create_weights(
+         self,
+         layer: Module,
+@@ -1541,7 +1572,17 @@ class Fp8MoEMethod(FusedMoEMethodBase):
+             align_mxfp8_moe_weights_for_flashinfer_trtllm(layer)
+ 
+     def process_weights_after_loading(self, layer: Module) -> None:
+-        if _is_hip and _use_hip_int4:
++        if self.is_alpha_moe_runner_backend_enabled():
++            self._validate_alpha_moe_fp8_path()
++            self.process_weights_after_loading_block_quant(layer)
++
++            from sglang.srt.layers.moe.moe_runner.alpha_moe import (
++                interleave_alpha_moe_weights,
++            )
++
++            interleave_alpha_moe_weights(layer, self.quant_config.weight_block_size)
++
++        elif _is_hip and _use_hip_int4:
+             self.process_weights_hip_int4(layer)
+ 
+         elif self.block_quant:
+@@ -1770,8 +1811,11 @@ class Fp8MoEMethod(FusedMoEMethodBase):
+             or moe_runner_backend.is_aiter()
+             or moe_runner_backend.is_flashinfer_trtllm()
+             or moe_runner_backend.is_flashinfer_trtllm_routed()
++            or moe_runner_backend.is_alpha_moe()
+         ):
+             self.runner = MoeRunner(moe_runner_backend, moe_runner_config)
++            if self.runner.runner_backend.is_alpha_moe():
++                self._validate_alpha_moe_fp8_path()
+         else:
+             # TODO(cwan): refactor other backends
+             pass
+@@ -1987,7 +2031,10 @@ class Fp8MoEMethod(FusedMoEMethodBase):
+                 ),
+                 activation_type=activation_type,
+             )
+-        elif self.runner.runner_backend.is_triton():
++        elif (
++            self.runner.runner_backend.is_triton()
++            or self.runner.runner_backend.is_alpha_moe()
++        ):
+             quant_info = self.get_triton_quant_info(layer)
+         else:
+             raise NotImplementedError(
+diff --git a/python/sglang/srt/server_args.py b/python/sglang/srt/server_args.py
+index 6cf1314e5cb1e4622b9459f01251684d6c29701c..322c5b1723e1dedad8e37e87eba7d8186857095d 100644
+--- a/python/sglang/srt/server_args.py
++++ b/python/sglang/srt/server_args.py
+@@ -30,6 +30,7 @@ from functools import cached_property
+ from typing import Any, Callable, Dict, List, Literal, Optional, Union
+ 
+ from sglang.jit_kernel.kv_canary.consts import RealKvHashMode
++from sglang.srt.alpha_moe_config import load_alpha_moe_config
+ from sglang.srt.arg_groups.argparse_actions import (
+     DeprecatedAction,
+     DeprecatedAliasStoreAction,
+@@ -224,6 +225,7 @@ MOE_RUNNER_BACKEND_CHOICES = [
+     "cutlass",
+     "aiter",
+     "marlin",
++    "alpha_moe",
+ ]
+ 
+ MOE_A2A_BACKEND_CHOICES = [
+@@ -631,6 +633,7 @@ class ServerArgs:
+         "megamoe",
+     ] = "none"
+     moe_runner_backend: str = "auto"
++    alpha_moe_config: Optional[str] = None
+     flashinfer_mxfp4_moe_precision: Literal["default", "bf16"] = "default"
+     enable_flashinfer_allreduce_fusion: bool = False
+     enforce_disable_flashinfer_allreduce_fusion: bool = False
+@@ -1028,6 +1031,9 @@ class ServerArgs:
+         # Handle any other necessary validations.
+         self._handle_other_validations()
+ 
++        # Re-check alpha_moe after all topology-mutating hooks have run.
++        self._revalidate_alpha_moe_topology()
++
+     def _maybe_download_model_for_runai(self):
+         if is_runai_obj_uri(self.model_path):
+             ObjectStorageModel.download_and_get_path(self.model_path)
+@@ -3269,8 +3275,65 @@ class ServerArgs:
+                 self.enable_dp_attention
+             ), "Please enable dp attention when setting enable_dp_lm_head. "
+ 
++    def _validate_alpha_moe_kernel_config(self):
++        load_alpha_moe_config(self.alpha_moe_config)
++
++        if self.moe_a2a_backend != "none":
++            raise ValueError(
++                "Alpha-MoE supports only --moe-a2a-backend none, "
++                f"got {self.moe_a2a_backend!r}."
++            )
++        if self.speculative_moe_runner_backend == "alpha_moe":
++            raise ValueError("Alpha-MoE is not supported as a speculative MoE backend.")
++        if self.speculative_algorithm is not None:
++            raise ValueError(
++                "Alpha-MoE is not supported with speculative decoding. "
++                "Use a non-alpha MoE runner for speculative mode."
++            )
++        if self.device != "cuda":
++            raise ValueError(
++                f"Alpha-MoE requires --device cuda, got {self.device!r}."
++            )
++        if self.ep_size != 1:
++            raise ValueError(
++                "Alpha-MoE currently requires expert parallelism size 1 "
++                f"(--ep-size 1), got {self.ep_size}."
++            )
++        if not is_cuda() or not is_sm90_supported():
++            raise RuntimeError("Alpha-MoE currently supports CUDA SM90/Hopper GPUs only.")
++        if self.quantization is not None and self.quantization != "fp8":
++            raise ValueError(
++                "Alpha-MoE requires FP8 MoE quantization; set --quantization fp8 "
++                f"or use a checkpoint detected as fp8. Got {self.quantization!r}."
++            )
++        from sglang.srt.layers.moe.moe_runner.alpha_moe import (
++            _require_alpha_moe_dependency,
++        )
++
++        _require_alpha_moe_dependency()
++
++    def _revalidate_alpha_moe_topology(self):
++        if self.moe_runner_backend != "alpha_moe":
++            return
++        if self.moe_a2a_backend != "none":
++            raise ValueError(
++                "Alpha-MoE supports only --moe-a2a-backend none after backend "
++                f"normalization, got {self.moe_a2a_backend!r}."
++            )
++        if self.ep_size != 1:
++            raise ValueError(
++                "Alpha-MoE currently requires expert parallelism size 1 "
++                f"(--ep-size 1) after backend normalization, got {self.ep_size}."
++            )
++
+     def _handle_moe_kernel_config(self):
+-        if self.quantization == "mxfp8":
++        if self.speculative_moe_runner_backend == "alpha_moe":
++            raise ValueError("Alpha-MoE is not supported as a speculative MoE backend.")
++
++        if self.moe_runner_backend == "alpha_moe":
++            self._validate_alpha_moe_kernel_config()
++
++        elif self.quantization == "mxfp8":
+             if self.moe_runner_backend == "auto":
+                 self.moe_runner_backend = "flashinfer_trtllm"
+             elif self.moe_runner_backend not in [
+@@ -5934,6 +5997,15 @@ class ServerArgs:
+             default=ServerArgs.moe_runner_backend,
+             help="Choose the runner backend for MoE.",
+         )
++        parser.add_argument(
++            "--alpha-moe-config",
++            type=str,
++            default=ServerArgs.alpha_moe_config,
++            help="Path to an Alpha-MoE JSON tuning config. Required when "
++            "--moe-runner-backend=alpha_moe is selected. Runtime weight "
++            "updates/hot reload are not supported for alpha_moe; restart "
++            "with freshly loaded weights instead.",
++        )
+         parser.add_argument(
+             "--flashinfer-mxfp4-moe-precision",
+             type=str,
+diff --git a/test/registered/unit/layers/test_alpha_moe_backend.py b/test/registered/unit/layers/test_alpha_moe_backend.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..a04637a34ff0807edba714703fcc966a6795d563
+--- /dev/null
++++ b/test/registered/unit/layers/test_alpha_moe_backend.py
+@@ -0,0 +1,432 @@
++import argparse
++import json
++import os
++import subprocess
++import sys
++import unittest
++from pathlib import Path
++from types import SimpleNamespace
++from unittest.mock import MagicMock, patch
++
++import torch
++
++from sglang.srt.alpha_moe_config import (
++    ALPHA_MOE_DEPENDENCY_COMMIT,
++    load_alpha_moe_config,
++)
++from sglang.srt.layers.moe import MoeRunnerBackend, MoeRunnerConfig
++from sglang.srt.layers.moe.moe_runner import alpha_moe
++from sglang.srt.layers.moe.moe_runner.triton import TritonMoeQuantInfo
++from sglang.srt.layers.quantization.fp8 import Fp8MoEMethod
++from sglang.srt.server_args import MOE_RUNNER_BACKEND_CHOICES, ServerArgs
++from sglang.test.ci.ci_register import register_cpu_ci
++
++register_cpu_ci(est_time=3, suite="base-a-test-cpu")
++
++
++class _FakeTensor:
++    def __init__(self, shape, dtype, is_cuda=True, contiguous=True):
++        self.shape = shape
++        self.dtype = dtype
++        self.is_cuda = is_cuda
++        self.ndim = len(shape)
++        self._contiguous = contiguous
++
++    def is_contiguous(self):
++        return self._contiguous
++
++
++class TestAlphaMoeBackend(unittest.TestCase):
++    def _write_config(self, name: str, payload: object) -> Path:
++        path = Path(__file__).with_name(name)
++        path.write_text(json.dumps(payload), encoding="utf-8")
++        self.addCleanup(lambda: path.unlink() if path.exists() else None)
++        return path
++
++    def _make_local_model_dir(self, name: str) -> Path:
++        path = Path(__file__).with_name(name)
++        path.mkdir(exist_ok=True)
++        self.addCleanup(lambda: path.rmdir() if path.exists() else None)
++        return path
++
++    def test_default_and_triton_do_not_import_external_alpha_moe(self):
++        repo_root = Path(__file__).resolve().parents[4]
++        model_dir = self._make_local_model_dir(".alpha_moe_triton_model")
++        env = os.environ.copy()
++        env["PYTHONPATH"] = str(repo_root / "python")
++        script = f"""
++import json
++import sys
++import argparse
++from sglang.srt.server_args import ServerArgs
++
++def _post_init_for_triton_smoke(self):
++    self._handle_moe_kernel_config()
++    self._revalidate_alpha_moe_topology()
++
++ServerArgs.__post_init__ = _post_init_for_triton_smoke
++parser = argparse.ArgumentParser()
++ServerArgs.add_cli_args(parser)
++args = parser.parse_args([
++    "--model", r"{model_dir}",
++    "--moe-runner-backend", "triton",
++])
++server_args = ServerArgs.from_cli_args(args)
++bad = [
++    name
++    for name in sys.modules
++    if name == "alpha_moe"
++    or name.startswith("alpha_moe_python")
++    or name == "sglang.srt.layers.moe.moe_runner.alpha_moe"
++]
++print(json.dumps({"backend": server_args.moe_runner_backend, "bad": bad}))
++raise SystemExit(1 if bad or server_args.moe_runner_backend != "triton" else 0)
++"""
++        result = subprocess.run(
++            [sys.executable, "-c", script],
++            cwd=repo_root,
++            env=env,
++            text=True,
++            capture_output=True,
++            check=False,
++        )
++        self.assertEqual(
++            result.returncode,
++            0,
++            msg=f"stdout={result.stdout}\nstderr={result.stderr}",
++        )
++
++    def test_alpha_cli_traverses_validation_chain_in_subprocess(self):
++        repo_root = Path(__file__).resolve().parents[4]
++        model_dir = self._make_local_model_dir(".alpha_moe_alpha_model")
++        config_path = self._write_config(
++            ".alpha_moe_subprocess_config.json",
++            {"1": {"block_m": 8, "block_n": 32, "warp_n": 8, "stages": 4}},
++        )
++        env = os.environ.copy()
++        env["PYTHONPATH"] = str(repo_root / "python")
++        script = f"""
++import argparse
++import json
++import sglang.srt.server_args as server_args_module
++from sglang.srt.server_args import ServerArgs
++from sglang.srt.layers.moe.moe_runner import alpha_moe
++
++dependency_checks = []
++
++def _fake_dependency_check():
++    dependency_checks.append("called")
++
++def _post_init_for_alpha_smoke(self):
++    self._handle_moe_kernel_config()
++    self._revalidate_alpha_moe_topology()
++
++alpha_moe._require_alpha_moe_dependency = _fake_dependency_check
++server_args_module.is_cuda = lambda: True
++server_args_module.is_sm90_supported = lambda: True
++ServerArgs.__post_init__ = _post_init_for_alpha_smoke
++
++parser = argparse.ArgumentParser()
++ServerArgs.add_cli_args(parser)
++args = parser.parse_args([
++    "--model", r"{model_dir}",
++    "--device", "cuda",
++    "--moe-runner-backend", "alpha_moe",
++    "--alpha-moe-config", r"{config_path}",
++])
++server_args = ServerArgs.from_cli_args(args)
++print(json.dumps({{
++    "backend": server_args.moe_runner_backend,
++    "dependency_checks": dependency_checks,
++    "config": server_args.alpha_moe_config,
++}}))
++raise SystemExit(
++    0
++    if server_args.moe_runner_backend == "alpha_moe"
++    and dependency_checks == ["called"]
++    else 1
++)
++"""
++        result = subprocess.run(
++            [sys.executable, "-c", script],
++            cwd=repo_root,
++            env=env,
++            text=True,
++            capture_output=True,
++            check=False,
++        )
++        self.assertEqual(
++            result.returncode,
++            0,
++            msg=f"stdout={result.stdout}\nstderr={result.stderr}",
++        )
++
++    def test_alpha_cli_choice_and_config_path_plumbing(self):
++        config_path = self._write_config(
++            ".alpha_moe_valid_config.json",
++            {"1": {"block_m": 8, "block_n": 32, "warp_n": 8, "stages": 4}},
++        )
++
++        parser = argparse.ArgumentParser()
++        ServerArgs.add_cli_args(parser)
++        args = parser.parse_args(
++            [
++                "--model",
++                "dummy",
++                "--moe-runner-backend",
++                "alpha_moe",
++                "--alpha-moe-config",
++                str(config_path),
++            ]
++        )
++        server_args = ServerArgs.from_cli_args(args)
++
++        self.assertIn("alpha_moe", MOE_RUNNER_BACKEND_CHOICES)
++        self.assertTrue(MoeRunnerBackend("alpha_moe").is_alpha_moe())
++        self.assertEqual(server_args.moe_runner_backend, "alpha_moe")
++        self.assertEqual(server_args.alpha_moe_config, str(config_path))
++
++    def test_missing_dependency_and_malformed_config_fail_explicitly(self):
++        with self.assertRaisesRegex(ValueError, "--alpha-moe-config"):
++            load_alpha_moe_config(None)
++
++        malformed_path = self._write_config(".alpha_moe_bad_config.json", ["bad"])
++        with self.assertRaisesRegex(ValueError, "non-empty JSON object"):
++            load_alpha_moe_config(str(malformed_path))
++
++        def reject_external_alpha_moe(name, *args, **kwargs):
++            if name == "alpha_moe" or name.startswith("alpha_moe_python"):
++                raise ModuleNotFoundError(name)
++            return __import__(name, fromlist=["*"])
++
++        with patch.object(
++            alpha_moe.importlib, "import_module", side_effect=reject_external_alpha_moe
++        ):
++            with self.assertRaisesRegex(
++                RuntimeError, f"Alpha-MoE.*{ALPHA_MOE_DEPENDENCY_COMMIT}"
++            ):
++                alpha_moe._require_alpha_moe_dependency()
++
++    def test_unsupported_block_shape_and_modes_fail_without_fallback(self):
++        hidden_states = torch.zeros((2, 128), dtype=torch.bfloat16)
++        topk_ids = torch.zeros((2, 2), dtype=torch.int64)
++        topk_weights = torch.ones((2, 2), dtype=torch.float32)
++        quant_info = TritonMoeQuantInfo(
++            w13_weight=torch.zeros((2, 16, 128)),
++            w2_weight=torch.zeros((2, 128, 8)),
++            use_fp8_w8a8=True,
++            w13_scale=torch.ones((2, 2, 1)),
++            w2_scale=torch.ones((2, 1, 1)),
++            block_shape=[64, 128],
++        )
++
++        with self.assertRaisesRegex(ValueError, "block_shape \\[128, 128\\]"):
++            alpha_moe.validate_alpha_moe_quant_info(
++                quant_info,
++                MoeRunnerConfig(top_k=2, params_dtype=torch.bfloat16),
++                hidden_states,
++                topk_weights,
++                topk_ids,
++            )
++
++        quant_info.block_shape = [128, 128]
++        with self.assertRaisesRegex(ValueError, "no_combine=True"):
++            alpha_moe.validate_alpha_moe_quant_info(
++                quant_info,
++                MoeRunnerConfig(
++                    top_k=2, params_dtype=torch.bfloat16, no_combine=True
++                ),
++                hidden_states,
++                topk_weights,
++                topk_ids,
++            )
++
++    def test_runner_config_and_forward_dtype_failures_are_explicit(self):
++        with self.assertRaisesRegex(ValueError, "params_dtype"):
++            alpha_moe.validate_alpha_moe_runner_config(MoeRunnerConfig())
++        with self.assertRaisesRegex(ValueError, "expert parallelism size 1"):
++            alpha_moe.validate_alpha_moe_runner_config(
++                MoeRunnerConfig(
++                    params_dtype=torch.bfloat16,
++                    num_experts=4,
++                    num_local_experts=2,
++                )
++            )
++
++        base_quant_info = TritonMoeQuantInfo(
++            w13_weight=_FakeTensor((2, 16, 128), torch.float8_e4m3fn),
++            w2_weight=_FakeTensor((2, 128, 8), torch.float8_e4m3fn),
++            use_fp8_w8a8=True,
++            w13_scale=_FakeTensor((2, 1, 1), torch.float32),
++            w2_scale=_FakeTensor((2, 1, 1), torch.float32),
++            block_shape=[128, 128],
++        )
++        runner_config = MoeRunnerConfig(top_k=2, params_dtype=torch.bfloat16)
++        hidden_states = _FakeTensor((2, 128), torch.bfloat16)
++        topk_ids = _FakeTensor((2, 2), torch.int64)
++
++        with self.assertRaisesRegex(ValueError, "topk_weights dtype"):
++            alpha_moe.validate_alpha_moe_quant_info(
++                base_quant_info,
++                runner_config,
++                hidden_states,
++                _FakeTensor((2, 2), torch.float16),
++                topk_ids,
++            )
++
++        bad_weight_quant_info = TritonMoeQuantInfo(
++            w13_weight=_FakeTensor((2, 16, 128), torch.int8),
++            w2_weight=_FakeTensor((2, 128, 8), torch.float8_e4m3fn),
++            use_fp8_w8a8=True,
++            w13_scale=_FakeTensor((2, 1, 1), torch.float32),
++            w2_scale=_FakeTensor((2, 1, 1), torch.float32),
++            block_shape=[128, 128],
++        )
++        with self.assertRaisesRegex(ValueError, "float8_e4m3fn"):
++            alpha_moe.validate_alpha_moe_quant_info(
++                bad_weight_quant_info,
++                runner_config,
++                hidden_states,
++                _FakeTensor((2, 2), torch.float32),
++                topk_ids,
++            )
++
++        bad_scale_quant_info = TritonMoeQuantInfo(
++            w13_weight=_FakeTensor((2, 16, 128), torch.float8_e4m3fn),
++            w2_weight=_FakeTensor((2, 128, 8), torch.float8_e4m3fn),
++            use_fp8_w8a8=True,
++            w13_scale=_FakeTensor((2, 1, 1), torch.float16),
++            w2_scale=_FakeTensor((2, 1, 1), torch.float32),
++            block_shape=[128, 128],
++        )
++        with self.assertRaisesRegex(ValueError, "w13_scale dtype"):
++            alpha_moe.validate_alpha_moe_quant_info(
++                bad_scale_quant_info,
++                runner_config,
++                hidden_states,
++                _FakeTensor((2, 2), torch.float32),
++                topk_ids,
++            )
++
++    def test_server_args_alpha_validation_defers_auto_fp8_and_rejects_ep(self):
++        config_path = self._write_config(
++            ".alpha_moe_server_config.json",
++            {"1": {"block_m": 8, "block_n": 32, "warp_n": 8, "stages": 4}},
++        )
++        args = ServerArgs.__new__(ServerArgs)
++        args.alpha_moe_config = str(config_path)
++        args.moe_a2a_backend = "none"
++        args.speculative_moe_runner_backend = None
++        args.speculative_algorithm = None
++        args.device = "cuda"
++        args.ep_size = 1
++        args.quantization = None
++
++        with (
++            patch("sglang.srt.server_args.is_cuda", return_value=True),
++            patch("sglang.srt.server_args.is_sm90_supported", return_value=True),
++            patch.object(alpha_moe, "_require_alpha_moe_dependency", return_value=None),
++        ):
++            args._validate_alpha_moe_kernel_config()
++            args.quantization = "awq"
++            with self.assertRaisesRegex(ValueError, "requires FP8"):
++                args._validate_alpha_moe_kernel_config()
++            args.quantization = None
++            args.ep_size = 2
++            with self.assertRaisesRegex(ValueError, "ep-size 1"):
++                args._validate_alpha_moe_kernel_config()
++
++        args.moe_runner_backend = "alpha_moe"
++        args.quantization = None
++        args.ep_size = 1
++        args.moe_a2a_backend = "deepep"
++        with self.assertRaisesRegex(ValueError, "after backend normalization"):
++            args._revalidate_alpha_moe_topology()
++        args.moe_a2a_backend = "none"
++        args.ep_size = 2
++        with self.assertRaisesRegex(ValueError, "after backend normalization"):
++            args._revalidate_alpha_moe_topology()
++
++    def test_interleave_is_alpha_only_and_idempotent_without_cuda(self):
++        layer = torch.nn.Module()
++        layer.w13_weight = torch.nn.Parameter(
++            torch.arange(2 * 16 * 4).view(2, 16, 4).float()
++        )
++        layer.w13_weight_scale_inv = torch.nn.Parameter(
++            torch.arange(2 * 4 * 1).view(2, 4, 1).float()
++        )
++        calls = []
++
++        def fake_interleave(tensor, rep):
++            calls.append(rep)
++            return tensor + rep
++
++        changed = alpha_moe.interleave_alpha_moe_weights(
++            layer, [128, 128], interleave_tensor=fake_interleave
++        )
++        self.assertTrue(changed)
++        self.assertEqual(calls, [8, 1])
++
++        changed = alpha_moe.interleave_alpha_moe_weights(
++            layer, [128, 128], interleave_tensor=fake_interleave
++        )
++        self.assertFalse(changed)
++        self.assertEqual(calls, [8, 1])
++
++        with torch.no_grad():
++            layer.w13_weight.add_(1)
++        with self.assertRaisesRegex(RuntimeError, "Runtime weight updates"):
++            alpha_moe.interleave_alpha_moe_weights(
++                layer, [128, 128], interleave_tensor=fake_interleave
++            )
++
++        layer.w13_weight = torch.nn.Parameter(
++            torch.arange(2 * 16 * 4).view(2, 16, 4).float()
++        )
++        layer.w13_weight_scale_inv = torch.nn.Parameter(
++            torch.arange(2 * 4 * 1).view(2, 4, 1).float()
++        )
++        changed = alpha_moe.interleave_alpha_moe_weights(
++            layer, [128, 128], interleave_tensor=fake_interleave
++        )
++        self.assertTrue(changed)
++        self.assertEqual(calls, [8, 1, 8, 1])
++
++        alpha_layer = torch.nn.Module()
++        alpha_layer.w13_weight = torch.nn.Parameter(
++            torch.arange(2 * 16 * 4).view(2, 16, 4).float()
++        )
++        alpha_layer.w13_weight_scale_inv = torch.nn.Parameter(
++            torch.arange(2 * 4 * 1).view(2, 4, 1).float()
++        )
++        alpha_calls = []
++
++        def fake_dependency_interleave(tensor, rep):
++            alpha_calls.append(rep)
++            return tensor + rep
++
++        alpha_method = Fp8MoEMethod.__new__(Fp8MoEMethod)
++        alpha_method.runner = SimpleNamespace(runner_backend=MoeRunnerBackend.ALPHA_MOE)
++        alpha_method.quant_config = SimpleNamespace(weight_block_size=[128, 128])
++        alpha_method.process_weights_after_loading_block_quant = MagicMock()
++        with patch.object(
++            alpha_moe,
++            "_require_alpha_moe_dependency",
++            return_value=SimpleNamespace(interleave_tensor=fake_dependency_interleave),
++        ), patch.object(alpha_method, "_validate_alpha_moe_fp8_path", return_value=None):
++            alpha_method.process_weights_after_loading(alpha_layer)
++            alpha_method.process_weights_after_loading(alpha_layer)
++        self.assertEqual(alpha_calls, [8, 1])
++        self.assertEqual(alpha_method.process_weights_after_loading_block_quant.call_count, 2)
++
++        method = Fp8MoEMethod.__new__(Fp8MoEMethod)
++        method.runner = SimpleNamespace(runner_backend=MoeRunnerBackend.TRITON)
++        method.block_quant = True
++        method.quant_config = SimpleNamespace(weight_block_size=[128, 128])
++        method.process_weights_after_loading_block_quant = MagicMock()
++        method.process_weights_after_loading(torch.nn.Module())
++        method.process_weights_after_loading_block_quant.assert_called_once()
++
++
++if __name__ == "__main__":
++    unittest.main()

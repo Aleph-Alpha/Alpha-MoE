@@ -1,0 +1,38 @@
+--- inputs/moe_jit_512_256_2048_original.json
++++ candidates/c01_prefill_stage3.json
+@@ -32,7 +32,7 @@
+   "128": {
+     "block_m": 8,
+     "block_n": 32,
+-    "stages": 4,
++    "stages": 3,
+     "warp_n": 8
+   },
+   "1280": {
+@@ -110,7 +110,7 @@
+   "256": {
+     "block_m": 8,
+     "block_n": 32,
+-    "stages": 4,
++    "stages": 3,
+     "warp_n": 8
+   },
+   "2560": {
+@@ -200,7 +200,7 @@
+   "512": {
+     "block_m": 8,
+     "block_n": 32,
+-    "stages": 4,
++    "stages": 3,
+     "warp_n": 8
+   },
+   "5120": {
+@@ -230,7 +230,7 @@
+   "64": {
+     "block_m": 8,
+     "block_n": 32,
+-    "stages": 4,
++    "stages": 3,
+     "warp_n": 8
+   },
+   "640": {

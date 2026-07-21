@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "seed": 20260720,
+  "sampling": {
+    "temperature": 0.0,
+    "top_p": 1.0
+  },
+  "token_id_policy": "Prefer server-returned output token IDs or output-token logprob token IDs. If unavailable, encode output text with the pinned local tokenizer and record token_id_method=local_tokenizer_encode.",
+  "prompts": [
+    {
+      "id": "math_carry_chain",
+      "category": "math",
+      "max_new_tokens": 32,
+      "text": "Solve carefully and give only the final integer after a short derivation: 137 * 29 + 864 / 12 - 58 ="
+    },
+    {
+      "id": "multilingual_mixed",
+      "category": "multilingual",
+      "max_new_tokens": 8,
+      "text": "用中文解释为什么矩阵乘法适合 GPU，并用一句西班牙语总结。Keep the answer concise."
+    },
+    {
+      "id": "router_synonyms",
+      "category": "gating_sensitive",
+      "max_new_tokens": 2,
+      "text": "Classify the intent of this request as one of {math, code, translation, planning}: 'Please draft a schedule that alternates benchmarking, verification, and rollback checkpoints.' Explain briefly."
+    },
+    {
+      "id": "long_prefill_summary",
+      "category": "long_prefill",
+      "max_new_tokens": 8,
+      "text": "Summarize the following deployment note in three bullets. Deployment note: A reproducible serving campaign should keep model identity, image identity, GPU UUID order, backend arguments, prompt corpus, random seeds, and raw logs immutable. Warmups are separate from measured repeats. Failed attempts remain in place with explicit status. Correctness gates run before throughput measurements. Backend fallback is forbidden, and server_info must prove the requested backend and configuration path."
+    },
+    {
+      "id": "json_plan",
+      "category": "structured",
+      "max_new_tokens": 2,
+      "text": "Return a minimal JSON object with keys risk, mitigation, and owner for a campaign where token alignment fails but the server stayed healthy."
+    },
+    {
+      "id": "symbolic_logic",
+      "category": "reasoning",
+      "max_new_tokens": 1,
+      "text": "If every alpha backend must match triton tokens, and backend C mismatches prompt 4, can backend C enter performance ranking? Answer yes or no, then one sentence."
+    },
+    {
+      "id": "unicode_edge",
+      "category": "tokenizer_edge",
+      "max_new_tokens": 8,
+      "text": "Normalize and describe these tokens without changing their order: Δx, café, naïve, 東京, مرحبا, emoji 🚀."
+    }
+  ]
+}

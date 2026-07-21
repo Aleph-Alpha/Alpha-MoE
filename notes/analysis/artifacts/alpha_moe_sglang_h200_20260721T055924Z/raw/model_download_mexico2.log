@@ -1,0 +1,15 @@
+WARNING: On May 21st 2025, any ssh commands connecting to ARC machines on versions <2.0.4 will no longer work. Please upgrade to az ssh version >=2.0.4
+Generated SSH certificate C:\Users\t-chendili\AppData\Local\Temp\h200_entra_ssh_f12670bacffa43ceb4824ce6b16be79b\keys\id_rsa.pub-aadcert.pub is valid until 2026-07-21 01:24:51 AM in local time.
+WARNING: C:\Users\t-chendili\AppData\Local\Temp\h200_entra_ssh_f12670bacffa43ceb4824ce6b16be79b\keys contains sensitive information (id_rsa, id_rsa.pub, id_rsa.pub-aadcert.pub). Please delete it once you no longer need this config file.
+Welcome to Microsoft Azure Linux 3.0 (x86_64)
+Warning: all data in the system drive will be lost. 
+If your program cannot find GPU, run 'nvidia-smi' to check if the GPUs are in normal state. If it says 'NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver', run 'sudo nvidia-smi' instead. 
+MODEL=Qwen/Qwen3-Next-80B-A3B-Thinking-FP8
+REVISION=1a28d48a94e799860201879be67616b9e21c4bd2
+Downloading hf-xet (4.2MiB)
+ Downloaded hf-xet
+Installed 15 packages in 27ms
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[32m✓ Downloaded[0m
+  path: /data/hf/t-chendili/hub/models--Qwen--Qwen3-Next-80B-A3B-Thinking-FP8/snapshots/1a28d48a94e799860201879be67616b9e21c4bd2
+DOWNLOAD_COMPLETE_UTC=2026-07-21T07:27:49Z

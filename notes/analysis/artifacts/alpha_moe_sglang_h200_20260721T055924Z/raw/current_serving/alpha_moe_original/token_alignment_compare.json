@@ -1,0 +1,17 @@
+{
+  "baseline_jsonl": "/home/t-chendili/git/Alpha-MoE-alpha-moe-sglang-h200-20260721T055924Z/notes/analysis/artifacts/alpha_moe_sglang_h200_20260721T055924Z/raw/current_serving/triton/token_alignment.jsonl",
+  "comparisons": [
+    {
+      "candidate_jsonl": "/home/t-chendili/git/Alpha-MoE-alpha-moe-sglang-h200-20260721T055924Z/notes/analysis/artifacts/alpha_moe_sglang_h200_20260721T055924Z/raw/current_serving/alpha_moe_original/token_alignment.jsonl",
+      "extra_prompt_ids": [],
+      "mismatches": [],
+      "missing_prompt_ids": [],
+      "prompt_count": 7,
+      "status": "success"
+    }
+  ],
+  "created_at_utc": "2026-07-21T12:56:02.290636Z",
+  "record_type": "token_alignment_compare",
+  "schema_version": 1,
+  "status": "success"
+}

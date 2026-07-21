@@ -1,0 +1,376 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.pr_repro
+#1 transferring dockerfile: 1.50kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker.io/docker/dockerfile:1.7
+#2 DONE 0.3s
+
+#3 docker-image://docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/lmsysorg/sglang@sha256:97fe3876fd7f0d27c72c79f612b024e08e9ac4ffdc52b5e4f81b7b53e1f3e819
+#4 DONE 0.0s
+
+#5 [context sglang] load .dockerignore
+#5 transferring sglang: 2B done
+#5 DONE 0.0s
+
+#6 [context alpha_moe] load .dockerignore
+#6 transferring alpha_moe: 101B done
+#6 DONE 0.0s
+
+#7 [internal] load .dockerignore
+#7 transferring context: 101B done
+#7 DONE 0.0s
+
+#8 [stage-0 1/7] FROM docker.io/lmsysorg/sglang@sha256:97fe3876fd7f0d27c72c79f612b024e08e9ac4ffdc52b5e4f81b7b53e1f3e819
+#8 DONE 0.0s
+
+#9 [context alpha_moe] load from client
+#9 transferring alpha_moe: 924B done
+#9 DONE 0.0s
+
+#10 [context sglang] load from client
+#10 transferring sglang: 31.72MB 0.3s done
+#10 DONE 0.3s
+
+#8 [stage-0 1/7] FROM docker.io/lmsysorg/sglang@sha256:97fe3876fd7f0d27c72c79f612b024e08e9ac4ffdc52b5e4f81b7b53e1f3e819
+#8 CACHED
+
+#11 [stage-0 2/7] COPY --from=sglang / /opt/pinned/sglang
+#11 DONE 0.2s
+
+#12 [stage-0 3/7] RUN python3 -m pip install -e "/opt/pinned/sglang/python[all]"         --extra-index-url https://download.pytorch.org/whl/cu129     && python3 -m pip install --force-reinstall --no-deps "sgl-kernel==0.3.18.post1"
+#12 0.520 Looking in indexes: https://pypi.org/simple, https://download.pytorch.org/whl/cu129
+#12 0.521 Obtaining file:///opt/pinned/sglang/python
+#12 0.522   Installing build dependencies: started
+#12 2.004   Installing build dependencies: finished with status 'done'
+#12 2.004   Checking if build backend supports build_editable: started
+#12 2.195   Checking if build backend supports build_editable: finished with status 'done'
+#12 2.196   Getting requirements to build editable: started
+#12 2.450   Getting requirements to build editable: finished with status 'done'
+#12 2.451   Preparing editable metadata (pyproject.toml): started
+#12 2.618   Preparing editable metadata (pyproject.toml): finished with status 'done'
+#12 2.624 Requirement already satisfied: IPython in /usr/local/lib/python3.12/dist-packages (from sglang==0.5.5.post3) (9.7.0)
+#12 2.625 Requirement already satisfied: aiohttp in /usr/local/lib/python3.12/dist-packages (from sglang==0.5.5.post3) (3.13.2)
+#12 2.625 Requirement already satisfied: anthropic>=0.20.0 in /usr/local/lib/python3.12/dist-packages (from sglang==0.5.5.post3) (0.73.0)
+#12 2.625 Requirement already satisfied: blobfile==3.0.0 in /usr/local/lib/python3.12/dist-packages (from sglang==0.5.5.post3) (3.0.0)
+#12 2.625 Requirement already satisfied: build in /usr/local/lib/python3.12/dist-packages (from sglang==0.5.5.post3) (1.3.0)
+#12 2.625 Requirement already satisfied: compressed-tensors in /usr/local/lib/python3.12/dist-packages (from sglang==0.5.5.post3) (0.12.2)
+#12 2.626 Requirement already satisfied: cuda-python in /usr/local/lib/python3.12/dist-packages (from sglang==0.5.5.post3) (13.0.3)
+#12 2.626 Requirement already satisfied: decord2 in /usr/local/lib/python3.12/dist-packages (from sglang==0.5.5.post3) (2.0.0)
+#12 2.626 Requirement already satisfied: datasets in /usr/local/lib/python3.12/dist-packages (from sglang==0.5.5.post3) (4.4.1)
+#12 2.626 Requirement already satisfied: einops in /usr/local/lib/python3.12/dist-packages (from sglang==0.5.5.post3) (0.8.1)
+#12 2.626 Requirement already satisfied: fastapi in /usr/local/lib/python3.12/dist-packages (from sglang==0.5.5.post3) (0.121.2)
+#12 3.170 Collecting flashinfer_python==0.5.3 (from sglang==0.5.5.post3)
+#12 3.217   Downloading flashinfer_python-0.5.3-py3-none-any.whl.metadata (11 kB)
+#12 3.383 Collecting flashinfer_cubin==0.5.3 (from sglang==0.5.5.post3)
+#12 3.386   Downloading flashinfer_cubin-0.5.3-py3-none-any.whl.metadata (1.3 kB)
+#12 3.389 Requirement already satisfied: gguf in /usr/local/lib/python3.12/dist-packages (from sglang==0.5.5.post3) (0.17.1)
+#12 3.389 Requirement already satisfied: hf_transfer in /usr/local/lib/python3.12/dist-packages (from sglang==0.5.5.post3) (0.1.9)
+#12 3.390 Requirement already satisfied: huggingface_hub in /usr/local/lib/python3.12/dist-packages (from sglang==0.5.5.post3) (0.36.0)
+#12 3.390 Requirement already satisfied: interegular in /usr/local/lib/python3.12/dist-packages (from sglang==0.5.5.post3) (0.3.3)
+#12 3.390 Requirement already satisfied: llguidance<0.8.0,>=0.7.11 in /usr/local/lib/python3.12/dist-packages (from sglang==0.5.5.post3) (0.7.30)
+#12 3.390 Requirement already satisfied: modelscope in /usr/local/lib/python3.12/dist-packages (from sglang==0.5.5.post3) (1.31.0)
+#12 3.391 Requirement already satisfied: msgspec in /usr/local/lib/python3.12/dist-packages (from sglang==0.5.5.post3) (0.19.0)
+#12 3.391 Requirement already satisfied: ninja in /usr/local/lib/python3.12/dist-packages (from sglang==0.5.5.post3) (1.13.0)
+#12 3.391 Requirement already satisfied: numpy in /usr/local/lib/python3.12/dist-packages (from sglang==0.5.5.post3) (2.3.5)
+#12 3.553 Collecting nvidia-cutlass-dsl==4.2.1 (from sglang==0.5.5.post3)
+#12 3.556   Downloading nvidia_cutlass_dsl-4.2.1-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (2.5 kB)
+#12 3.559 Requirement already satisfied: openai-harmony==0.0.4 in /usr/local/lib/python3.12/dist-packages (from sglang==0.5.5.post3) (0.0.4)
+#12 3.559 Requirement already satisfied: openai==2.6.1 in /usr/local/lib/python3.12/dist-packages (from sglang==0.5.5.post3) (2.6.1)
+#12 3.560 Requirement already satisfied: orjson in /usr/local/lib/python3.12/dist-packages (from sglang==0.5.5.post3) (3.11.4)
+#12 3.560 Requirement already satisfied: outlines==0.1.11 in /usr/local/lib/python3.12/dist-packages (from sglang==0.5.5.post3) (0.1.11)
+#12 3.560 Requirement already satisfied: packaging in /usr/local/lib/python3.12/dist-packages (from sglang==0.5.5.post3) (25.0)
+#12 3.560 Requirement already satisfied: partial_json_parser in /usr/local/lib/python3.12/dist-packages (from sglang==0.5.5.post3) (0.2.1.1.post6)
+#12 3.560 Requirement already satisfied: pillow in /usr/local/lib/python3.12/dist-packages (from sglang==0.5.5.post3) (12.0.0)
+#12 3.561 Requirement already satisfied: prometheus-client>=0.20.0 in /usr/local/lib/python3.12/dist-packages (from sglang==0.5.5.post3) (0.23.1)
+#12 3.561 Requirement already satisfied: psutil in /usr/local/lib/python3.12/dist-packages (from sglang==0.5.5.post3) (7.1.3)
+#12 3.561 Requirement already satisfied: py-spy in /usr/local/lib/python3.12/dist-packages (from sglang==0.5.5.post3) (0.4.1)
+#12 3.561 Requirement already satisfied: pybase64 in /usr/local/lib/python3.12/dist-packages (from sglang==0.5.5.post3) (1.4.2)
+#12 3.561 Requirement already satisfied: pydantic in /usr/local/lib/python3.12/dist-packages (from sglang==0.5.5.post3) (2.12.4)
+#12 3.562 Requirement already satisfied: nvidia-ml-py in /usr/local/lib/python3.12/dist-packages (from sglang==0.5.5.post3) (13.580.82)
+#12 3.562 Requirement already satisfied: python-multipart in /usr/local/lib/python3.12/dist-packages (from sglang==0.5.5.post3) (0.0.20)
+#12 3.562 Requirement already satisfied: pyzmq>=25.1.2 in /usr/local/lib/python3.12/dist-packages (from sglang==0.5.5.post3) (27.1.0)
+#12 3.562 Requirement already satisfied: requests in /usr/local/lib/python3.12/dist-packages (from sglang==0.5.5.post3) (2.32.5)
+#12 3.562 Requirement already satisfied: scipy in /usr/local/lib/python3.12/dist-packages (from sglang==0.5.5.post3) (1.16.3)
+#12 3.562 Requirement already satisfied: sentencepiece in /usr/local/lib/python3.12/dist-packages (from sglang==0.5.5.post3) (0.2.1)
+#12 3.563 Requirement already satisfied: setproctitle in /usr/local/lib/python3.12/dist-packages (from sglang==0.5.5.post3) (1.3.7)
+#12 3.732 Collecting sgl-kernel==0.3.18.post1 (from sglang==0.5.5.post3)
+#12 3.734   Downloading sgl_kernel-0.3.18.post1-cp310-abi3-manylinux2014_x86_64.whl.metadata (17 kB)
+#12 3.739 Requirement already satisfied: soundfile==0.13.1 in /usr/local/lib/python3.12/dist-packages (from sglang==0.5.5.post3) (0.13.1)
+#12 3.739 Requirement already satisfied: tiktoken in /usr/local/lib/python3.12/dist-packages (from sglang==0.5.5.post3) (0.12.0)
+#12 3.740 Requirement already satisfied: timm==1.0.16 in /usr/local/lib/python3.12/dist-packages (from sglang==0.5.5.post3) (1.0.16)
+#12 3.740 Requirement already satisfied: torch_memory_saver==0.0.9 in /usr/local/lib/python3.12/dist-packages (from sglang==0.5.5.post3) (0.0.9)
+#12 3.851 Collecting torch==2.9.1 (from sglang==0.5.5.post3)
+#12 4.311   Downloading https://download-r2.pytorch.org/whl/cu129/torch-2.9.1%2Bcu129-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (30 kB)
+#12 4.577 Collecting torchcodec==0.7.0 (from sglang==0.5.5.post3)
+#12 4.761   Downloading https://download.pytorch.org/whl/cu129/torchcodec-0.7.0%2Bcu129-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (9.4 kB)
+#12 4.973 Collecting torchaudio==2.9.1 (from sglang==0.5.5.post3)
+#12 5.013   Downloading https://download-r2.pytorch.org/whl/cu129/torchaudio-2.9.1%2Bcu129-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (6.9 kB)
+#12 5.016 Requirement already satisfied: torchvision in /usr/local/lib/python3.12/dist-packages (from sglang==0.5.5.post3) (0.23.0+cu129)
+#12 5.016 Requirement already satisfied: torchao==0.9.0 in /usr/local/lib/python3.12/dist-packages (from sglang==0.5.5.post3) (0.9.0)
+#12 5.017 Requirement already satisfied: tqdm in /usr/local/lib/python3.12/dist-packages (from sglang==0.5.5.post3) (4.67.1)
+#12 5.017 Requirement already satisfied: transformers==4.57.1 in /usr/local/lib/python3.12/dist-packages (from sglang==0.5.5.post3) (4.57.1)
+#12 5.017 Requirement already satisfied: uvicorn in /usr/local/lib/python3.12/dist-packages (from sglang==0.5.5.post3) (0.38.0)
+#12 5.017 Requirement already satisfied: uvloop in /usr/local/lib/python3.12/dist-packages (from sglang==0.5.5.post3) (0.21.0)
+#12 5.204 Collecting xgrammar==0.1.27 (from sglang==0.5.5.post3)
+#12 5.206   Downloading xgrammar-0.1.27-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.8 kB)
+#12 5.210 Requirement already satisfied: grpcio==1.75.1 in /usr/local/lib/python3.12/dist-packages (from sglang==0.5.5.post3) (1.75.1)
+#12 5.211 Requirement already satisfied: grpcio-tools==1.75.1 in /usr/local/lib/python3.12/dist-packages (from sglang==0.5.5.post3) (1.75.1)
+#12 5.211 Requirement already satisfied: grpcio-reflection==1.75.1 in /usr/local/lib/python3.12/dist-packages (from sglang==0.5.5.post3) (1.75.1)
+#12 5.211 Requirement already satisfied: grpcio-health-checking==1.75.1 in /usr/local/lib/python3.12/dist-packages (from sglang==0.5.5.post3) (1.75.1)
+#12 5.212 WARNING: sglang 0.5.5.post3 does not provide the extra 'all'
+#12 5.216 Requirement already satisfied: pycryptodomex>=3.8 in /usr/local/lib/python3.12/dist-packages (from blobfile==3.0.0->sglang==0.5.5.post3) (3.23.0)
+#12 5.217 Requirement already satisfied: urllib3<3,>=1.25.3 in /usr/local/lib/python3.12/dist-packages (from blobfile==3.0.0->sglang==0.5.5.post3) (2.5.0)
+#12 5.217 Requirement already satisfied: lxml>=4.9 in /usr/local/lib/python3.12/dist-packages (from blobfile==3.0.0->sglang==0.5.5.post3) (6.0.2)
+#12 5.217 Requirement already satisfied: filelock>=3.0 in /usr/local/lib/python3.12/dist-packages (from blobfile==3.0.0->sglang==0.5.5.post3) (3.20.0)
+#12 5.219 Requirement already satisfied: apache-tvm-ffi<0.2,>=0.1 in /usr/local/lib/python3.12/dist-packages (from flashinfer_python==0.5.3->sglang==0.5.5.post3) (0.1.2)
+#12 5.219 Requirement already satisfied: click in /usr/local/lib/python3.12/dist-packages (from flashinfer_python==0.5.3->sglang==0.5.5.post3) (8.3.1)
+#12 5.220 Requirement already satisfied: nvidia-cudnn-frontend>=1.13.0 in /usr/local/lib/python3.12/dist-packages (from flashinfer_python==0.5.3->sglang==0.5.5.post3) (1.16.0)
+#12 5.221 Requirement already satisfied: tabulate in /usr/local/lib/python3.12/dist-packages (from flashinfer_python==0.5.3->sglang==0.5.5.post3) (0.9.0)
+#12 5.222 Requirement already satisfied: typing-extensions~=4.12 in /usr/local/lib/python3.12/dist-packages (from grpcio==1.75.1->sglang==0.5.5.post3) (4.15.0)
+#12 5.223 Requirement already satisfied: protobuf<7.0.0,>=6.31.1 in /usr/local/lib/python3.12/dist-packages (from grpcio-health-checking==1.75.1->sglang==0.5.5.post3) (6.33.1)
+#12 5.224 Requirement already satisfied: setuptools in /usr/local/lib/python3.12/dist-packages (from grpcio-tools==1.75.1->sglang==0.5.5.post3) (80.9.0)
+#12 5.226 Requirement already satisfied: anyio<5,>=3.5.0 in /usr/local/lib/python3.12/dist-packages (from openai==2.6.1->sglang==0.5.5.post3) (4.11.0)
+#12 5.227 Requirement already satisfied: distro<2,>=1.7.0 in /usr/lib/python3/dist-packages (from openai==2.6.1->sglang==0.5.5.post3) (1.7.0)
+#12 5.227 Requirement already satisfied: httpx<1,>=0.23.0 in /usr/local/lib/python3.12/dist-packages (from openai==2.6.1->sglang==0.5.5.post3) (0.28.1)
+#12 5.228 Requirement already satisfied: jiter<1,>=0.10.0 in /usr/local/lib/python3.12/dist-packages (from openai==2.6.1->sglang==0.5.5.post3) (0.12.0)
+#12 5.228 Requirement already satisfied: sniffio in /usr/local/lib/python3.12/dist-packages (from openai==2.6.1->sglang==0.5.5.post3) (1.3.1)
+#12 5.231 Requirement already satisfied: jinja2 in /usr/local/lib/python3.12/dist-packages (from outlines==0.1.11->sglang==0.5.5.post3) (3.1.6)
+#12 5.232 Requirement already satisfied: lark in /usr/local/lib/python3.12/dist-packages (from outlines==0.1.11->sglang==0.5.5.post3) (1.3.1)
+#12 5.232 Requirement already satisfied: nest_asyncio in /usr/local/lib/python3.12/dist-packages (from outlines==0.1.11->sglang==0.5.5.post3) (1.6.0)
+#12 5.232 Requirement already satisfied: cloudpickle in /usr/local/lib/python3.12/dist-packages (from outlines==0.1.11->sglang==0.5.5.post3) (3.1.2)
+#12 5.232 Requirement already satisfied: diskcache in /usr/local/lib/python3.12/dist-packages (from outlines==0.1.11->sglang==0.5.5.post3) (5.6.3)
+#12 5.233 Requirement already satisfied: referencing in /usr/local/lib/python3.12/dist-packages (from outlines==0.1.11->sglang==0.5.5.post3) (0.37.0)
+#12 5.233 Requirement already satisfied: jsonschema in /usr/local/lib/python3.12/dist-packages (from outlines==0.1.11->sglang==0.5.5.post3) (4.25.1)
+#12 5.233 Requirement already satisfied: pycountry in /usr/local/lib/python3.12/dist-packages (from outlines==0.1.11->sglang==0.5.5.post3) (24.6.1)
+#12 5.233 Requirement already satisfied: airportsdata in /usr/local/lib/python3.12/dist-packages (from outlines==0.1.11->sglang==0.5.5.post3) (20250909)
+#12 5.234 Requirement already satisfied: outlines_core==0.1.26 in /usr/local/lib/python3.12/dist-packages (from outlines==0.1.11->sglang==0.5.5.post3) (0.1.26)
+#12 5.238 Requirement already satisfied: cffi>=1.0 in /usr/local/lib/python3.12/dist-packages (from soundfile==0.13.1->sglang==0.5.5.post3) (2.0.0)
+#12 5.240 Requirement already satisfied: pyyaml in /usr/local/lib/python3.12/dist-packages (from timm==1.0.16->sglang==0.5.5.post3) (6.0.3)
+#12 5.240 Requirement already satisfied: safetensors in /usr/local/lib/python3.12/dist-packages (from timm==1.0.16->sglang==0.5.5.post3) (0.6.2)
+#12 5.241 Requirement already satisfied: sympy>=1.13.3 in /usr/local/lib/python3.12/dist-packages (from torch==2.9.1->sglang==0.5.5.post3) (1.14.0)
+#12 5.242 Requirement already satisfied: networkx>=2.5.1 in /usr/local/lib/python3.12/dist-packages (from torch==2.9.1->sglang==0.5.5.post3) (3.5)
+#12 5.242 Requirement already satisfied: fsspec>=0.8.5 in /usr/local/lib/python3.12/dist-packages (from torch==2.9.1->sglang==0.5.5.post3) (2025.10.0)
+#12 5.242 Requirement already satisfied: nvidia-cuda-nvrtc-cu12==12.9.86 in /usr/local/lib/python3.12/dist-packages (from torch==2.9.1->sglang==0.5.5.post3) (12.9.86)
+#12 5.243 Requirement already satisfied: nvidia-cuda-runtime-cu12==12.9.79 in /usr/local/lib/python3.12/dist-packages (from torch==2.9.1->sglang==0.5.5.post3) (12.9.79)
+#12 5.243 Requirement already satisfied: nvidia-cuda-cupti-cu12==12.9.79 in /usr/local/lib/python3.12/dist-packages (from torch==2.9.1->sglang==0.5.5.post3) (12.9.79)
+#12 5.243 Requirement already satisfied: nvidia-cudnn-cu12==9.10.2.21 in /usr/local/lib/python3.12/dist-packages (from torch==2.9.1->sglang==0.5.5.post3) (9.10.2.21)
+#12 5.244 Requirement already satisfied: nvidia-cublas-cu12==12.9.1.4 in /usr/local/lib/python3.12/dist-packages (from torch==2.9.1->sglang==0.5.5.post3) (12.9.1.4)
+#12 5.244 Requirement already satisfied: nvidia-cufft-cu12==11.4.1.4 in /usr/local/lib/python3.12/dist-packages (from torch==2.9.1->sglang==0.5.5.post3) (11.4.1.4)
+#12 5.244 Requirement already satisfied: nvidia-curand-cu12==10.3.10.19 in /usr/local/lib/python3.12/dist-packages (from torch==2.9.1->sglang==0.5.5.post3) (10.3.10.19)
+#12 5.245 Requirement already satisfied: nvidia-cusolver-cu12==11.7.5.82 in /usr/local/lib/python3.12/dist-packages (from torch==2.9.1->sglang==0.5.5.post3) (11.7.5.82)
+#12 5.245 Requirement already satisfied: nvidia-cusparse-cu12==12.5.10.65 in /usr/local/lib/python3.12/dist-packages (from torch==2.9.1->sglang==0.5.5.post3) (12.5.10.65)
+#12 5.245 Requirement already satisfied: nvidia-cusparselt-cu12==0.7.1 in /usr/local/lib/python3.12/dist-packages (from torch==2.9.1->sglang==0.5.5.post3) (0.7.1)
+#12 5.416 Collecting nvidia-nccl-cu12==2.27.5 (from torch==2.9.1->sglang==0.5.5.post3)
+#12 5.595   Downloading https://pypi.nvidia.com/nvidia-nccl-cu12/nvidia_nccl_cu12-2.27.5-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (322.3 MB)
+#12 6.168      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 322.3/322.3 MB 556.5 MB/s  0:00:00
+#12 6.557 Collecting nvidia-nvshmem-cu12==3.3.20 (from torch==2.9.1->sglang==0.5.5.post3)
+#12 6.689   Downloading https://pypi.nvidia.com/nvidia-nvshmem-cu12/nvidia_nvshmem_cu12-3.3.20-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (124.7 MB)
+#12 6.903      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 124.7/124.7 MB 588.4 MB/s  0:00:00
+#12 6.989 Requirement already satisfied: nvidia-nvtx-cu12==12.9.79 in /usr/local/lib/python3.12/dist-packages (from torch==2.9.1->sglang==0.5.5.post3) (12.9.79)
+#12 6.989 Requirement already satisfied: nvidia-nvjitlink-cu12==12.9.86 in /usr/local/lib/python3.12/dist-packages (from torch==2.9.1->sglang==0.5.5.post3) (12.9.86)
+#12 6.990 Requirement already satisfied: nvidia-cufile-cu12==1.14.1.1 in /usr/local/lib/python3.12/dist-packages (from torch==2.9.1->sglang==0.5.5.post3) (1.14.1.1)
+#12 7.168 Collecting triton==3.5.1 (from torch==2.9.1->sglang==0.5.5.post3)
+#12 7.206   Downloading https://download-r2.pytorch.org/whl/triton-3.5.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (1.7 kB)
+#12 7.228 Requirement already satisfied: regex!=2019.12.17 in /usr/local/lib/python3.12/dist-packages (from transformers==4.57.1->sglang==0.5.5.post3) (2025.11.3)
+#12 7.228 Requirement already satisfied: tokenizers<=0.23.0,>=0.22.0 in /usr/local/lib/python3.12/dist-packages (from transformers==4.57.1->sglang==0.5.5.post3) (0.22.1)
+#12 7.256 Requirement already satisfied: idna>=2.8 in /usr/local/lib/python3.12/dist-packages (from anyio<5,>=3.5.0->openai==2.6.1->sglang==0.5.5.post3) (3.11)
+#12 7.260 Requirement already satisfied: certifi in /usr/local/lib/python3.12/dist-packages (from httpx<1,>=0.23.0->openai==2.6.1->sglang==0.5.5.post3) (2025.11.12)
+#12 7.260 Requirement already satisfied: httpcore==1.* in /usr/local/lib/python3.12/dist-packages (from httpx<1,>=0.23.0->openai==2.6.1->sglang==0.5.5.post3) (1.0.9)
+#12 7.262 Requirement already satisfied: h11>=0.16 in /usr/local/lib/python3.12/dist-packages (from httpcore==1.*->httpx<1,>=0.23.0->openai==2.6.1->sglang==0.5.5.post3) (0.16.0)
+#12 7.265 Requirement already satisfied: hf-xet<2.0.0,>=1.1.3 in /usr/local/lib/python3.12/dist-packages (from huggingface_hub->sglang==0.5.5.post3) (1.2.0)
+#12 7.276 Requirement already satisfied: annotated-types>=0.6.0 in /usr/local/lib/python3.12/dist-packages (from pydantic->sglang==0.5.5.post3) (0.7.0)
+#12 7.276 Requirement already satisfied: pydantic-core==2.41.5 in /usr/local/lib/python3.12/dist-packages (from pydantic->sglang==0.5.5.post3) (2.41.5)
+#12 7.277 Requirement already satisfied: typing-inspection>=0.4.2 in /usr/local/lib/python3.12/dist-packages (from pydantic->sglang==0.5.5.post3) (0.4.2)
+#12 7.286 Requirement already satisfied: docstring-parser<1,>=0.15 in /usr/local/lib/python3.12/dist-packages (from anthropic>=0.20.0->sglang==0.5.5.post3) (0.17.0)
+#12 7.290 Requirement already satisfied: pycparser in /usr/local/lib/python3.12/dist-packages (from cffi>=1.0->soundfile==0.13.1->sglang==0.5.5.post3) (2.23)
+#12 7.292 Requirement already satisfied: cuda-bindings~=13.0.3 in /usr/local/lib/python3.12/dist-packages (from cuda-python->sglang==0.5.5.post3) (13.0.3)
+#12 7.292 Requirement already satisfied: cuda-pathfinder~=1.1 in /usr/local/lib/python3.12/dist-packages (from cuda-python->sglang==0.5.5.post3) (1.3.2)
+#12 7.326 Requirement already satisfied: mpmath<1.4,>=1.1.0 in /usr/local/lib/python3.12/dist-packages (from sympy>=1.13.3->torch==2.9.1->sglang==0.5.5.post3) (1.3.0)
+#12 7.333 Requirement already satisfied: aiohappyeyeballs>=2.5.0 in /usr/local/lib/python3.12/dist-packages (from aiohttp->sglang==0.5.5.post3) (2.6.1)
+#12 7.334 Requirement already satisfied: aiosignal>=1.4.0 in /usr/local/lib/python3.12/dist-packages (from aiohttp->sglang==0.5.5.post3) (1.4.0)
+#12 7.334 Requirement already satisfied: attrs>=17.3.0 in /usr/local/lib/python3.12/dist-packages (from aiohttp->sglang==0.5.5.post3) (25.4.0)
+#12 7.334 Requirement already satisfied: frozenlist>=1.1.1 in /usr/local/lib/python3.12/dist-packages (from aiohttp->sglang==0.5.5.post3) (1.8.0)
+#12 7.335 Requirement already satisfied: multidict<7.0,>=4.5 in /usr/local/lib/python3.12/dist-packages (from aiohttp->sglang==0.5.5.post3) (6.7.0)
+#12 7.335 Requirement already satisfied: propcache>=0.2.0 in /usr/local/lib/python3.12/dist-packages (from aiohttp->sglang==0.5.5.post3) (0.4.1)
+#12 7.335 Requirement already satisfied: yarl<2.0,>=1.17.0 in /usr/local/lib/python3.12/dist-packages (from aiohttp->sglang==0.5.5.post3) (1.22.0)
+#12 7.350 Requirement already satisfied: pyproject_hooks in /usr/local/lib/python3.12/dist-packages (from build->sglang==0.5.5.post3) (1.2.0)
+#12 7.358 Requirement already satisfied: loguru in /usr/local/lib/python3.12/dist-packages (from compressed-tensors->sglang==0.5.5.post3) (0.7.3)
+#12 7.361 Requirement already satisfied: pyarrow>=21.0.0 in /usr/local/lib/python3.12/dist-packages (from datasets->sglang==0.5.5.post3) (22.0.0)
+#12 7.361 Requirement already satisfied: dill<0.4.1,>=0.3.0 in /usr/local/lib/python3.12/dist-packages (from datasets->sglang==0.5.5.post3) (0.4.0)
+#12 7.361 Requirement already satisfied: pandas in /usr/local/lib/python3.12/dist-packages (from datasets->sglang==0.5.5.post3) (2.3.3)
+#12 7.362 Requirement already satisfied: xxhash in /usr/local/lib/python3.12/dist-packages (from datasets->sglang==0.5.5.post3) (3.6.0)
+#12 7.362 Requirement already satisfied: multiprocess<0.70.19 in /usr/local/lib/python3.12/dist-packages (from datasets->sglang==0.5.5.post3) (0.70.18)
+#12 7.378 Requirement already satisfied: charset_normalizer<4,>=2 in /usr/local/lib/python3.12/dist-packages (from requests->sglang==0.5.5.post3) (3.4.4)
+#12 7.388 Requirement already satisfied: starlette<0.50.0,>=0.40.0 in /usr/local/lib/python3.12/dist-packages (from fastapi->sglang==0.5.5.post3) (0.49.3)
+#12 7.388 Requirement already satisfied: annotated-doc>=0.0.2 in /usr/local/lib/python3.12/dist-packages (from fastapi->sglang==0.5.5.post3) (0.0.4)
+#12 7.402 Requirement already satisfied: decorator>=4.3.2 in /usr/local/lib/python3.12/dist-packages (from IPython->sglang==0.5.5.post3) (5.2.1)
+#12 7.402 Requirement already satisfied: ipython-pygments-lexers>=1.0.0 in /usr/local/lib/python3.12/dist-packages (from IPython->sglang==0.5.5.post3) (1.1.1)
+#12 7.402 Requirement already satisfied: jedi>=0.18.1 in /usr/local/lib/python3.12/dist-packages (from IPython->sglang==0.5.5.post3) (0.19.2)
+#12 7.403 Requirement already satisfied: matplotlib-inline>=0.1.5 in /usr/local/lib/python3.12/dist-packages (from IPython->sglang==0.5.5.post3) (0.2.1)
+#12 7.403 Requirement already satisfied: pexpect>4.3 in /usr/local/lib/python3.12/dist-packages (from IPython->sglang==0.5.5.post3) (4.9.0)
+#12 7.404 Requirement already satisfied: prompt_toolkit<3.1.0,>=3.0.41 in /usr/local/lib/python3.12/dist-packages (from IPython->sglang==0.5.5.post3) (3.0.52)
+#12 7.404 Requirement already satisfied: pygments>=2.11.0 in /usr/local/lib/python3.12/dist-packages (from IPython->sglang==0.5.5.post3) (2.19.2)
+#12 7.404 Requirement already satisfied: stack_data>=0.6.0 in /usr/local/lib/python3.12/dist-packages (from IPython->sglang==0.5.5.post3) (0.6.3)
+#12 7.405 Requirement already satisfied: traitlets>=5.13.0 in /usr/local/lib/python3.12/dist-packages (from IPython->sglang==0.5.5.post3) (5.14.3)
+#12 7.408 Requirement already satisfied: wcwidth in /usr/local/lib/python3.12/dist-packages (from prompt_toolkit<3.1.0,>=3.0.41->IPython->sglang==0.5.5.post3) (0.2.14)
+#12 7.414 Requirement already satisfied: parso<0.9.0,>=0.8.4 in /usr/local/lib/python3.12/dist-packages (from jedi>=0.18.1->IPython->sglang==0.5.5.post3) (0.8.5)
+#12 7.422 Requirement already satisfied: ptyprocess>=0.5 in /usr/local/lib/python3.12/dist-packages (from pexpect>4.3->IPython->sglang==0.5.5.post3) (0.7.0)
+#12 7.427 Requirement already satisfied: executing>=1.2.0 in /usr/local/lib/python3.12/dist-packages (from stack_data>=0.6.0->IPython->sglang==0.5.5.post3) (2.2.1)
+#12 7.427 Requirement already satisfied: asttokens>=2.1.0 in /usr/local/lib/python3.12/dist-packages (from stack_data>=0.6.0->IPython->sglang==0.5.5.post3) (3.0.1)
+#12 7.428 Requirement already satisfied: pure-eval in /usr/local/lib/python3.12/dist-packages (from stack_data>=0.6.0->IPython->sglang==0.5.5.post3) (0.2.3)
+#12 7.436 Requirement already satisfied: MarkupSafe>=2.0 in /usr/local/lib/python3.12/dist-packages (from jinja2->outlines==0.1.11->sglang==0.5.5.post3) (3.0.3)
+#12 7.440 Requirement already satisfied: jsonschema-specifications>=2023.03.6 in /usr/local/lib/python3.12/dist-packages (from jsonschema->outlines==0.1.11->sglang==0.5.5.post3) (2025.9.1)
+#12 7.441 Requirement already satisfied: rpds-py>=0.7.1 in /usr/local/lib/python3.12/dist-packages (from jsonschema->outlines==0.1.11->sglang==0.5.5.post3) (0.29.0)
+#12 7.496 Requirement already satisfied: python-dateutil>=2.8.2 in /usr/local/lib/python3.12/dist-packages (from pandas->datasets->sglang==0.5.5.post3) (2.9.0.post0)
+#12 7.496 Requirement already satisfied: pytz>=2020.1 in /usr/local/lib/python3.12/dist-packages (from pandas->datasets->sglang==0.5.5.post3) (2025.2)
+#12 7.497 Requirement already satisfied: tzdata>=2022.7 in /usr/local/lib/python3.12/dist-packages (from pandas->datasets->sglang==0.5.5.post3) (2025.2)
+#12 7.504 Requirement already satisfied: six>=1.5 in /usr/local/lib/python3.12/dist-packages (from python-dateutil>=2.8.2->pandas->datasets->sglang==0.5.5.post3) (1.17.0)
+#12 7.553 INFO: pip is looking at multiple versions of torchvision to determine which version is compatible with other requirements. This could take a while.
+#12 7.661 Collecting torchvision (from sglang==0.5.5.post3)
+#12 7.699   Downloading https://download-r2.pytorch.org/whl/cu129/torchvision-0.28.0%2Bcu129-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (5.6 kB)
+#12 7.706   Downloading torchvision-0.28.0-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (5.6 kB)
+#12 7.747   Downloading https://download-r2.pytorch.org/whl/cu129/torchvision-0.27.1%2Bcu129-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (5.5 kB)
+#12 7.755   Downloading torchvision-0.27.1-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (5.5 kB)
+#12 7.760   Downloading torchvision-0.27.0-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (5.5 kB)
+#12 7.804   Downloading https://download-r2.pytorch.org/whl/cu129/torchvision-0.26.0%2Bcu129-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (5.5 kB)
+#12 7.811   Downloading torchvision-0.26.0-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (5.5 kB)
+#12 7.814 INFO: pip is still looking at multiple versions of torchvision to determine which version is compatible with other requirements. This could take a while.
+#12 7.854   Downloading https://download-r2.pytorch.org/whl/cu129/torchvision-0.25.0%2Bcu129-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (5.4 kB)
+#12 7.861   Downloading torchvision-0.25.0-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (5.4 kB)
+#12 7.903   Downloading https://download-r2.pytorch.org/whl/cu129/torchvision-0.24.1%2Bcu129-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (5.9 kB)
+#12 7.924 Downloading flashinfer_cubin-0.5.3-py3-none-any.whl (103.6 MB)
+#12 8.329    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 103.6/103.6 MB 264.8 MB/s  0:00:00
+#12 8.331 Downloading flashinfer_python-0.5.3-py3-none-any.whl (7.0 MB)
+#12 8.361    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.0/7.0 MB 243.3 MB/s  0:00:00
+#12 8.363 Downloading nvidia_cutlass_dsl-4.2.1-cp312-cp312-manylinux_2_28_x86_64.whl (62.2 MB)
+#12 8.597    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.2/62.2 MB 267.7 MB/s  0:00:00
+#12 8.599 Downloading sgl_kernel-0.3.18.post1-cp310-abi3-manylinux2014_x86_64.whl (513.2 MB)
+#12 10.43    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 513.2/513.2 MB 225.1 MB/s  0:00:01
+#12 10.47 Downloading https://download-r2.pytorch.org/whl/cu129/torch-2.9.1%2Bcu129-cp312-cp312-manylinux_2_28_x86_64.whl (1254.5 MB)
+#12 21.90    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 GB 73.2 MB/s  0:00:11
+#12 21.96 Downloading https://download-r2.pytorch.org/whl/cu129/torchaudio-2.9.1%2Bcu129-cp312-cp312-manylinux_2_28_x86_64.whl (1.9 MB)
+#12 21.97    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.9/1.9 MB 100.7 MB/s  0:00:00
+#12 22.19 Downloading https://download.pytorch.org/whl/cu129/torchcodec-0.7.0%2Bcu129-cp312-cp312-manylinux_2_28_x86_64.whl (1.5 MB)
+#12 22.55    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.5/1.5 MB 16.2 MB/s  0:00:00
+#12 22.59 Downloading https://download-r2.pytorch.org/whl/triton-3.5.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (170.5 MB)
+#12 24.03    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 170.5/170.5 MB 118.6 MB/s  0:00:01
+#12 24.03 Downloading xgrammar-0.1.27-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (8.9 MB)
+#12 24.07    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.9/8.9 MB 247.8 MB/s  0:00:00
+#12 24.11 Downloading https://download-r2.pytorch.org/whl/cu129/torchvision-0.24.1%2Bcu129-cp312-cp312-manylinux_2_28_x86_64.whl (9.1 MB)
+#12 24.19    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.1/9.1 MB 115.7 MB/s  0:00:00
+#12 25.72 Building wheels for collected packages: sglang
+#12 25.72   Building editable for sglang (pyproject.toml): started
+#12 25.97   Building editable for sglang (pyproject.toml): finished with status 'done'
+#12 25.97   Created wheel for sglang: filename=sglang-0.5.5.post3-0.editable-py3-none-any.whl size=5057 sha256=0706f0916d3f29cb6f69a8391456dfe58ec56c119cd0c70ff18af8001a57baf4
+#12 25.98   Stored in directory: /tmp/pip-ephem-wheel-cache-m1c_sxf7/wheels/40/20/2d/09b2557b578a6c35d9c2ca1984933932b6b617bc7f0d123091
+#12 25.98 Successfully built sglang
+#12 26.08 WARNING: Error parsing dependencies of devscripts: Invalid version: '2.22.1ubuntu1'
+#12 26.19 Installing collected packages: triton, torchcodec, sgl-kernel, nvidia-nvshmem-cu12, nvidia-nccl-cu12, flashinfer_cubin, torch, nvidia-cutlass-dsl, torchvision, torchaudio, flashinfer_python, xgrammar, sglang
+#12 26.19   Attempting uninstall: triton
+#12 26.20     Found existing installation: triton 3.4.0
+#12 26.21     Uninstalling triton-3.4.0:
+#12 26.53       Successfully uninstalled triton-3.4.0
+#12 29.15   Attempting uninstall: sgl-kernel
+#12 29.15     Found existing installation: sgl-kernel 0.3.17.post1
+#12 29.17     Uninstalling sgl-kernel-0.3.17.post1:
+#12 30.29       Successfully uninstalled sgl-kernel-0.3.17.post1
+#12 38.71   Attempting uninstall: nvidia-nccl-cu12
+#12 38.71     Found existing installation: nvidia-nccl-cu12 2.27.3
+#12 38.71     Uninstalling nvidia-nccl-cu12-2.27.3:
+#12 38.93       Successfully uninstalled nvidia-nccl-cu12-2.27.3
+#12 41.99   Attempting uninstall: flashinfer_cubin
+#12 42.00     Found existing installation: flashinfer-cubin 0.5.2
+#12 42.10     Uninstalling flashinfer-cubin-0.5.2:
+#12 43.07       Successfully uninstalled flashinfer-cubin-0.5.2
+#12 45.38   Attempting uninstall: torch
+#12 45.38     Found existing installation: torch 2.8.0+cu129
+#12 45.60     Uninstalling torch-2.8.0+cu129:
+#12 48.26       Successfully uninstalled torch-2.8.0+cu129
+#12 66.13   Attempting uninstall: nvidia-cutlass-dsl
+#12 66.13     Found existing installation: nvidia-cutlass-dsl 4.3.0.dev0
+#12 66.14     Uninstalling nvidia-cutlass-dsl-4.3.0.dev0:
+#12 66.45       Successfully uninstalled nvidia-cutlass-dsl-4.3.0.dev0
+#12 67.58   Attempting uninstall: torchvision
+#12 67.59     Found existing installation: torchvision 0.23.0+cu129
+#12 67.60     Uninstalling torchvision-0.23.0+cu129:
+#12 67.64       Successfully uninstalled torchvision-0.23.0+cu129
+#12 68.02   Attempting uninstall: torchaudio
+#12 68.03     Found existing installation: torchaudio 2.8.0+cu129
+#12 68.03     Uninstalling torchaudio-2.8.0+cu129:
+#12 68.07       Successfully uninstalled torchaudio-2.8.0+cu129
+#12 68.20   Attempting uninstall: flashinfer_python
+#12 68.20     Found existing installation: flashinfer-python 0.5.2
+#12 68.25     Uninstalling flashinfer-python-0.5.2:
+#12 68.64       Successfully uninstalled flashinfer-python-0.5.2
+#12 69.47   Attempting uninstall: xgrammar
+#12 69.47     Found existing installation: xgrammar 0.1.25
+#12 69.48     Uninstalling xgrammar-0.1.25:
+#12 69.50       Successfully uninstalled xgrammar-0.1.25
+#12 69.65   Attempting uninstall: sglang
+#12 69.66     Found existing installation: sglang 0.5.5.post3
+#12 69.66     Uninstalling sglang-0.5.5.post3:
+#12 69.66       Successfully uninstalled sglang-0.5.5.post3
+#12 69.66 
+#12 69.67 Successfully installed flashinfer_cubin-0.5.3 flashinfer_python-0.5.3 nvidia-cutlass-dsl-4.2.1 nvidia-nccl-cu12-2.27.5 nvidia-nvshmem-cu12-3.3.20 sgl-kernel-0.3.18.post1 sglang-0.5.5.post3 torch-2.9.1+cu129 torchaudio-2.9.1+cu129 torchcodec-0.7.0+cu129 torchvision-0.24.1+cu129 triton-3.5.1 xgrammar-0.1.27
+#12 69.67 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#12 70.16 
+#12 70.16 [notice] A new release of pip is available: 25.3 -> 26.1.2
+#12 70.16 [notice] To update, run: python3 -m pip install --upgrade pip
+#12 70.91 Collecting sgl-kernel==0.3.18.post1
+#12 70.91   Using cached sgl_kernel-0.3.18.post1-cp310-abi3-manylinux2014_x86_64.whl.metadata (17 kB)
+#12 70.91 Using cached sgl_kernel-0.3.18.post1-cp310-abi3-manylinux2014_x86_64.whl (513.2 MB)
+#12 71.55 Installing collected packages: sgl-kernel
+#12 71.55   Attempting uninstall: sgl-kernel
+#12 71.55     Found existing installation: sgl-kernel 0.3.18.post1
+#12 71.57     Uninstalling sgl-kernel-0.3.18.post1:
+#12 71.76       Successfully uninstalled sgl-kernel-0.3.18.post1
+#12 79.01 Successfully installed sgl-kernel-0.3.18.post1
+#12 79.01 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#12 79.02 
+#12 79.02 [notice] A new release of pip is available: 25.3 -> 26.1.2
+#12 79.02 [notice] To update, run: python3 -m pip install --upgrade pip
+#12 DONE 80.5s
+
+#13 [stage-0 4/7] COPY --from=alpha_moe / /opt/pinned/alpha_moe
+#13 DONE 0.0s
+
+#14 [stage-0 5/7] RUN cd /opt/pinned/alpha_moe     && python3 -m pip install --no-build-isolation .
+#14 0.516 Processing /opt/pinned/alpha_moe
+#14 0.517   Preparing metadata (pyproject.toml): started
+#14 1.946   Preparing metadata (pyproject.toml): finished with status 'done'
+#14 1.949 Building wheels for collected packages: alpha_moe_python
+#14 1.949   Building wheel for alpha_moe_python (pyproject.toml): started
+#14 99.28   Building wheel for alpha_moe_python (pyproject.toml): still running...
+#14 100.5   Building wheel for alpha_moe_python (pyproject.toml): finished with status 'done'
+#14 100.5   Created wheel for alpha_moe_python: filename=alpha_moe_python-0.0.1-cp312-cp312-linux_x86_64.whl size=5971145 sha256=bd33eb0c08277e78b3a97fd48dc7eb03ed2b3bbd516f3428921eaf12e2941595
+#14 100.5   Stored in directory: /tmp/pip-ephem-wheel-cache-s44cqe34/wheels/83/fa/09/087f387f8dd34b4b3ea30c3bfc38dda02565ea3bf76f4d020f
+#14 100.5 Successfully built alpha_moe_python
+#14 100.8 WARNING: Error parsing dependencies of devscripts: Invalid version: '2.22.1ubuntu1'
+#14 100.8 Installing collected packages: alpha_moe_python
+#14 100.8 Successfully installed alpha_moe_python-0.0.1
+#14 100.8 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#14 100.9 
+#14 100.9 [notice] A new release of pip is available: 25.3 -> 26.1.2
+#14 100.9 [notice] To update, run: python3 -m pip install --upgrade pip
+#14 DONE 100.9s
+
+#15 [stage-0 6/7] RUN python3 -c "import torch; assert torch.__version__.startswith('2.9.1'), torch.__version__; assert torch.version.cuda == '12.9', torch.version.cuda; import alpha_moe, alpha_moe_python, sglang; assert hasattr(torch.ops.alpha_moe, 'fused_moe_w8a8_up_down')"
+#15 1.692 /opt/pinned/sglang/python/sglang/srt/environ.py:368: UserWarning: Environment variable SGL_KERNEL_SPEC is deprecated, please use SGLANG_KERNEL_SPEC
+#15 1.692   warnings.warn(
+#15 DONE 2.0s
+
+#16 [stage-0 7/7] WORKDIR /opt/pinned/sglang
+#16 DONE 0.0s
+
+#17 exporting to image
+#17 exporting layers
+#17 exporting layers 13.7s done
+#17 writing image sha256:579dbf86345a4d3d8a6b9835f39bf70ab8f980212d706193643cb959324c4d6e done
+#17 naming to docker.io/library/alpha-moe-sglang:base-9325f945-cu129 done
+#17 DONE 13.7s
+BUILD_EXIT_CODE=0

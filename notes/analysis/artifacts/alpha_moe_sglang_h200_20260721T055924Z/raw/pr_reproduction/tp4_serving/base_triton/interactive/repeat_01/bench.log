@@ -1,0 +1,143 @@
+benchmark_args=Namespace(backend='sglang', base_url='http://127.0.0.1:30200', host='0.0.0.0', port=None, dataset_name='random', dataset_path='', model='Qwen/Qwen3-Next-80B-A3B-Thinking-FP8', served_model_name='Qwen/Qwen3-Next-80B-A3B-Thinking-FP8', tokenizer='/data/hf/t-chendili/hub/models--Qwen--Qwen3-Next-80B-A3B-Thinking-FP8/snapshots/1a28d48a94e799860201879be67616b9e21c4bd2', num_prompts=4, sharegpt_output_len=None, sharegpt_context_len=None, random_input_len=64, random_output_len=32, random_range_ratio=1.0, image_count=1, image_resolution='1080p', image_format='jpeg', image_content='random', request_rate=inf, use_trace_timestamps=False, max_concurrency=1, output_file='/home/t-chendili/git/Alpha-MoE-alpha-moe-sglang-h200-20260721T055924Z/notes/analysis/artifacts/alpha_moe_sglang_h200_20260721T055924Z/raw/pr_reproduction/tp4_serving/base_triton/interactive/repeat_01/bench.jsonl', output_details=True, disable_tqdm=True, disable_stream=False, return_logprob=False, seed=20260720, disable_ignore_eos=False, extra_request_body=None, apply_chat_template=False, profile=False, plot_throughput=False, profile_activities=['CPU', 'GPU'], profile_num_steps=None, profile_by_stage=False, profile_stages=None, lora_name=None, lora_request_distribution='uniform', lora_zipf_alpha=1.5, prompt_suffix='', pd_separated=False, profile_prefill_url=None, profile_decode_url=None, flush_cache=True, warmup_requests=1, tokenize_prompt=True, gsp_num_groups=64, gsp_prompts_per_group=16, gsp_system_prompt_len=2048, gsp_question_len=128, gsp_output_len=256, mooncake_slowdown_factor=1.0, mooncake_num_rounds=1, mooncake_workload='conversation', tag=None)
+Fail to load tokenizer config with error=We couldn't connect to 'https://huggingface.co' to load the files, and couldn't find them in the cached files.
+Check your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.
+
+WARNING It is recommended to use the `Chat` or `Instruct` model for benchmarking.
+Because when the tokenizer counts the output tokens, if there is gibberish, it might count incorrectly.
+
+Namespace(backend='sglang', base_url='http://127.0.0.1:30200', host='0.0.0.0', port=30000, dataset_name='random', dataset_path='', model='Qwen/Qwen3-Next-80B-A3B-Thinking-FP8', served_model_name='Qwen/Qwen3-Next-80B-A3B-Thinking-FP8', tokenizer='/data/hf/t-chendili/hub/models--Qwen--Qwen3-Next-80B-A3B-Thinking-FP8/snapshots/1a28d48a94e799860201879be67616b9e21c4bd2', num_prompts=4, sharegpt_output_len=None, sharegpt_context_len=None, random_input_len=64, random_output_len=32, random_range_ratio=1.0, image_count=1, image_resolution='1080p', image_format='jpeg', image_content='random', request_rate=inf, use_trace_timestamps=False, max_concurrency=1, output_file='/home/t-chendili/git/Alpha-MoE-alpha-moe-sglang-h200-20260721T055924Z/notes/analysis/artifacts/alpha_moe_sglang_h200_20260721T055924Z/raw/pr_reproduction/tp4_serving/base_triton/interactive/repeat_01/bench.jsonl', output_details=True, disable_tqdm=True, disable_stream=False, return_logprob=False, seed=20260720, disable_ignore_eos=False, extra_request_body=None, apply_chat_template=False, profile=False, plot_throughput=False, profile_activities=['CPU', 'GPU'], profile_num_steps=None, profile_by_stage=False, profile_stages=None, lora_name=None, lora_request_distribution='uniform', lora_zipf_alpha=1.5, prompt_suffix='', pd_separated=False, profile_prefill_url=None, profile_decode_url=None, flush_cache=True, warmup_requests=1, tokenize_prompt=True, gsp_num_groups=64, gsp_prompts_per_group=16, gsp_system_prompt_len=2048, gsp_question_len=128, gsp_output_len=256, mooncake_slowdown_factor=1.0, mooncake_num_rounds=1, mooncake_workload='conversation', tag=None)
+
+Downloading from https://huggingface.co/datasets/anon8231489123/ShareGPT_Vicuna_unfiltered/resolve/main/ShareGPT_V3_unfiltered_cleaned_split.json to /tmp/ShareGPT_V3_unfiltered_cleaned_split.json
+
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:   0%|          | 0.00/642M [00:00<?, ?B/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:   0%|          | 49.0k/642M [00:00<22:21, 501kB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:   0%|          | 266k/642M [00:00<07:31, 1.49MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:   0%|          | 1.10M/642M [00:00<02:19, 4.82MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:   1%|          | 4.58M/642M [00:00<00:38, 17.2MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:   2%|▏         | 12.5M/642M [00:00<00:16, 40.6MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:   3%|▎         | 20.3M/642M [00:00<00:11, 54.7MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:   4%|▍         | 28.1M/642M [00:00<00:10, 63.4MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:   6%|▌         | 36.0M/642M [00:00<00:09, 69.6MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:   7%|▋         | 43.9M/642M [00:00<00:08, 73.6MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:   8%|▊         | 51.8M/642M [00:01<00:08, 76.1MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:   9%|▉         | 59.7M/642M [00:01<00:07, 77.8MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  11%|█         | 67.5M/642M [00:01<00:07, 79.2MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  12%|█▏        | 75.4M/642M [00:01<00:07, 80.1MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  13%|█▎        | 83.3M/642M [00:01<00:07, 81.0MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  14%|█▍        | 91.2M/642M [00:01<00:07, 81.4MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  15%|█▌        | 99.0M/642M [00:01<00:06, 81.6MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  17%|█▋        | 107M/642M [00:01<00:06, 81.5MB/s] 
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  18%|█▊        | 115M/642M [00:01<00:06, 81.5MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  19%|█▉        | 122M/642M [00:01<00:06, 81.8MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  20%|██        | 130M/642M [00:02<00:06, 82.1MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  22%|██▏       | 138M/642M [00:02<00:06, 82.1MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  23%|██▎       | 146M/642M [00:02<00:06, 82.1MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  24%|██▍       | 154M/642M [00:02<00:06, 82.0MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  25%|██▌       | 162M/642M [00:02<00:06, 81.9MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  26%|██▋       | 170M/642M [00:02<00:06, 82.0MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  28%|██▊       | 177M/642M [00:02<00:05, 82.1MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  29%|██▉       | 185M/642M [00:02<00:05, 82.0MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  30%|███       | 193M/642M [00:02<00:05, 82.0MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  31%|███▏      | 201M/642M [00:02<00:05, 82.1MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  33%|███▎      | 209M/642M [00:03<00:05, 82.3MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  34%|███▍      | 217M/642M [00:03<00:05, 82.2MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  35%|███▍      | 225M/642M [00:03<00:05, 82.1MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  36%|███▌      | 232M/642M [00:03<00:05, 82.0MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  37%|███▋      | 240M/642M [00:03<00:05, 82.0MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  39%|███▊      | 248M/642M [00:04<00:12, 32.7MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  40%|███▉      | 256M/642M [00:04<00:10, 39.9MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  41%|████      | 262M/642M [00:04<00:13, 29.3MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  42%|████▏     | 270M/642M [00:04<00:10, 36.7MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  43%|████▎     | 278M/642M [00:04<00:08, 44.2MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  44%|████▍     | 285M/642M [00:04<00:10, 36.5MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  46%|████▌     | 292M/642M [00:05<00:08, 44.3MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  46%|████▋     | 298M/642M [00:06<00:19, 18.0MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  48%|████▊     | 306M/642M [00:06<00:14, 24.1MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  49%|████▉     | 314M/642M [00:06<00:11, 31.1MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  50%|█████     | 322M/642M [00:06<00:08, 38.6MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  51%|█████     | 329M/642M [00:06<00:07, 42.9MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  52%|█████▏    | 336M/642M [00:06<00:06, 50.4MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  54%|█████▎    | 344M/642M [00:06<00:05, 57.4MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  55%|█████▍    | 352M/642M [00:06<00:04, 63.2MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  56%|█████▌    | 360M/642M [00:07<00:12, 23.3MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  57%|█████▋    | 367M/642M [00:07<00:09, 29.9MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  58%|█████▊    | 373M/642M [00:08<00:17, 16.3MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  59%|█████▉    | 381M/642M [00:08<00:12, 21.9MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  60%|██████    | 387M/642M [00:09<00:17, 15.5MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  62%|██████▏   | 395M/642M [00:09<00:12, 21.2MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  63%|██████▎   | 402M/642M [00:09<00:12, 20.3MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  63%|██████▎   | 407M/642M [00:10<00:11, 21.5MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  65%|██████▍   | 414M/642M [00:10<00:08, 28.9MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  66%|██████▌   | 422M/642M [00:10<00:08, 27.9MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  67%|██████▋   | 429M/642M [00:10<00:06, 35.3MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  68%|██████▊   | 437M/642M [00:10<00:04, 43.2MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  69%|██████▉   | 445M/642M [00:10<00:04, 50.5MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  71%|███████   | 453M/642M [00:10<00:03, 57.3MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  72%|███████▏  | 460M/642M [00:11<00:03, 63.0MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  73%|███████▎  | 468M/642M [00:11<00:02, 67.9MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  74%|███████▍  | 476M/642M [00:11<00:02, 71.8MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  75%|███████▌  | 484M/642M [00:11<00:02, 74.7MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  77%|███████▋  | 492M/642M [00:11<00:02, 76.6MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  78%|███████▊  | 500M/642M [00:11<00:01, 78.0MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  79%|███████▉  | 507M/642M [00:11<00:02, 53.6MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  80%|████████  | 515M/642M [00:11<00:02, 59.9MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  81%|████████▏ | 522M/642M [00:12<00:02, 48.6MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  82%|████████▏ | 527M/642M [00:12<00:04, 25.4MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  83%|████████▎ | 535M/642M [00:12<00:03, 32.9MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  85%|████████▍ | 543M/642M [00:12<00:02, 40.7MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  86%|████████▌ | 551M/642M [00:12<00:01, 48.3MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  87%|████████▋ | 558M/642M [00:13<00:03, 27.0MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  88%|████████▊ | 563M/642M [00:14<00:04, 16.7MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  89%|████████▉ | 571M/642M [00:14<00:03, 22.9MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  90%|█████████ | 578M/642M [00:14<00:02, 29.8MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  91%|█████████▏| 586M/642M [00:14<00:01, 37.5MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  92%|█████████▏| 593M/642M [00:15<00:02, 25.4MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  94%|█████████▎| 600M/642M [00:15<00:01, 32.5MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  95%|█████████▍| 608M/642M [00:15<00:01, 25.2MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  95%|█████████▌| 612M/642M [00:15<00:01, 24.5MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  96%|█████████▌| 616M/642M [00:16<00:01, 14.8MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  97%|█████████▋| 622M/642M [00:16<00:01, 19.0MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  98%|█████████▊| 628M/642M [00:16<00:00, 24.2MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json:  99%|█████████▉| 636M/642M [00:16<00:00, 32.5MB/s]
+/tmp/ShareGPT_V3_unfiltered_cleaned_split.json: 100%|██████████| 642M/642M [00:16<00:00, 39.8MB/s]
+#Input tokens: 256
+#Output tokens: 128
+Starting warmup with 1 sequences...
+Warmup completed with 1 sequences. Starting main benchmark run...
+
+============ Serving Benchmark Result ============
+Backend:                                 sglang    
+Traffic request rate:                    inf       
+Max request concurrency:                 1         
+Successful requests:                     4         
+Benchmark duration (s):                  1.27      
+Total input tokens:                      256       
+Total input text tokens:                 256       
+Total input vision tokens:               0         
+Total generated tokens:                  128       
+Total generated tokens (retokenized):    128       
+Request throughput (req/s):              3.15      
+Input token throughput (tok/s):          201.74    
+Output token throughput (tok/s):         100.87    
+Peak output token throughput (tok/s):    96.00     
+Peak concurrent requests:                4         
+Total token throughput (tok/s):          302.62    
+Concurrency:                             0.99      
+----------------End-to-End Latency----------------
+Mean E2E Latency (ms):                   315.48    
+Median E2E Latency (ms):                 313.36    
+---------------Time to First Token----------------
+Mean TTFT (ms):                          119.54    
+Median TTFT (ms):                        118.28    
+P99 TTFT (ms):                           127.21    
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          6.32      
+Median TPOT (ms):                        6.30      
+P99 TPOT (ms):                           6.40      
+---------------Inter-Token Latency----------------
+Mean ITL (ms):                           6.32      
+Median ITL (ms):                         6.30      
+P95 ITL (ms):                            6.62      
+P99 ITL (ms):                            6.76      
+Max ITL (ms):                            6.83      
+==================================================

@@ -1,0 +1,25 @@
+{
+  "consecutive_non_frontier": 0,
+  "evaluated_order": [
+    "alpha_moe_original"
+  ],
+  "evidence_frontier": [
+    "alpha_moe_original"
+  ],
+  "pure_metric_pareto_frontier": [
+    "alpha_moe_original"
+  ],
+  "ranking": {
+    "all": [
+      "alpha_moe_original"
+    ],
+    "decode_small": [
+      "alpha_moe_original"
+    ],
+    "prefill_large": [
+      "alpha_moe_original"
+    ]
+  },
+  "schema_version": 1,
+  "stop_reason": null
+}
